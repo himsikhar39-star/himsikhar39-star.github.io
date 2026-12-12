@@ -1,0 +1,114 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { TransformControls } from 'three/addons/controls/TransformControls.js';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+const $=id=>document.getElementById(id);
+const toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2500)};
+$('year').textContent=new Date().getFullYear();
+$('menuToggle').onclick=()=>$('mainNav').classList.toggle('open');
+document.querySelectorAll('#mainNav a').forEach(a=>a.onclick=()=>$('mainNav').classList.remove('open'));
+
+// 3D editor
+const viewport=$('viewport'),scene=new THREE.Scene();scene.background=new THREE.Color(0x0b0b18);
+const camera=new THREE.PerspectiveCamera(45,1,.1,150);camera.position.set(7,6,9);
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;viewport.appendChild(renderer.domElement);
+const orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xc8baff,0x25213c,2));const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(5,9,6);scene.add(sun);scene.add(new THREE.GridHelper(16,16,0x55427e,0x29233e));
+const transform=new TransformControls(camera,renderer.domElement);scene.add(transform.getHelper());transform.setMode('translate');transform.addEventListener('dragging-changed',e=>orbit.enabled=!e.value);
+const parts=[];let selected=null;
+function resize3d(){const w=viewport.clientWidth,h=viewport.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}new ResizeObserver(resize3d).observe(viewport);resize3d();
+function geo(t){switch(t){case'sphere':return new THREE.SphereGeometry(.65,28,20);case'cylinder':return new THREE.CylinderGeometry(.55,.55,1.25,28);case'cone':return new THREE.ConeGeometry(.65,1.25,4);case'torus':return new THREE.TorusGeometry(.55,.18,12,36);case'roof':return new THREE.ConeGeometry(.9,.65,4);case'wall':return new THREE.BoxGeometry(1.8,1.2,.18);case'window':return new THREE.BoxGeometry(.9,.9,.12);default:return new THREE.BoxGeometry(1.2,1.2,1.2)}}
+function addPart(type){const mat=new THREE.MeshStandardMaterial({color:$('objectColor').value,roughness:.42,metalness:.12});const mesh=new THREE.Mesh(geo(type),mat);mesh.position.set((parts.length%4-1.5)*1.35,.7,Math.floor(parts.length/4)*1.3);mesh.userData={type,name:type[0].toUpperCase()+type.slice(1)};scene.add(mesh);parts.push(mesh);choose(mesh);count()}
+function choose(m){selected=m;transform.attach(m);$('objectName').value=m.userData.name;$('objectColor').value='#'+m.material.color.getHexString();$('objectScale').value=m.scale.x;$('scaleOut').value=m.scale.x.toFixed(1)}
+function count(){$('sceneCount').textContent=parts.length+' PART'+(parts.length===1?'':'S')}
+document.querySelectorAll('[data-shape]').forEach(b=>b.onclick=()=>addPart(b.dataset.shape));
+$('objectName').onchange=()=>{if(selected)selected.userData.name=selected.name=$('objectName').value};
+$('objectColor').oninput=()=>{if(selected)selected.material.color.set($('objectColor').value)};
+$('objectScale').oninput=()=>{if(selected){const n=+$('objectScale').value;selected.scale.set(n,n,n);$('scaleOut').value=n.toFixed(1)}};
+transform.addEventListener('objectChange',()=>{if(selected){const average=(selected.scale.x+selected.scale.y+selected.scale.z)/3;$('objectScale').value=Math.max(.2,Math.min(3,average));$('scaleOut').value=average.toFixed(1)}});
+$('moveMode').onclick=()=>transform.setMode('translate');$('rotateMode').onclick=()=>transform.setMode('rotate');$('scaleMode').onclick=()=>transform.setMode('scale');
+$('deleteObject').onclick=()=>{if(!selected)return;transform.detach();scene.remove(selected);parts.splice(parts.indexOf(selected),1);selected=parts.at(-1)||null;if(selected)choose(selected);count()};
+$('resetScene').onclick=()=>{transform.detach();parts.splice(0).forEach(p=>scene.remove(p));selected=null;count();toast('Workspace cleared.')};
+renderer.domElement.addEventListener('pointerdown',e=>{if(transform.dragging||e.target!==renderer.domElement)return;const r=renderer.domElement.getBoundingClientRect(),p=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);const ray=new THREE.Raycaster();ray.setFromCamera(p,camera);const hit=ray.intersectObjects(parts)[0];if(hit)choose(hit.object)});
+function sceneData(){return parts.map(p=>({type:p.userData.type,name:p.userData.name,color:'#'+p.material.color.getHexString(),pos:p.position.toArray(),rot:p.rotation.toArray(),scale:p.scale.toArray()}))}
+function loadScene(data){transform.detach();parts.splice(0).forEach(p=>scene.remove(p));data.forEach(d=>{const m=new THREE.Mesh(geo(d.type),new THREE.MeshStandardMaterial({color:d.color,roughness:.42,metalness:.12}));m.userData={type:d.type,name:d.name};m.name=d.name;m.position.fromArray(d.pos);m.rotation.fromArray(d.rot);m.scale.fromArray(d.scale);scene.add(m);parts.push(m)});selected=parts[0]||null;if(selected)choose(selected);count()}
+$('saveProject').onclick=()=>{const p={name:$('projectName').value||'My project',parts:sceneData(),circuit:readCircuit(),saved:new Date().toISOString()};localStorage.setItem('hbStudioProjectV2',JSON.stringify(p));$('saveState').textContent='Saved in this browser';toast('Project saved on this device.')};
+$('loadProject').onclick=()=>{try{const p=JSON.parse(localStorage.getItem('hbStudioProjectV2'));if(!p)throw 0;$('projectName').value=p.name;loadScene(p.parts||[]);if(p.circuit)restoreCircuit(p.circuit);toast('Project loaded.')}catch{toast('No saved project found in this browser.')}};
+$('exportModel').onclick=()=>{if(!parts.length){toast('Add a part before exporting.');return}const exportGroup=new THREE.Group();parts.forEach(p=>exportGroup.add(p.clone()));new GLTFExporter().parse(exportGroup,result=>{const blob=new Blob([result],{type:'model/gltf-binary'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hb-studio-building.glb';a.click();URL.revokeObjectURL(url);toast('GLB model exported.')},{binary:true})};
+addPart('box');
+
+// Circuit sandbox — visual educational logic demo
+const board=$('circuitBoard');let circuitParts=[],dragging=null,offset={x:0,y:0},serial=0;
+function makeCircuitPart(type,x,y){const el=document.createElement('div');el.className='cpart '+(type==='button'?'button-part':type);el.dataset.type=type;el.dataset.id=++serial;const labels={led:'LED',resistor:'220Ω',button:'PUSH',wire:'WIRE',potentiometer:'POT',buzzer:'BUZZER',photoresistor:'LDR',servo:'SERVO',sensor:'SENSOR',switch:'SWITCH',motor:'MOTOR',diode:'DIODE'};el.textContent=labels[type]||type.toUpperCase();el.style.left=x+'px';el.style.top=y+'px';if(type==='led')el.style.setProperty('--led',$('ledColor').value);if(type==='wire')el.classList.add('wire-part');board.append(el);circuitParts.push(el);selectCircuit(el);el.addEventListener('pointerdown',startDrag);el.addEventListener('click',()=>selectCircuit(el));return el}
+function selectCircuit(el){document.querySelectorAll('.cpart').forEach(p=>p.classList.remove('selected'));el.classList.add('selected')}
+function startDrag(e){if(e.button!==0)return;dragging=e.currentTarget;selectCircuit(dragging);const r=dragging.getBoundingClientRect();offset={x:e.clientX-r.left,y:e.clientY-r.top};dragging.setPointerCapture(e.pointerId)}
+board.addEventListener('pointermove',e=>{if(!dragging)return;const r=board.getBoundingClientRect();dragging.style.left=Math.max(0,Math.min(board.clientWidth-dragging.offsetWidth,e.clientX-r.left-offset.x))+'px';dragging.style.top=Math.max(0,Math.min(board.clientHeight-dragging.offsetHeight,e.clientY-r.top-offset.y))+'px'});
+board.addEventListener('pointerup',()=>dragging=null);board.addEventListener('pointercancel',()=>dragging=null);
+document.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{const n=circuitParts.length;makeCircuitPart(b.dataset.part,Math.min(board.clientWidth-75,270+(n%3)*65),Math.min(board.clientHeight-50,35+Math.floor(n/3)*55))});
+$('ledColor').onchange=()=>document.querySelectorAll('.cpart.led').forEach(p=>p.style.setProperty('--led',$('ledColor').value));
+function readCircuit(){return circuitParts.map(p=>({type:p.dataset.type,left:p.style.left,top:p.style.top}))}
+function restoreCircuit(data){circuitParts.forEach(p=>p.remove());circuitParts=[];data.forEach(p=>makeCircuitPart(p.type,parseFloat(p.left)||20,parseFloat(p.top)||20))}
+$('runCircuit').onclick=()=>{const types=circuitParts.map(p=>p.dataset.type),powered=$('circuitPower').checked,ok=powered&&types.includes('led')&&types.includes('resistor')&&(types.includes('button')||types.includes('switch'));document.querySelectorAll('.cpart.led').forEach(p=>p.classList.toggle('on',ok));$('circuitStatus').textContent=ok?'SIMULATED: LED ON':'CHECK COMPONENTS';toast(ok?'Demo running: LED illuminated.':'Add an LED, resistor and push button, then enable supply.')};
+$('resetCircuit').onclick=()=>{circuitParts.forEach(p=>p.remove());circuitParts=[];$('circuitStatus').textContent='READY';toast('Circuit board reset.')};
+makeCircuitPart('led',270,45);makeCircuitPart('resistor',365,120);makeCircuitPart('button',455,205);
+// Additional visual components for circuit-learning layouts
+
+// Coding lessons and safe preview
+const examples={
+ html:'<!doctype html>\n<html>\n<body>\n  <h1>Welcome to HB STUDIO!</h1>\n  <p>My first web page.</p>\n</body>\n</html>',
+ css:'body {\n  font-family: Arial;\n  background: #17122b;\n  color: white;\n  text-align: center;\n  padding: 40px;\n}\nh1 { color: #b79cff; }',
+ js:'document.body.innerHTML = `<main style=\"font-family:Arial;text-align:center;padding:40px\"><h1>HB STUDIO</h1><button id=\"hello\">Click me</button><p id=\"msg\"></p></main>`;\ndocument.querySelector(\"#hello\").onclick=()=>document.querySelector(\"#msg\").textContent=\"Keep creating!\";',
+ python:'# Python basics\nname = \"HB STUDIO\"\nprint(\"Hello, \" + name)\n\nfor number in range(1, 4):\n    print(number)\n\n# Try changing the name or numbers.'
+};
+let language='html';
+function setLanguage(l){language=l;document.querySelectorAll('.lang-tab').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));$('editorLabel').textContent=l.toUpperCase()+' EDITOR';$('codeEditor').value=examples[l];$('codeOutput').textContent=l==='python'?'Python lesson ready. Press Run to execute it.':'Lesson loaded. Press Run to see your result.';if(l!=='python')runCode();else $('livePreview').srcdoc='<main style="font:16px Arial;padding:24px;color:#222"><h2>Python lesson</h2><p>Write Python in the editor, then press Run. Output appears below the editor.</p></main>'}
+document.querySelectorAll('.lang-tab').forEach(b=>b.onclick=()=>setLanguage(b.dataset.lang));
+document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>setLanguage(b.dataset.lesson));
+function runCode(){const code=$('codeEditor').value;if(language==='python')return runPython(code);let html;if(language==='html')html=code;else if(language==='css')html=`<!doctype html><html><head><style>${code}</style></head><body><h1>HB STUDIO</h1><p>Style this page with CSS.</p><button>Explore</button></body></html>`;else html=`<!doctype html><html><body><script>${code.replace(/<\/script/gi,'<\\/script')}<\/script></body></html>`;$('livePreview').srcdoc=html;$('codeOutput').textContent='Preview updated.'}
+$('runCode').onclick=runCode;$('resetCode').onclick=()=>{setLanguage(language);toast('Example restored.')};
+let pyodidePromise=null;
+async function runPython(code){$('codeOutput').textContent='Loading Python runtime…';try{if(!pyodidePromise){pyodidePromise=(async()=>{await new Promise((resolve,reject)=>{if(window.loadPyodide)return resolve();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js';s.onload=resolve;s.onerror=reject;document.head.append(s)});return await window.loadPyodide()})();}const py=await pyodidePromise;let output='';py.setStdout({batched:s=>output+=s+'\n'});await py.runPythonAsync(code);$('codeOutput').textContent=output||'Python ran successfully (no printed output).'}catch(e){$('codeOutput').textContent='Python error: '+e.message}}
+setLanguage('html');
+
+// Worldwide weather and air quality
+function aqiLabel(v){if(v==null)return'Unavailable';if(v<=50)return'Good';if(v<=100)return'Moderate';if(v<=150)return'Sensitive groups';if(v<=200)return'Unhealthy';if(v<=300)return'Very unhealthy';return'Hazardous'}
+async function fetchReadings(lat,lon,name){$('weatherMessage').textContent='Loading current readings…';const wu=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=auto`,au=`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm2_5,pm10`;const [wr,ar]=await Promise.all([fetch(wu),fetch(au)]);if(!wr.ok)throw Error('Weather unavailable');const w=await wr.json(),a=ar.ok?await ar.json():{},c=w.current||{},ac=a.current||{};$('temperature').textContent=c.temperature_2m??'--';$('humidity').textContent=c.relative_humidity_2m??'--';$('wind').textContent=c.wind_speed_10m??'--';$('aqi').textContent=ac.us_aqi??'--';$('aqiLabel').textContent=aqiLabel(ac.us_aqi);$('pm25').textContent=ac.pm2_5??'--';$('pm10').textContent=ac.pm10??'--';$('locationName').textContent='Location: '+name;$('updatedAt').textContent='Updated: '+new Date().toLocaleString();$('weatherMessage').textContent='Readings loaded from Open-Meteo.'}
+async function searchCity(){const q=$('citySearch').value.trim();if(!q){toast('Enter a city name.');return}$('searchCity').disabled=true;try{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=en&format=json`);if(!r.ok)throw Error();const p=(await r.json()).results?.[0];if(!p){toast('City not found.');return}await fetchReadings(p.latitude,p.longitude,[p.name,p.admin1,p.country].filter(Boolean).join(', '))}catch{$('weatherMessage').textContent='Could not load city data. Check your internet connection.'}finally{$('searchCity').disabled=false}}
+$('searchCity').onclick=searchCity;$('citySearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchCity()});searchCity();
+
+// Unlimited quiz engine: question pool is shuffled; answer order is shuffled independently.
+const questionPool=[
+ {q:'What does HTML describe?',a:['Page structure','Page colour only','Computer hardware','Internet speed'],c:0,e:'HTML describes the structure and meaning of web content.'},
+ {q:'Which CSS property changes text colour?',a:['color','font-size','padding','display'],c:0,e:'The color property sets the foreground text colour.'},
+ {q:'Which keyword declares a block-scoped variable in JavaScript?',a:['let','print','define','echo'],c:0,e:'let declares a block-scoped variable.'},
+ {q:'What does a function help you do?',a:['Reuse a block of code','Increase screen brightness','Store electricity','Change a monitor'],c:0,e:'Functions package reusable instructions.'},
+ {q:'Which component limits current in a simple LED learning circuit?',a:['Resistor','Buzzer','Switch','Motor'],c:0,e:'A resistor can limit current; real circuit values must be calculated safely.'},
+ {q:'What is the usual unit of electrical resistance?',a:['Ohm','Volt','Watt','Ampere'],c:0,e:'Resistance is measured in ohms (Ω).'},
+ {q:'Which tool changes an object's position in 3D?',a:['Move/translate','Colour picker','Export','Rename'],c:0,e:'Translate controls move an object along axes.'},
+ {q:'What does scaling a 3D model do?',a:['Changes its size','Changes its file name','Turns off lighting','Deletes the model'],c:0,e:'Scale changes the dimensions of an object.'},
+ {q:'Which HTML element creates a hyperlink?',a:['a','p','h1','img'],c:0,e:'The anchor element, written as a, creates links.'},
+ {q:'Which CSS property adds space inside an element border?',a:['padding','margin','opacity','position'],c:0,e:'Padding is the inner space between content and border.'},
+ {q:'Which JavaScript method selects an element by CSS selector?',a:['querySelector','getColour','makeElement','selectCSS'],c:0,e:'document.querySelector() finds the first matching element.'},
+ {q:'What does console.log() do?',a:['Writes a message to the console','Creates a web page','Styles a button','Exports a model'],c:0,e:'console.log() prints values to the developer console.'},
+ {q:'Which Python function displays output?',a:['print()','showHTML()','console()','writePage()'],c:0,e:'Python uses print() to display output.'},
+ {q:'What is a Python list used for?',a:['Storing an ordered collection','Styling a page','Rotating a 3D camera','Connecting to Wi-Fi'],c:0,e:'A list stores an ordered sequence of values.'},
+ {q:'What does an if statement do?',a:['Runs code when a condition is true','Repeats forever automatically','Creates an image','Renames a file'],c:0,e:'if lets a program make a decision based on a condition.'},
+ {q:'What does a loop do?',a:['Repeats instructions','Changes font colour','Exports a circuit','Opens a browser tab'],c:0,e:'Loops repeat a block of code.'},
+ {q:'What does a diode mainly allow in a basic circuit model?',a:['Current in one direction','Unlimited current both ways','Mechanical rotation','Sound recording'],c:0,e:'A diode is designed to conduct primarily in one direction.'},
+ {q:'What does a potentiometer provide?',a:['Adjustable resistance','Light emission','Sound output','Temperature display'],c:0,e:'A potentiometer is an adjustable resistor.'},
+ {q:'What is a breadboard used for?',a:['Building temporary circuit layouts','Printing documents','Cooling a processor','Measuring distance'],c:0,e:'A breadboard lets learners prototype circuits without soldering.'},
+ {q:'What does a browser iframe provide?',a:['An embedded page area','A battery supply','A 3D material','A resistor value'],c:0,e:'An iframe embeds another browsing context in a page.'},
+ {q:'Which file usually contains page styling?',a:['styles.css','index.html','app.js','README.txt'],c:0,e:'CSS files commonly hold the visual styles.'},
+ {q:'Which file commonly contains JavaScript behaviour in this project?',a:['app.js','styles.css','index.html','photo.png'],c:0,e:'app.js contains the interactive application logic.'},
+ {q:'What does GLB commonly store?',a:['A 3D scene or model','A spreadsheet formula','A website password','A quiz score only'],c:0,e:'GLB is a binary container format for 3D scenes.'},
+ {q:'What does a sensor do in an electronic project?',a:['Measures or detects a condition','Always supplies power','Replaces every resistor','Stores a web page'],c:0,e:'Sensors detect conditions such as light, temperature or distance.'}
+];
+let qi=0,score=0,answered=false,best=Number(localStorage.getItem('hbQuizBest')||0),quizDeck=[],currentQuestion=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function nextQuizQuestion(){if(!quizDeck.length)quizDeck=shuffle([...questionPool]);const base=quizDeck.pop();const order=shuffle(base.a.map((answer,index)=>({answer,index})));currentQuestion={q:base.q,a:order.map(x=>x.answer),c:order.findIndex(x=>x.index===base.c),e:base.e};return currentQuestion}
+function showQuestion(){answered=false;const q=nextQuizQuestion();$('quizProgress').textContent=`QUESTION ${qi+1} · UNLIMITED`; $('quizScore').textContent='BEST SCORE: '+best;$('quizQuestion').textContent=q.q;$('quizFeedback').textContent='Choose an answer to continue.';$('nextQuestion').disabled=true;$('nextQuestion').textContent='Next question';$('quizAnswers').innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>answer(i,b);$('quizAnswers').append(b)})}
+function answer(i,btn){if(answered)return;answered=true;const q=currentQuestion;[...$('quizAnswers').children].forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct')});if(i===q.c)score++;else btn.classList.add('wrong');$('quizFeedback').textContent=(i===q.c?'Correct. ':'Not quite. ')+q.e;$('nextQuestion').disabled=false;best=Math.max(best,score);localStorage.setItem('hbQuizBest',best);$('quizScore').textContent='BEST STREAK: '+score+' · BEST: '+best}
+$('nextQuestion').onclick=()=>{qi++;showQuestion()};showQuestion();
+
+// render
+function animate(){requestAnimationFrame(animate);orbit.update();renderer.render(scene,camera)}animate();
