@@ -287,3 +287,20 @@ function animate(){requestAnimationFrame(animate);orbit.update();renderer.render
 
 // FUTURECORE: live Mission Control dashboard
 (()=>{const clock=document.getElementById('missionClock'),date=document.getElementById('missionDate'),uptime=document.getElementById('missionUptime');if(!clock||!date||!uptime)return;const started=Date.now();const pad=n=>String(n).padStart(2,'0');function tick(){const now=new Date();clock.textContent=[pad(now.getHours()),pad(now.getMinutes()),pad(now.getSeconds())].join(':');date.textContent=now.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});const elapsed=Math.floor((Date.now()-started)/1000),hours=Math.floor(elapsed/3600),minutes=Math.floor(elapsed%3600/60),seconds=elapsed%60;uptime.textContent=hours?pad(hours)+':'+pad(minutes)+':'+pad(seconds):pad(minutes)+':'+pad(seconds)}tick();setInterval(tick,1000)})();
+
+
+// PWA install flow: Chromium prompt plus clear iOS/Safari guidance.
+let hbInstallPrompt=null;
+const hbInstallButton=document.getElementById('installApp');
+if(hbInstallButton){
+ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();hbInstallPrompt=event;hbInstallButton.hidden=false;hbInstallButton.textContent='↓ Install HB STUDIO'});
+ window.addEventListener('appinstalled',()=>{hbInstallPrompt=null;hbInstallButton.textContent='✓ App Installed';hbInstallButton.disabled=true});
+ hbInstallButton.addEventListener('click',async()=>{
+  if(hbInstallPrompt){hbInstallPrompt.prompt();const choice=await hbInstallPrompt.userChoice;hbInstallPrompt=null;if(choice?.outcome==='accepted'){hbInstallButton.textContent='✓ Installing…'}return}
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  toast(isIOS?'To install: tap Share, then “Add to Home Screen”.':'If your browser supports installation, use its Install or Add to Home Screen option in the browser menu.');
+ });
+}
+if('serviceWorker' in navigator && location.protocol==='https:'){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(err=>console.warn('Offline app setup unavailable:',err)));
+}
