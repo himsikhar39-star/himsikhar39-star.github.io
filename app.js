@@ -141,3 +141,30 @@ function animate(){requestAnimationFrame(animate);orbit.update();renderer.render
   },{passive:true});
   window.addEventListener('pointerleave',()=>document.body.classList.remove('hb-pointer-active'));
 })();
+
+
+// HB STUDIO — ULTIMATE: quick-jump command palette, scroll progress and ambient particles
+(()=>{
+ const sections=[...document.querySelectorAll('main section[id]')].map(s=>({id:s.id,name:s.querySelector('h2')?.textContent||s.id,tag:s.querySelector('.eyebrow')?.textContent||'EXPLORE'}));
+ const backdrop=document.getElementById('hbCommandBackdrop'),input=document.getElementById('hbCommandInput'),results=document.getElementById('hbCommandResults');
+ const open=()=>{backdrop.hidden=false;input.value='';render('');setTimeout(()=>input.focus(),30)};
+ const close=()=>{backdrop.hidden=true};
+ function render(query){const q=query.trim().toLowerCase();const matches=sections.filter(s=>(s.name+' '+s.tag+' '+s.id).toLowerCase().includes(q));results.innerHTML='';
+  matches.forEach(s=>{const b=document.createElement('button');const name=document.createElement('span');name.textContent=s.name;const tag=document.createElement('small');tag.textContent=s.tag;b.append(name,tag);b.onclick=()=>{close();document.getElementById(s.id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};results.appendChild(b)});
+  if(!matches.length){const empty=document.createElement('p');empty.textContent='No matching destination. Try “3D”, “coding” or “quiz”.';empty.style.color='#aaa4c2';results.appendChild(empty)}
+ }
+ input.addEventListener('input',()=>render(input.value));
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}if(e.key==='Escape'&&!backdrop.hidden)close()});
+ backdrop.addEventListener('click',e=>{if(e.target===backdrop)close()});
+ const bar=document.getElementById('hbScrollProgress');
+ let ticking=false;window.addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?scrollY/max*100:0)+'%';ticking=false})},{passive:true});
+ // Lightweight decorative particle network; disabled on touch and reduced-motion devices.
+ const canvas=document.getElementById('hbParticleField'),ctx=canvas.getContext('2d');
+ if(!matchMedia('(pointer: coarse)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&ctx){
+  let w=0,h=0,points=[],frame=0;
+  const resize=()=>{w=canvas.width=Math.floor(innerWidth*devicePixelRatio);h=canvas.height=Math.floor(innerHeight*devicePixelRatio);canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';points=Array.from({length:Math.min(58,Math.floor(innerWidth/24))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.18*devicePixelRatio,vy:(Math.random()-.5)*.18*devicePixelRatio}))};
+  resize();addEventListener('resize',resize,{passive:true});
+  const draw=()=>{ctx.clearRect(0,0,w,h);for(let i=0;i<points.length;i++){const p=points[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.fillStyle='rgba(164,139,250,.55)';ctx.fillRect(p.x,p.y,2*devicePixelRatio,2*devicePixelRatio);for(let k=i+1;k<points.length;k++){const b=points[k],dx=p.x-b.x,dy=p.y-b.y,d=Math.hypot(dx,dy),limit=125*devicePixelRatio;if(d<limit){ctx.strokeStyle='rgba(103,232,249,'+(1-d/limit)*.13+')';ctx.lineWidth=devicePixelRatio;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}}frame=requestAnimationFrame(draw)};
+  draw();document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame)}else{cancelAnimationFrame(frame);draw()}});
+ }
+})();
