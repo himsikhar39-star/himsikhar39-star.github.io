@@ -36,3 +36,32 @@ footer{background:linear-gradient(90deg,#0a0a16,#111025,#0a0a16);border-top-colo
 @keyframes hbDrift{to{transform:translate3d(35px,-22px,0) scale(1.12)}}
 @media(max-width:760px){.topbar{background:#0b0a17f5}nav.open{background:linear-gradient(145deg,#111026,#090a17);box-shadow:0 16px 28px #0008}nav a{padding:4px 0}.hero h1{font-size:clamp(49px,13vw,78px)}.tool-panel:hover,.metric:hover,.quiz-card:hover,.project-row:hover,.editor-panel:hover,.preview-panel:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* NEON GLOW EDITION — PHASE 2: DEEP SPACE / HOLOGRAPHIC POLISH */
+body{background-image:radial-gradient(ellipse at 8% 10%,#49318a30,transparent 32%),radial-gradient(ellipse at 92% 26%,#087d9b22,transparent 34%),radial-gradient(ellipse at 50% 100%,#6e36b526,transparent 42%),linear-gradient(135deg,#080914,#0b0b19 48%,#080914);background-size:140% 140%;animation:hbAtmosphere 24s ease-in-out infinite alternate}
+.topbar:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#67e8f9,#a78bfa,#ff72d2,transparent);background-size:220% 100%;animation:hbBorderFlow 8s linear infinite;opacity:.8}
+.hero{background:radial-gradient(ellipse at 50% 40%,#422b7b 0,#21183f 32%,#0c0b1b 70%);border-bottom:1px solid #8b5cf633}
+.hero h1{text-shadow:0 0 34px #a78bfa2b,0 0 75px #67e8f91c}
+.hero-orbit{border-color:#a78bfa55;box-shadow:0 0 35px #8b5cf633,0 0 95px #67e8f91c;animation:hbOrbitFloat 7s ease-in-out infinite}
+.hero-orbit:before{content:"";position:absolute;inset:-3px;border-radius:50%;padding:2px;background:conic-gradient(from 0deg,transparent 0 28%,#67e8f9 42%,#a78bfa 55%,#ff72d2 68%,transparent 82%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:hbSpin 9s linear infinite;filter:drop-shadow(0 0 8px #67e8f9)}
+.orbit-core{background:radial-gradient(circle at 30% 25%,#d9caff,#8b5cf6 42%,#28205f 100%);border:1px solid #ffffff55}
+.section{position:relative}
+.section:not(:first-child):before{content:"";position:absolute;top:0;left:5%;right:5%;height:1px;background:linear-gradient(90deg,transparent,#67e8f955,#a78bfa66,#ff72d244,transparent)}
+.section-heading h2{letter-spacing:-1.4px}
+.status-pill{background:linear-gradient(110deg,#1a1632aa,#10202aaa);box-shadow:0 0 20px #8b5cf633,inset 0 0 12px #67e8f911}
+.tool-panel,.viewport-wrap,.project-row,.metric,.editor-panel,.preview-panel,.quiz-card,.circuit-board-wrap{box-shadow:0 14px 42px #0005,0 0 0 1px #ffffff06,inset 0 1px #ffffff0b;backdrop-filter:blur(14px)}
+.tool-panel:hover,.metric:hover,.quiz-card:hover,.project-row:hover,.editor-panel:hover,.preview-panel:hover{transform:translateY(-4px);border-color:transparent;box-shadow:0 20px 50px #0007,0 0 24px #67e8f933,0 0 48px #8b5cf622}
+.metric{overflow:hidden}
+.metric:after{content:"";position:absolute;top:-70%;left:-45%;width:45%;height:240%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff0d,transparent);transition:left .65s;pointer-events:none}
+.metric:hover:after{left:130%}
+#viewport{background-image:radial-gradient(ellipse at center,#28234c,#0b0b16 72%),linear-gradient(#67e8f908 1px,transparent 1px),linear-gradient(90deg,#67e8f908 1px,transparent 1px);background-size:auto,32px 32px,32px 32px}
+.circuit-board-wrap,.editor-panel,.preview-panel{box-shadow:0 16px 44px #0006,inset 0 0 25px #67e8f90b}
+.quiz-answers button.correct{box-shadow:0 0 18px #4ade8055}.quiz-answers button.wrong{box-shadow:0 0 18px #fb718555}
+footer{position:relative;overflow:hidden}footer:before{content:"";position:absolute;top:0;left:-30%;width:35%;height:1px;background:#67e8f9;box-shadow:0 0 18px 4px #67e8f966;animation:hbFooterScan 8s ease-in-out infinite}
+@keyframes hbAtmosphere{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+@keyframes hbSpin{to{transform:rotate(360deg)}}
+@keyframes hbOrbitFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes hbFooterScan{0%,100%{left:-30%;opacity:0}15%,75%{opacity:1}90%{left:110%;opacity:0}}
+@media(max-width:760px){.hero-orbit{animation:none}.hero-orbit:before{animation-duration:14s}.tool-panel:hover,.metric:hover,.quiz-card:hover,.project-row:hover,.editor-panel:hover,.preview-panel:hover{transform:none}.metric:after{display:none}}
+@media(prefers-reduced-motion:reduce){body{animation:none}}
