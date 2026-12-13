@@ -65,3 +65,27 @@ footer{position:relative;overflow:hidden}footer:before{content:"";position:absol
 @keyframes hbFooterScan{0%,100%{left:-30%;opacity:0}15%,75%{opacity:1}90%{left:110%;opacity:0}}
 @media(max-width:760px){.hero-orbit{animation:none}.hero-orbit:before{animation-duration:14s}.tool-panel:hover,.metric:hover,.quiz-card:hover,.project-row:hover,.editor-panel:hover,.preview-panel:hover{transform:none}.metric:after{display:none}}
 @media(prefers-reduced-motion:reduce){body{animation:none}}
+
+
+/* HB STUDIO — PHASE 3: LIVE AURORA INTERACTION */
+.hb-pointer-aura{
+  position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:0;
+  background:radial-gradient(420px circle at var(--hb-x,50%) var(--hb-y,50%),#67e8f91a 0%,#8b5cf610 34%,transparent 68%);
+  transition:opacity .35s ease;
+}
+body.hb-pointer-active .hb-pointer-aura{opacity:1}
+.tool-panel,.metric,.quiz-card,.project-row,.editor-panel,.preview-panel,.feature-card{
+  position:relative;
+}
+.tool-panel:before,.metric:before,.quiz-card:before,.project-row:before,.editor-panel:before,.preview-panel:before,.feature-card:before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+  background:radial-gradient(280px circle at var(--hb-card-x,50%) var(--hb-card-y,50%),#67e8f91c,transparent 70%);
+  transition:opacity .25s ease;z-index:0;
+}
+.tool-panel:hover:before,.metric:hover:before,.quiz-card:hover:before,.project-row:hover:before,.editor-panel:hover:before,.preview-panel:hover:before,.feature-card:hover:before{opacity:1}
+.hb-pointer-aura:after{
+  content:"";position:absolute;inset:0;opacity:.12;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,#ffffff08 4px,transparent 5px);
+}
+@media(hover:none),(pointer:coarse){.hb-pointer-aura{display:none}}
+@media(prefers-reduced-motion:reduce){.hb-pointer-aura{display:none}.tool-panel:before,.metric:before,.quiz-card:before,.project-row:before,.editor-panel:before,.preview-panel:before,.feature-card:before{transition:none}}
