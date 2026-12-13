@@ -12,7 +12,7 @@
 <header class="topbar">
  <a class="brand" href="#home">HB <span>STUDIO.</span></a>
  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
- <nav id="mainNav"><a href="#home">Home</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a></nav>
+ <nav id="mainNav"><a href="#home">Home</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a><a href="#toolbox">Free Tools</a></nav>
 </header>
 <main>
 <section class="hero" id="home">
@@ -73,6 +73,17 @@
 <section class="section" id="learn">
  <div class="section-heading"><div><div class="eyebrow">TEST WHAT YOU KNOW</div><h2>Quizzes & Learning</h2><p>Unlimited randomized beginner questions. Questions and answer positions change as you continue.</p></div><span class="status-pill">INTERACTIVE</span></div>
  <div class="quiz-card"><div class="quiz-top"><span id="quizProgress">QUESTION 1 · UNLIMITED</span><span id="quizScore">BEST SCORE: 0</span></div><h3 id="quizQuestion">Loading quiz…</h3><div id="quizAnswers" class="quiz-answers"></div><div id="quizFeedback" class="quiz-feedback">Choose an answer to continue.</div><button class="button primary" id="nextQuestion" disabled>Next question</button></div>
+</section>
+
+<section class="section" id="toolbox">
+ <div class="section-heading"><div><div class="eyebrow">PRO-LEVEL TOOLS · ZERO COST</div><h2>Free Creator Toolbox</h2><p>Useful creator utilities, built into HB STUDIO. No subscriptions and no account required.</p></div><span class="status-pill">100% FREE</span></div>
+ <div class="creator-grid">
+  <article class="creator-card"><div class="creator-icon">▧</div><h3>Image Compressor</h3><p>Compress an image in your browser and download a lighter JPEG. Your image stays on your device.</p><label class="file-pick">Choose image<input id="compressFile" type="file" accept="image/*"></label><label class="range-label">Quality <output id="compressQualityOut">75%</output><input id="compressQuality" type="range" min="20" max="95" value="75"></label><button class="button primary" id="compressImage" disabled>Compress image</button><div id="compressInfo" class="tool-result" aria-live="polite">Choose an image to begin.</div><a id="downloadCompressed" class="tool-download" hidden download="hb-studio-compressed.jpg">Download compressed image ↗</a></article>
+  <article class="creator-card"><div class="creator-icon">◩</div><h3>Gradient Studio</h3><p>Create a custom background gradient and copy the CSS code for your website.</p><div class="gradient-preview" id="gradientPreview"></div><div class="color-pair"><label>Colour 1<input id="gradientOne" type="color" value="#7654e8"></label><label>Colour 2<input id="gradientTwo" type="color" value="#21c8d8"></label></div><label class="range-label">Angle <output id="gradientAngleOut">135°</output><input id="gradientAngle" type="range" min="0" max="360" value="135"></label><code id="gradientCode" class="gradient-code"></code><button class="button primary" id="copyGradient">Copy CSS</button></article>
+  <article class="creator-card"><div class="creator-icon">◈</div><h3>Colour Palette Generator</h3><p>Generate a fresh five-colour palette for posters, websites, presentations and art.</p><div class="palette-swatches" id="paletteSwatches"></div><button class="button primary" id="newPalette">Generate palette</button><button class="button secondary" id="copyPalette">Copy HEX codes</button><div id="paletteInfo" class="tool-result" aria-live="polite">Your palette is ready.</div></article>
+  <article class="creator-card"><div class="creator-icon">Aa</div><h3>Word & Character Counter</h3><p>Count words, characters, sentences and estimated reading time as you type.</p><textarea id="wordInput" class="word-input" placeholder="Paste or type your text here…"></textarea><div class="counter-grid"><div><strong id="wordCount">0</strong><small>WORDS</small></div><div><strong id="charCount">0</strong><small>CHARACTERS</small></div><div><strong id="sentenceCount">0</strong><small>SENTENCES</small></div><div><strong id="readTime">0 min</strong><small>READ TIME</small></div></div><button class="button secondary" id="clearWords">Clear text</button></article>
+ </div>
+ <p class="toolbox-footnote">Privacy note: image compression is processed locally in your browser. Nothing is uploaded by this tool.</p>
 </section>
 
 <section class="section" id="promo">
