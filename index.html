@@ -13,7 +13,7 @@
 <header class="topbar">
  <a class="brand" href="#home">HB <span>STUDIO.</span></a>
  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
- <nav id="mainNav"><a href="#home">Home</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a><a href="#toolbox">Free Tools</a></nav>
+ <nav id="mainNav"><a href="#home">Home</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a><a href="#toolbox">Free Tools</a><a href="#mission">Mission Control</a></nav>
 </header>
 <main>
 <section class="hero" id="home">
@@ -97,6 +97,16 @@
   <article class="creator-card creator-card-wide"><div class="creator-icon">▣</div><h3>Video FX Studio</h3><p>Preview a video with colour effects, playback speed and fade transitions. Export the processed visual track as WebM (audio is not included).</p><label class="file-pick">Choose video<input id="videoFile" type="file" accept="video/*"></label><video id="videoPreview" class="video-preview" controls playsinline></video><div class="editor-controls"><label>Visual effect<select id="videoFilter"><option value="none">Original</option><option value="vivid">Vivid</option><option value="cinema">Cinematic</option><option value="mono">Monochrome</option><option value="retro">Retro</option></select></label><label>Playback speed<select id="videoSpeed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><label>Fade transition<select id="videoFade"><option value="none">No fade</option><option value="in">Fade in</option><option value="out">Fade out</option><option value="both">Fade in + out</option></select></label></div><div class="editor-controls"><label>Start (seconds)<input id="videoStart" type="number" min="0" step=".1" value="0"></label><label>End (seconds)<input id="videoEnd" type="number" min="0" step=".1" placeholder="Video end"></label></div><div class="focus-actions"><button class="button primary" id="videoExport" disabled>Render & export WebM</button><button class="button secondary" id="videoStop" disabled>Stop render</button></div><div id="videoStatus" class="tool-result" aria-live="polite">Choose a video to unlock the editor. Export is real-time and may take as long as the selected clip.</div></article>
  </div>
  <p class="toolbox-footnote">Privacy note: image compression is processed locally in your browser. Nothing is uploaded by this tool.</p>
+</section>
+
+<section class="section mission-section" id="mission">
+ <div class="section-heading"><div><div class="eyebrow">LIVE SYSTEM DASHBOARD</div><h2>Mission Control</h2><p>Your creative command centre — quick access, live local time and session status.</p></div><span class="status-pill">ALL SYSTEMS NOMINAL</span></div>
+ <div class="mission-grid">
+  <article class="mission-clock"><span class="mission-label">LOCAL SYSTEM TIME</span><strong id="missionClock">--:--:--</strong><span id="missionDate">Synchronizing date…</span><div class="mission-live"><i></i> LIVE CLOCK</div></article>
+  <article class="mission-stat"><span class="mission-label">SESSION UPTIME</span><strong id="missionUptime">00:00</strong><small>Time spent exploring this visit</small></article>
+  <article class="mission-stat"><span class="mission-label">SYSTEM STATUS</span><strong class="mission-online">ONLINE</strong><small>HB Studio interface is ready</small></article>
+  <article class="mission-shortcuts"><span class="mission-label">QUICK LAUNCH</span><div class="mission-links"><a href="#studio">3D Studio ↗</a><a href="#coding">Coding Lab ↗</a><a href="#toolbox">Creator Tools ↗</a><a href="#world">World Data ↗</a></div></article>
+ </div>
 </section>
 
 <section class="section" id="promo">
