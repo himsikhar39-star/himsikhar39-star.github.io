@@ -201,3 +201,25 @@ function animate(){requestAnimationFrame(animate);orbit.update();renderer.render
   targets.forEach(el=>{el.classList.add('hb-reveal');observer.observe(el)});
  }else targets.forEach(el=>el.classList.add('hb-visible'));
 })();
+
+
+// HB STUDIO — FREE CREATOR TOOLBOX: browser-local creative utilities
+(()=>{
+ const $id=id=>document.getElementById(id);
+ const file=$id('compressFile'),quality=$id('compressQuality'),compress=$id('compressImage'),info=$id('compressInfo'),download=$id('downloadCompressed');
+ let selectedImage=null,compressedUrl=null;
+ if(file){
+  file.addEventListener('change',()=>{selectedImage=file.files?.[0]||null;compress.disabled=!selectedImage;download.hidden=true;if(compressedUrl){URL.revokeObjectURL(compressedUrl);compressedUrl=null}if(selectedImage){info.textContent=selectedImage.name+' · '+(selectedImage.size/1024).toFixed(1)+' KB · '+(selectedImage.type||'image file')}else info.textContent='Choose an image to begin.'});
+  quality.addEventListener('input',()=>{$id('compressQualityOut').textContent=quality.value+'%'});
+  compress.addEventListener('click',async()=>{if(!selectedImage)return;compress.disabled=true;info.textContent='Processing locally in your browser…';try{const bitmap=await createImageBitmap(selectedImage);const canvas=document.createElement('canvas');canvas.width=bitmap.width;canvas.height=bitmap.height;const ctx=canvas.getContext('2d');ctx.drawImage(bitmap,0,0);bitmap.close();const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',Number(quality.value)/100));if(!blob)throw Error('Could not encode this image.');if(compressedUrl)URL.revokeObjectURL(compressedUrl);compressedUrl=URL.createObjectURL(blob);download.href=compressedUrl;download.hidden=false;download.download=(selectedImage.name.replace(/\.[^.]+$/,'')||'image')+'-compressed.jpg';const before=selectedImage.size,after=blob.size,saved=before?Math.max(0,(1-after/before)*100):0;info.textContent='Original: '+(before/1024).toFixed(1)+' KB · Compressed: '+(after/1024).toFixed(1)+' KB · '+(after<before?saved.toFixed(1)+'% smaller':'This format/quality did not reduce the file size.');}catch(e){info.textContent='Could not compress this file. Try another image format.'}finally{compress.disabled=false}});
+ }
+ const c1=$id('gradientOne'),c2=$id('gradientTwo'),angle=$id('gradientAngle'),preview=$id('gradientPreview'),code=$id('gradientCode');
+ function updateGradient(){if(!preview)return;const value='linear-gradient('+angle.value+'deg, '+c1.value+', '+c2.value+')';preview.style.background=value;code.textContent='background: '+value+';';$id('gradientAngleOut').textContent=angle.value+'°'}
+ [c1,c2,angle].forEach(el=>el?.addEventListener('input',updateGradient));updateGradient();
+ $id('copyGradient')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(code.textContent);toast('Gradient CSS copied!')}catch{toast('Clipboard unavailable. Select and copy the CSS text.')}});
+ let palette=[];
+ function makePalette(){palette=Array.from({length:5},()=>{const h=Math.floor(Math.random()*360),s=55+Math.floor(Math.random()*30),l=38+Math.floor(Math.random()*30);return 'hsl('+h+' '+s+'% '+l+'%)'});const holder=$id('paletteSwatches');holder.innerHTML='';palette.forEach(color=>{const sw=document.createElement('button');sw.type='button';sw.className='palette-swatch';sw.style.background=color;sw.textContent=color;sw.title='Click to copy '+color;sw.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(color);$id('paletteInfo').textContent=color+' copied.'}catch{$id('paletteInfo').textContent=color}});holder.appendChild(sw)});$id('paletteInfo').textContent='New palette generated. Click a swatch to copy its colour.'}
+ $id('newPalette')?.addEventListener('click',makePalette);$id('copyPalette')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(palette.join('\n'));$id('paletteInfo').textContent='All five colour values copied.'}catch{$id('paletteInfo').textContent=palette.join(' · ')}});makePalette();
+ const words=$id('wordInput');function countWords(){if(!words)return;const text=words.value.trim(),wordList=text?text.split(/\s+/):[],sentences=text?text.split(/[.!?]+/).filter(s=>s.trim()).length:0;$id('wordCount').textContent=wordList.length;$id('charCount').textContent=words.value.length;$id('sentenceCount').textContent=sentences;$id('readTime').textContent=(wordList.length?Math.max(1,Math.ceil(wordList.length/200)):0)+' min'}
+ words?.addEventListener('input',countWords);$id('clearWords')?.addEventListener('click',()=>{words.value='';countWords();words.focus()});countWords();
+})();
