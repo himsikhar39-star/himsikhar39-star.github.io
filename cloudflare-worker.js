@@ -1,17 +1,21 @@
 /* Cloudflare Worker starter for HB STUDIO AI.
- * Add OPENAI_API_KEY as a Worker secret. Never put it in frontend files.
- * Optional vars: OPENAI_CHAT_MODEL (default gpt-4.1-mini), OPENAI_IMAGE_MODEL (default gpt-image-1).
+ * Add OPENAI_API_KEY only after configuring Cloudflare rate limits.
+ * Never put provider secrets in frontend files or GitHub.
  */
+const SITE_ORIGIN = "https://himsikhar39-star.github.io";
 const cors = {
-  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Origin": SITE_ORIGIN,
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type"
+  "Access-Control-Allow-Headers": "Content-Type",
+  "Vary": "Origin"
 };
 function json(data, status=200) {
   return new Response(JSON.stringify(data), {status, headers:{...cors,"Content-Type":"application/json"}});
 }
 export default {
  async fetch(request, env) {
+  const origin=request.headers.get("Origin");
+  if(origin && origin!==SITE_ORIGIN) return new Response("Forbidden",{status:403});
   const url=new URL(request.url);
   if(request.method==="OPTIONS") return new Response(null,{headers:cors});
   if(url.pathname==="/health" && request.method==="GET") return json({ok:true,service:"HB AI backend"});
