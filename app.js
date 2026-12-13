@@ -168,3 +168,17 @@ function animate(){requestAnimationFrame(animate);orbit.update();renderer.render
   draw();document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame)}else{cancelAnimationFrame(frame);draw()}});
  }
 })();
+
+
+// HB STUDIO — cinematic welcome, shown once per browser tab session and always skippable.
+(()=>{
+ const intro=document.getElementById('hbIntro'),skip=document.getElementById('hbIntroSkip');
+ if(!intro||!skip)return;
+ const hide=()=>{intro.classList.add('is-leaving');try{sessionStorage.setItem('hbIntroSeen','1')}catch{};setTimeout(()=>intro.remove(),700)};
+ let seen=false;try{seen=sessionStorage.getItem('hbIntroSeen')==='1'}catch{}
+ if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){intro.remove();return}
+ skip.addEventListener('click',hide);
+ const timer=setTimeout(hide,2600);
+ intro.addEventListener('click',e=>{if(e.target===intro){clearTimeout(timer);hide()}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&intro.isConnected){clearTimeout(timer);hide()}},{once:true});
+})();
