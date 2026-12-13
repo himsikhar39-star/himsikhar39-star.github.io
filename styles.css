@@ -219,3 +219,24 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .install-app-btn{border:1px solid rgba(103,232,249,.48);border-radius:999px;padding:9px 14px;background:linear-gradient(120deg,rgba(103,232,249,.16),rgba(167,139,250,.18));color:#e9fbff;font:700 11px 'DM Sans',sans-serif;letter-spacing:.5px;cursor:pointer;box-shadow:0 0 20px rgba(103,232,249,.09);transition:transform .2s ease,box-shadow .2s ease}
 .install-app-btn:hover{transform:translateY(-2px);box-shadow:0 0 25px rgba(103,232,249,.2)}
 @media(max-width:760px){.install-app-btn{width:100%;margin:8px 0 12px;padding:12px}}
+
+
+/* HB IDENTITY — account panel and cloud sync controls */
+.account-open-btn{border:1px solid #67e8f966;background:linear-gradient(120deg,#33245caa,#123b4aaa);color:#e9faff;padding:9px 13px;border-radius:10px;font-weight:700;cursor:pointer;box-shadow:0 0 18px #67e8f91c}
+.account-open-btn:hover{border-color:#67e8f9;box-shadow:0 0 22px #67e8f955}
+.account-backdrop{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:18px;background:#050610d9;backdrop-filter:blur(14px)}
+.account-backdrop[hidden]{display:none}
+.account-panel{position:relative;width:min(100%,460px);padding:30px;border:1px solid #67e8f977;border-radius:22px;background:linear-gradient(145deg,#17132b,#090d1d);box-shadow:0 0 70px #7654e855,0 25px 90px #000b}
+.account-panel h2{font-size:clamp(25px,6vw,36px);margin:12px 0}
+.account-panel>p{color:#bcb6d2}
+.account-close{position:absolute;right:15px;top:12px;border:0;background:transparent;color:#e8e4ff;font-size:30px;cursor:pointer}
+.account-panel label{display:grid;gap:7px;margin:15px 0;color:#d8d2ee;font-size:13px}
+.account-panel input{width:100%;padding:12px;border:1px solid #514472;border-radius:10px;background:#090b18;color:#fff;outline:none}
+.account-panel input:focus{border-color:#67e8f9;box-shadow:0 0 0 3px #67e8f922}
+.account-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.account-status{min-height:38px;font-size:13px;line-height:1.5}
+.account-footnote{display:block;margin-top:20px;color:#938ba9;font-size:11px;line-height:1.6}
+#accountSignedIn{padding:16px;border:1px solid #67e8f944;border-radius:12px;background:#67e8f90c}
+#accountSignedIn strong{display:block;overflow-wrap:anywhere;color:#8deeff;margin-bottom:8px}
+.project-actions{flex-wrap:wrap}
+@media(max-width:760px){.account-panel{padding:24px 19px}.account-actions .button{flex:1}.account-open-btn{width:100%}}
