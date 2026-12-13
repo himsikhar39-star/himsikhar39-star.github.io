@@ -112,3 +112,32 @@ $('nextQuestion').onclick=()=>{qi++;showQuestion()};showQuestion();
 
 // render
 function animate(){requestAnimationFrame(animate);orbit.update();renderer.render(scene,camera)}animate();
+
+
+// HB STUDIO — PHASE 3: subtle live pointer lighting (desktop only)
+(()=>{
+  if(window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const aura=document.createElement('div');
+  aura.className='hb-pointer-aura';
+  aura.setAttribute('aria-hidden','true');
+  document.body.appendChild(aura);
+  let raf=0,lastX=0,lastY=0;
+  const glowTargets='.tool-panel,.metric,.quiz-card,.project-row,.editor-panel,.preview-panel,.feature-card';
+  window.addEventListener('pointermove',event=>{
+    lastX=event.clientX;lastY=event.clientY;
+    if(raf)return;
+    raf=requestAnimationFrame(()=>{
+      document.documentElement.style.setProperty('--hb-x',lastX+'px');
+      document.documentElement.style.setProperty('--hb-y',lastY+'px');
+      document.body.classList.add('hb-pointer-active');
+      const target=event.target.closest?.(glowTargets);
+      if(target){
+        const r=target.getBoundingClientRect();
+        target.style.setProperty('--hb-card-x',(lastX-r.left)+'px');
+        target.style.setProperty('--hb-card-y',(lastY-r.top)+'px');
+      }
+      raf=0;
+    });
+  },{passive:true});
+  window.addEventListener('pointerleave',()=>document.body.classList.remove('hb-pointer-active'));
+})();
