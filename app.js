@@ -304,31 +304,3 @@ if(hbInstallButton){
 if('serviceWorker' in navigator && location.protocol==='https:'){
  window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(err=>console.warn('Offline app setup unavailable:',err)));
 }
-
-
-// HB IDENTITY — optional Supabase authentication and per-user cloud project sync.
-// Configure these two public project values after creating a Supabase project.
-// The anon/publishable key is designed for browser use; never put a service-role key here.
-(()=>{
- const SUPABASE_URL=window.HB_SUPABASE_URL||'YOUR_SUPABASE_PROJECT_URL';
- const SUPABASE_ANON_KEY=window.HB_SUPABASE_ANON_KEY||'YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY';
- const configured=SUPABASE_URL.startsWith('https://')&&!SUPABASE_URL.includes('YOUR_')&&!SUPABASE_ANON_KEY.includes('YOUR_');
- const $=id=>document.getElementById(id);
- const backdrop=$('accountBackdrop'),status=$('accountStatus'),forms=$('accountForms'),signed=$('accountSignedIn');
- let client=null,currentUser=null;
- const showStatus=message=>{if(status)status.textContent=message};
- const open=()=>{backdrop.hidden=false;document.body.style.overflow='hidden';if(!configured)showStatus('Cloud sync is not connected yet. The site owner must add Supabase project URL and publishable key. Local saves still work.');};
- const close=()=>{backdrop.hidden=true;document.body.style.overflow='';};
- $('accountOpen')?.addEventListener('click',open);$('accountClose')?.addEventListener('click',close);
- backdrop?.addEventListener('click',e=>{if(e.target===backdrop)close()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&backdrop&&!backdrop.hidden)close()});
- function renderUser(user){currentUser=user;forms.hidden=!!user;signed.hidden=!user;$('accountUser').textContent=user?.email||'';if(user){showStatus('Signed in. Your projects can now sync securely to your account.');const h=$('.hb-intro-content h2');if(h){const label=(user.user_metadata?.display_name||user.email?.split('@')[0]||'CREATOR').toString().replace(/[<>]/g,'').slice(0,22);h.innerHTML='WELCOME, <span>'+label+'</span>'}}}
- async function connect(){if(client)return client;if(!configured)throw new Error('Cloud sync has not been configured by the site owner yet.');const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');client=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const {data}=await client.auth.getSession();renderUser(data.session?.user||null);client.auth.onAuthStateChange((_event,session)=>renderUser(session?.user||null));return client}
- async function authAction(action){try{const sb=await connect(),email=$('accountEmail').value.trim(),password=$('accountPassword').value;if(!email||password.length<8)throw new Error('Enter a valid email and a password with at least 8 characters.');showStatus(action==='signup'?'Creating your account…':'Signing in…');const result=action==='signup'?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(action==='signup'&&!result.data.session)showStatus('Account created. Check your email for a confirmation link, then sign in.');else{renderUser(result.data.user);showStatus('Welcome to HB STUDIO. You are signed in.')}}catch(e){showStatus(e.message||'Could not complete account action. Please try again.')}} 
- $('accountSignIn')?.addEventListener('click',()=>authAction('signin'));$('accountSignUp')?.addEventListener('click',()=>authAction('signup'));
- $('accountSignOut')?.addEventListener('click',async()=>{try{const sb=await connect();const {error}=await sb.auth.signOut();if(error)throw error;renderUser(null);showStatus('You have signed out. Local projects remain on this device.')}catch(e){showStatus(e.message)}});
- function projectSnapshot(){return {name:$('projectName').value||'My project',parts:sceneData(),circuit:readCircuit(),saved:new Date().toISOString()}}
- $('cloudSave')?.addEventListener('click',async()=>{try{const sb=await connect(),{data:{user}}=await sb.auth.getUser();if(!user){open();showStatus('Sign in first, then choose Cloud save.');return}const p=projectSnapshot();const {error}=await sb.from('hb_projects').insert({user_id:user.id,project_name:p.name,project_data:p});if(error)throw error;$('saveState').textContent='Synced to your account';showStatus('Project saved securely to your account.');}catch(e){open();showStatus(e.message||'Cloud save failed. Check the account setup and database policy.')}});
- $('cloudLoad')?.addEventListener('click',async()=>{try{const sb=await connect(),{data:{user}}=await sb.auth.getUser();if(!user){open();showStatus('Sign in first, then fetch your cloud saves.');return}const {data,error}=await sb.from('hb_projects').select('project_name,project_data,updated_at').order('updated_at',{ascending:false}).limit(1);if(error)throw error;if(!data?.length)throw new Error('No cloud projects found for this account yet.');const p=data[0].project_data;$('projectName').value=p.name||data[0].project_name||'Cloud project';loadScene(p.parts||[]);if(p.circuit)restoreCircuit(p.circuit);$('saveState').textContent='Loaded from cloud';showStatus('Your latest cloud project has been restored.');}catch(e){open();showStatus(e.message||'Could not fetch cloud saves.')}});
- if(configured)connect().catch(e=>console.warn('HB account initialization:',e));
-})();
