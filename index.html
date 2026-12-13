@@ -18,7 +18,7 @@
 <header class="topbar">
  <a class="brand" href="#home">HB <span>STUDIO.</span></a>
  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
- <nav id="mainNav"><a href="#home">Home</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a><a href="#toolbox">Free Tools</a><a href="#mission">Mission Control</a><button class="account-open-btn" id="accountOpen" type="button">◉ Account</button><button class="install-app-btn" id="installApp" type="button">↓ Install App</button></nav>
+ <nav id="mainNav"><a href="#home">Home</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a><a href="#toolbox">Free Tools</a><a href="#mission">Mission Control</a><button class="install-app-btn" id="installApp" type="button">↓ Install App</button></nav>
 </header>
 <main>
 <section class="hero" id="home">
@@ -46,7 +46,7 @@
   </aside>
   <div class="viewport-wrap"><div class="viewport-top"><span>3D WORKSPACE</span><span id="sceneCount">0 PARTS</span></div><div id="viewport" aria-label="Interactive 3D scene"></div><div class="viewport-bottom"><span>Orbit · Select · Transform</span><span id="saveState">Local save ready</span></div></div>
  </div>
- <div class="project-row"><div><strong>Project manager</strong><p>Save and reload projects on this device.</p></div><div class="project-actions"><input id="projectName" value="My first building" aria-label="Project name"><button class="button secondary" id="saveProject">Save project</button><button class="button secondary" id="loadProject">Load saved</button><button class="button secondary" id="cloudSave" type="button">☁ Cloud save</button><button class="button secondary" id="cloudLoad" type="button">↧ Fetch my saves</button></div></div>
+ <div class="project-row"><div><strong>Project manager</strong><p>Save and reload projects on this device.</p></div><div class="project-actions"><input id="projectName" value="My first building" aria-label="Project name"><button class="button secondary" id="saveProject">Save project</button><button class="button secondary" id="loadProject">Load saved</button></div></div>
 </section>
 
 <section class="section world-section" id="circuits">
@@ -121,20 +121,6 @@
 </main>
 <footer><a class="brand" href="#home">HB <span>STUDIO.</span></a><p>Make ideas visible. Keep learning. Keep creating.</p><small>© <span id="year"></span> HB STUDIO</small></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="account-backdrop" id="accountBackdrop" hidden>
- <section class="account-panel" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
-  <button class="account-close" id="accountClose" type="button" aria-label="Close account panel">×</button>
-  <div class="eyebrow">HB IDENTITY · CLOUD SYNC</div><h2 id="accountTitle">Your Creator Account</h2>
-  <p id="accountStatus" class="account-status">Sign in to sync your projects across devices.</p>
-  <div id="accountForms">
-   <label>Email address<input id="accountEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
-   <label>Password<input id="accountPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></label>
-   <div class="account-actions"><button class="button primary" id="accountSignIn" type="button">Sign in</button><button class="button secondary" id="accountSignUp" type="button">Create account</button></div>
-  </div>
-  <div id="accountSignedIn" hidden><strong id="accountUser"></strong><p>Your cloud projects are linked to this account.</p><button class="button secondary" id="accountSignOut" type="button">Sign out</button></div>
-  <small class="account-footnote">Cloud sync activates after the site owner connects a Supabase project. Your local saves continue to work without an account.</small>
- </section>
-</div>
 <div class="hb-intro" id="hbIntro" aria-label="HB Studio intro" aria-live="polite"><div class="hb-intro-grid"></div><div class="hb-intro-content"><div class="hb-intro-ring"><span>HB</span></div><p class="hb-intro-kicker">YOUR CREATIVE SPACE IS READY</p><h2>WELCOME, <span>CREATOR</span></h2><div class="hb-intro-line"><i></i></div><p class="hb-intro-tag">WELCOME BACK TO HB STUDIO · CREATE WITHOUT LIMITS</p><button id="hbIntroSkip" type="button">ENTER EXPERIENCE&nbsp; ↗</button></div><span class="hb-intro-corner">SYSTEM ONLINE <b>●</b></span></div>
 
 <div class="hb-scroll-progress" id="hbScrollProgress" aria-hidden="true"></div>
