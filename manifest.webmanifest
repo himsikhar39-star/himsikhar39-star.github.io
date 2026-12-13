@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "HB STUDIO — Create Your World",
+  "short_name": "HB STUDIO",
+  "description": "A free creative technology playground for 3D design, coding, learning and creator tools.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#090914",
+  "theme_color": "#090914",
+  "categories": ["education", "productivity", "design"],
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
