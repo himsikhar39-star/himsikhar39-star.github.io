@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="HB STUDIO">
 <meta name="description" content="HB STUDIO is a free creative technology playground with 3D design, coding, circuit learning, QR tools, image compression, colour tools and more."><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:title" content="HB STUDIO — Free Creative Tech Playground"><meta property="og:description" content="Create in 3D, learn coding, explore circuits and use free creator tools."><meta property="og:url" content="https://himsikhar39-star.github.io/"><meta name="twitter:card" content="summary">
 <title>HB STUDIO | Create Your World</title>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="hb-ai.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"HB STUDIO","url":"https://himsikhar39-star.github.io/","description":"Free creative technology playground for learning, building and creating."}</script>
 </head>
@@ -18,7 +18,7 @@
 <header class="topbar">
  <a class="brand" href="#home">HB <span>STUDIO.</span></a>
  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
- <nav id="mainNav"><a href="#home">Home</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a><a href="#toolbox">Free Tools</a><a href="#mission">Mission Control</a><button class="install-app-btn" id="installApp" type="button" aria-label="Install HB Studio app" hidden><span class="install-app-icon" aria-hidden="true">↧</span><span class="install-app-copy"><strong>GET THE APP</strong><small>INSTALL HB STUDIO</small></span><span class="install-app-spark" aria-hidden="true">✦</span></button></nav>
+ <nav id="mainNav"><a href="#home">Home</a><a href="#hbAiSection">HB AI</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a><a href="#toolbox">Free Tools</a><a href="#mission">Mission Control</a><button class="install-app-btn" id="installApp" type="button" aria-label="Install HB Studio app" hidden><span class="install-app-icon" aria-hidden="true">↧</span><span class="install-app-copy"><strong>GET THE APP</strong><small>INSTALL HB STUDIO</small></span><span class="install-app-spark" aria-hidden="true">✦</span></button></nav>
 </header>
 <main>
 <section class="hero" id="home">
@@ -118,6 +118,30 @@
  <div class="section-heading"><div><div class="eyebrow">THE HB STUDIO EXPERIENCE</div><h2>Promotional Showcase</h2><p>Your approved slow directional-flow promotional GIF. Each scene uses one gentle movement direction.</p></div><span class="status-pill">PREVIEW</span></div>
  <div class="promo-frame"><img src="HB_STUDIO_slow_directional_flow_preview.gif" alt="HB STUDIO futuristic promotional animation"><div class="promo-caption"><b>HB STUDIO</b><span>CREATE · BUILD · INNOVATE</span></div></div>
 </section>
+
+<section class="section hb-ai-section" id="hbAiSection">
+ <div class="section-heading"><div><div class="eyebrow">YOUR CREATIVE INTELLIGENCE</div><h2>HB <span>AI</span></h2><p>Ask questions, explore ideas and create with an AI workspace built into HB STUDIO.</p></div><span class="status-pill">AI WORKSPACE</span></div>
+ <div class="hb-ai-shell">
+  <aside class="hb-ai-sidebar">
+   <div class="hb-ai-brand"><span class="hb-ai-orb">✦</span><div><b>HB INTELLIGENCE</b><small>CREATIVE AI CORE</small></div></div>
+   <button class="hb-ai-new" id="hbAiNewChat">＋ New conversation</button>
+   <div class="hb-ai-history-title">RECENT CHATS</div><div id="hbAiHistory" class="hb-ai-history"><p>Your conversations will appear here on this device.</p></div>
+   <div class="hb-ai-sidebar-foot"><span class="hb-ai-status-dot"></span><span id="hbAiConnection">BACKEND NOT CONNECTED</span></div>
+  </aside>
+  <div class="hb-ai-main">
+   <div class="hb-ai-toolbar"><div><span class="hb-ai-live-dot"></span><b>HB AI ASSISTANT</b><small>Ask · Learn · Create</small></div><button class="hb-ai-settings-btn" id="hbAiSettingsOpen" type="button">⚙ Settings</button></div>
+   <div class="hb-ai-tabs" role="tablist"><button class="active" data-ai-mode="chat" role="tab">✦ AI Chat</button><button data-ai-mode="image" role="tab">▧ Image Studio</button><button data-ai-mode="video" role="tab">▶ Video Studio</button></div>
+   <div class="hb-ai-chat-view" id="hbAiChatView">
+    <div class="hb-ai-welcome" id="hbAiWelcome"><div class="hb-ai-welcome-orb">✦</div><div class="eyebrow">WELCOME TO HB INTELLIGENCE</div><h3>What can we create<br><span>today?</span></h3><p>Ask questions, get help with ideas, explore coding, or learn something new.</p><div class="hb-ai-prompts"><button type="button">Explain a difficult topic simply</button><button type="button">Help me build a website</button><button type="button">Give me a creative project idea</button><button type="button">Write a Python game starter</button></div></div>
+    <div class="hb-ai-messages" id="hbAiMessages" aria-live="polite"></div>
+   </div>
+   <div class="hb-ai-compose"><label class="hb-ai-attach" title="Attach a text or Markdown file">＋<input type="file" id="hbAiFile" accept=".txt,.md,.csv,.json" hidden></label><textarea id="hbAiPrompt" rows="1" maxlength="12000" placeholder="Message HB AI…"></textarea><button id="hbAiSend" type="button" aria-label="Send message">➤</button><small>AI can make mistakes. Don't share passwords or private information.</small></div>
+   <div class="hb-ai-image-view" id="hbAiImageView" hidden><div class="hb-ai-create-heading"><span class="eyebrow">TEXT TO IMAGE</span><h3>Imagine it. <span>Generate it.</span></h3><p>Describe an image and HB AI will create it using the connected image model.</p></div><textarea id="hbAiImagePrompt" rows="3" maxlength="3000" placeholder="A futuristic floating city above the clouds, cinematic lighting…"></textarea><div class="hb-ai-create-actions"><select id="hbAiImageSize" aria-label="Image size"><option value="1024x1024">Square · 1024 × 1024</option><option value="1536x1024">Landscape · 1536 × 1024</option><option value="1024x1536">Portrait · 1024 × 1536</option></select><button class="button primary" id="hbAiGenerateImage">✦ Generate image</button></div><div id="hbAiImageResult" class="hb-ai-image-result"><span>Your generated image will appear here.</span></div></div>
+   <div class="hb-ai-video-view" id="hbAiVideoView" hidden><div class="hb-ai-create-heading"><span class="eyebrow">TEXT TO VIDEO</span><h3>Bring ideas <span>to motion.</span></h3><p>Video generation needs a separate video-model provider. Connect one through your secure backend before enabling generation.</p></div><textarea id="hbAiVideoPrompt" rows="3" maxlength="2000" placeholder="Describe the scene, camera movement and visual style…"></textarea><button class="button primary" id="hbAiVideoGenerate" type="button" disabled>▶ Video generation — provider required</button><div id="hbAiVideoStatus" class="hb-ai-video-note">Not connected yet. No video will be generated until a provider is configured.</div></div>
+  </div>
+ </div>
+ <div class="hb-ai-settings" id="hbAiSettings" hidden><div class="hb-ai-settings-card" role="dialog" aria-modal="true" aria-labelledby="hbAiSettingsTitle"><button class="hb-ai-close" id="hbAiSettingsClose" aria-label="Close settings">×</button><div class="eyebrow">SECURE CONNECTION</div><h3 id="hbAiSettingsTitle">Connect your AI backend</h3><p>Paste your deployed backend URL. Keep provider API keys on the backend—never in this website.</p><label>Backend URL<input id="hbAiEndpoint" type="url" placeholder="https://your-worker.example.workers.dev"></label><div class="hb-ai-settings-actions"><button class="button secondary" id="hbAiTest" type="button">Test connection</button><button class="button primary" id="hbAiSaveEndpoint" type="button">Save connection</button></div><small id="hbAiSettingsStatus">Connection URL is stored only in this browser.</small></div></div>
+</section>
 </main>
 <footer><a class="brand" href="#home">HB <span>STUDIO.</span></a><p>Make ideas visible. Keep learning. Keep creating.</p><small>© <span id="year"></span> HB STUDIO</small></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -137,5 +161,5 @@
 <div class="hb-system-chip" aria-hidden="true"><i></i> HB SYSTEMS <b>ONLINE</b></div>
 
 
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js"></script><script defer src="hb-ai.js"></script>
 </body></html>
