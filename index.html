@@ -82,5 +82,16 @@
 </main>
 <footer><a class="brand" href="#home">HB <span>STUDIO.</span></a><p>Make ideas visible. Keep learning. Keep creating.</p><small>© <span id="year"></span> HB STUDIO</small></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="hb-scroll-progress" id="hbScrollProgress" aria-hidden="true"></div>
+<div class="hb-command-backdrop" id="hbCommandBackdrop" hidden>
+ <section class="hb-command" role="dialog" aria-modal="true" aria-labelledby="hbCommandTitle">
+  <div class="hb-command-head"><span id="hbCommandTitle">HB QUICK JUMP</span><kbd>ESC</kbd></div>
+  <input id="hbCommandInput" type="search" placeholder="Search a destination…" autocomplete="off" aria-label="Search website sections">
+  <div id="hbCommandResults" class="hb-command-results"></div>
+  <p>Navigate instantly · <kbd>Ctrl</kbd> + <kbd>K</kbd></p>
+ </section>
+</div>
+<canvas id="hbParticleField" aria-hidden="true"></canvas>
+
 <script type="module" src="app.js"></script>
 </body></html>
