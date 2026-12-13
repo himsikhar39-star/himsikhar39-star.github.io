@@ -182,3 +182,22 @@ function animate(){requestAnimationFrame(animate);orbit.update();renderer.render
  intro.addEventListener('click',e=>{if(e.target===intro){clearTimeout(timer);hide()}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&intro.isConnected){clearTimeout(timer);hide()}},{once:true});
 })();
+
+
+// HB STUDIO — PHASE 6: theme worlds, scroll-to-top HUD and gentle section reveals
+(()=>{
+ const themes=['aurora','plasma','matrix','solar'];let active=0;
+ const themeBtn=document.getElementById('hbThemeToggle'),topBtn=document.getElementById('hbTopButton');
+ try{const saved=localStorage.getItem('hbStudioTheme');if(themes.includes(saved))active=themes.indexOf(saved)}catch{}
+ const applyTheme=()=>{document.body.dataset.hbTheme=themes[active];const labels={aurora:'AURORA',plasma:'PLASMA',matrix:'MATRIX',solar:'SOLAR'};themeBtn.innerHTML='◈ <span>'+labels[themes[active]]+'</span>';themeBtn.setAttribute('aria-label','Change theme. Current theme: '+labels[themes[active]])};
+ applyTheme();
+ themeBtn.addEventListener('click',()=>{active=(active+1)%themes.length;applyTheme();try{localStorage.setItem('hbStudioTheme',themes[active])}catch{}});
+ const updateTop=()=>topBtn.classList.toggle('is-visible',scrollY>420);
+ addEventListener('scroll',updateTop,{passive:true});updateTop();
+ topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+ const targets=document.querySelectorAll('main .section,main .hero,footer');
+ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('hb-visible');observer.unobserve(entry.target)}}),{threshold:.08});
+  targets.forEach(el=>{el.classList.add('hb-reveal');observer.observe(el)});
+ }else targets.forEach(el=>el.classList.add('hb-visible'));
+})();
