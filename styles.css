@@ -312,3 +312,26 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .intro-brand-credit{text-align:center;margin-top:8px;font-size:11px;letter-spacing:.08em;color:rgba(220,228,255,.78)}
 footer .brand-lockup{margin-bottom:6px}
 @media(max-width:760px){.brand-credit{font-size:8px}}
+
+
+/* HB STUDIO layout and creator-credit correction */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+.topbar{height:auto;min-height:76px;gap:18px}
+.topbar>.brand-lockup{flex:0 0 auto;min-width:max-content;padding:7px 0}
+.topbar nav{flex:1 1 auto;min-width:0;max-width:calc(100vw - 235px);justify-content:flex-end;gap:clamp(8px,1.15vw,16px);overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;scrollbar-color:#6553a5 transparent;padding:8px 0}
+.topbar nav a{flex:0 0 auto}
+.brand-lockup{gap:4px}
+.brand-lockup .brand{line-height:1}
+.brand-credit{font-size:10px;line-height:1.35;letter-spacing:.025em;color:#cbd5e1;white-space:nowrap}
+footer .brand-lockup{align-items:flex-start}
+.intro-brand-credit{display:block;margin:10px auto 0;font-size:12px;line-height:1.5;letter-spacing:.025em;color:#e2e8f0}
+@media(max-width:1050px) and (min-width:761px){
+ .topbar{gap:12px}
+ .topbar nav{max-width:calc(100vw - 205px);gap:10px}
+ .topbar nav a{font-size:11px}
+}
+@media(max-width:760px){
+ .topbar{height:66px;min-height:66px;gap:10px}
+ .topbar nav{max-width:none;overflow:visible;white-space:normal}
+ .brand-credit{font-size:9px}
+}
