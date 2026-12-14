@@ -225,6 +225,9 @@ function animate(){requestAnimationFrame(animate);orbit.update();renderer.render
 })();
 
 
+// HB STUDIO QR CODE FORGE — STATIC BY DEFAULT
+// QRCode.js encodes the supplied content directly into the downloaded image.
+// No short URL, tracking redirect, hosted QR service, or expiry timer is used.
 // HB STUDIO BIG UPDATE: QR Forge, Focus Reactor and Favicon Lab
 (()=>{
  const $=id=>document.getElementById(id);
