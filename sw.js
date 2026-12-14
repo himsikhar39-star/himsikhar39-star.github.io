@@ -1,5 +1,5 @@
-const CACHE_NAME='hb-studio-shell-v3';
-const APP_SHELL=['/','/index.html','/styles.css','/app.js','/impact.js','/command-deck.js','/project-workspace.js','/hb-ai.js','/manifest.webmanifest','/icon.svg'];
+const CACHE_NAME='hb-studio-shell-v4';
+const APP_SHELL=['/','/index.html','/styles.css','/app.js','/impact.js','/command-deck.js','/project-workspace.js','/learning-arena.js','/hb-ai.js','/manifest.webmanifest','/icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{const cache=await caches.open(CACHE_NAME);await Promise.allSettled(APP_SHELL.map(path=>cache.add(path)));await self.skipWaiting()})());
 });
