@@ -18,7 +18,7 @@
 <header class="topbar">
  <a class="brand" href="#home">HB <span>STUDIO.</span></a>
  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
- <nav id="mainNav"><a href="#home">Home</a><a href="#hbAiSection">HB AI</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a><a href="#learningArena">Learning Arena</a><a href="#toolbox">Free Tools</a><a href="#mission">Mission Control</a><a href="#commandDeck">Command Deck</a><a href="#impact">Innovation Hub</a><a href="#projectWorkspace">My Workspace</a><button class="install-app-btn" id="installApp" type="button" aria-label="Install HB Studio app" hidden><span class="install-app-icon" aria-hidden="true">↧</span><span class="install-app-copy"><strong>GET THE APP</strong><small>INSTALL HB STUDIO</small></span><span class="install-app-spark" aria-hidden="true">✦</span></button></nav>
+ <nav id="mainNav"><a href="#home">Home</a><a href="#hbAiSection">HB AI</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a><a href="#learningArena">Learning Arena</a><a href="#inventionWorkshop">Invention Lab</a><a href="#toolbox">Free Tools</a><a href="#mission">Mission Control</a><a href="#commandDeck">Command Deck</a><a href="#impact">Innovation Hub</a><a href="#projectWorkspace">My Workspace</a><button class="install-app-btn" id="installApp" type="button" aria-label="Install HB Studio app" hidden><span class="install-app-icon" aria-hidden="true">↧</span><span class="install-app-copy"><strong>GET THE APP</strong><small>INSTALL HB STUDIO</small></span><span class="install-app-spark" aria-hidden="true">✦</span></button></nav>
 </header>
 <main>
 <section class="hero" id="home">
@@ -179,7 +179,33 @@
  </div>
 </section>
 
-<section class="section impact-section" id="impact">
+
+<section class="section invention-section" id="inventionWorkshop">
+ <div class="section-heading"><div><div class="eyebrow">NOTICE · IMAGINE · DESIGN · IMPACT</div><h2>Digital Invention Workshop</h2><p>Turn a real-world problem into a thoughtful invention concept and a presentation-ready project brief.</p></div><span class="status-pill">IDEA TO IMPACT</span></div>
+ <div class="invention-shell">
+  <div class="invention-intro"><div><span class="invention-kicker">THE INVENTION DESIGN CHALLENGE</span><h3>Big ideas begin with <span>good questions.</span></h3><p>Start with a problem people experience. Then design a solution, explain how it could work, and think honestly about its benefits and limitations.</p></div><div class="invention-orbit" aria-hidden="true">✦<small>INVENT</small></div></div>
+  <div class="invention-steps" aria-label="Invention process"><span class="active">01 PROBLEM</span><i>→</i><span>02 IDEA</span><i>→</i><span>03 DESIGN</span><i>→</i><span>04 IMPACT</span></div>
+  <form id="inventionForm" class="invention-form">
+   <div class="invention-form-heading"><div><span class="invention-kicker">YOUR INVENTION BLUEPRINT</span><h3>Build your concept</h3></div><button class="button secondary" type="button" id="inventionExample">Load example</button></div>
+   <div class="invention-fields">
+    <label>Invention name<input id="invName" maxlength="70" placeholder="e.g. QuietQueue — a library waiting helper" required></label>
+    <label>Innovation area<select id="invCategory"><option>Education</option><option>Environment</option><option>Accessibility</option><option>Community</option><option>Health & wellbeing</option><option>Everyday life</option><option>Other</option></select></label>
+    <label class="invention-wide">1. What problem do you want to solve?<textarea id="invProblem" rows="3" maxlength="500" placeholder="Describe the problem clearly. Where does it happen, and why does it matter?" required></textarea><small>Tip: focus on one specific problem.</small></label>
+    <label>2. Who would benefit?<input id="invPeople" maxlength="180" placeholder="e.g. Students and librarians" required></label>
+    <label>3. What is your proposed solution?<textarea id="invIdea" rows="3" maxlength="500" placeholder="Describe your invention in simple words." required></textarea></label>
+    <label class="invention-wide">4. How could it work?<textarea id="invMethod" rows="3" maxlength="650" placeholder="Explain the main steps or user experience. Keep it at concept level." required></textarea></label>
+    <label>5. What would the concept need?<textarea id="invResources" rows="2" maxlength="300" placeholder="e.g. A simple app mock-up, paper cards, reusable materials"></textarea></label>
+    <label>6. What positive change could it make?<textarea id="invImpact" rows="2" maxlength="350" placeholder="Explain how it could help people or the environment." required></textarea></label>
+    <label class="invention-wide">7. What could be difficult, and how could you improve it?<textarea id="invLimits" rows="2" maxlength="350" placeholder="Think about cost, access, privacy, reliability or other limitations."></textarea></label>
+   </div>
+   <div class="invention-actions"><button class="button primary" type="submit">✦ Generate invention brief</button><button class="button secondary" type="button" id="inventionSave">Save draft on this device</button><button class="button secondary" type="button" id="inventionClear">Start fresh</button></div>
+   <p class="invention-status" id="inventionStatus" role="status" aria-live="polite">Your draft is kept in this browser only when you choose Save draft.</p>
+  </form>
+  <div class="invention-output" id="inventionOutput" aria-live="polite"><div class="invention-empty"><span>◇</span><h3>Your invention brief will appear here</h3><p>Complete the blueprint and generate a clear project brief you can review, improve and present.</p></div></div>
+  <div class="invention-responsibility"><strong>DESIGN RESPONSIBLY</strong><p>This workshop creates an educational concept, not a tested product. Consider safety, privacy, accessibility, cost and environmental effects. Any physical prototype should use age-appropriate materials and appropriate adult or teacher supervision.</p></div>
+ </div>
+</section>
+\n<section class="section impact-section" id="impact">
  <div class="section-heading"><div><div class="eyebrow">PURPOSE · PEOPLE · PLANET</div><h2>Innovation Hub</h2><p>Practical tools that help people learn, create, stay organised and make thoughtful choices.</p></div><span class="status-pill">COMMUNITY IMPACT</span></div>
  <div class="impact-hero"><div><span class="impact-kicker">THE PURPOSE OF HB STUDIO</span><h3>Technology should be <span>useful to everyone.</span></h3><p>HB STUDIO brings learning, creativity and everyday digital tools into one accessible space. It is designed to help students practise skills, explore ideas and build confidence through hands-on activities.</p></div><div class="impact-orb" aria-hidden="true">HB<br><small>CREATE · LEARN</small></div></div>
  <div class="impact-cards">
@@ -234,5 +260,5 @@
 <div class="hb-system-chip" aria-hidden="true"><i></i> HB SYSTEMS <b>ONLINE</b></div>
 
 
-<script type="module" src="app.js"></script><script defer src="hb-ai.js"></script><script defer src="impact.js"></script><script defer src="command-deck.js"></script><script defer src="project-workspace.js"></script><script defer src="learning-arena.js"></script>
+<script type="module" src="app.js"></script><script defer src="hb-ai.js"></script><script defer src="impact.js"></script><script defer src="command-deck.js"></script><script defer src="project-workspace.js"></script><script defer src="learning-arena.js"></script><script defer src="invention-workshop.js"></script>
 </body></html>
