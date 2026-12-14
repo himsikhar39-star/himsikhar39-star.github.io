@@ -170,10 +170,10 @@ function animate(){requestAnimationFrame(animate);orbit.update();renderer.render
 })();
 
 
-// HB STUDIO — game-style startup sequence. Plays on each fresh page load; always skippable.
+// HB STUDIO — game-style startup sequence. Plays automatically on each fresh page load.
 (()=>{
- const intro=document.getElementById('hbIntro'),skip=document.getElementById('hbIntroSkip');
- if(!intro||!skip)return;
+ const intro=document.getElementById('hbIntro');
+ if(!intro)return;
  const status=document.getElementById('hbIntroStatus'),percent=document.getElementById('hbIntroPercent');
  const steps=[['LOADING WORLDS',0],['POWERING CREATIVE TOOLS',24],['SYNCING KNOWLEDGE SYSTEMS',52],['PREPARING YOUR WORKSPACE',78],['ALL SYSTEMS READY',100]];
  let step=0;
@@ -181,7 +181,6 @@ function animate(){requestAnimationFrame(animate);orbit.update();renderer.render
  update();const ticker=setInterval(update,900);
  let closed=false;
  const hide=()=>{if(closed)return;closed=true;clearInterval(ticker);intro.classList.add('is-leaving');setTimeout(()=>intro.remove(),700)};
- skip.addEventListener('click',hide);
  const timer=setTimeout(hide,5200);
  intro.addEventListener('click',e=>{if(e.target===intro){clearTimeout(timer);hide()}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&intro.isConnected){clearTimeout(timer);hide()}},{once:true});
