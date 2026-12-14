@@ -18,7 +18,7 @@
 <header class="topbar">
  <a class="brand" href="#home">HB <span>STUDIO.</span></a>
  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
- <nav id="mainNav"><a href="#home">Home</a><a href="#hbAiSection">HB AI</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a><a href="#learningArena">Learning Arena</a><a href="#inventionWorkshop">Invention Lab</a><a href="#toolbox">Free Tools</a><a href="#mission">Mission Control</a><a href="#commandDeck">Command Deck</a><a href="#impact">Innovation Hub</a><a href="#projectWorkspace">My Workspace</a><button class="install-app-btn" id="installApp" type="button" aria-label="Install HB Studio app" hidden><span class="install-app-icon" aria-hidden="true">↧</span><span class="install-app-copy"><strong>GET THE APP</strong><small>INSTALL HB STUDIO</small></span><span class="install-app-spark" aria-hidden="true">✦</span></button></nav>
+ <nav id="mainNav"><a href="#home">Home</a><a href="#hbAiSection">HB AI</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a><a href="#learningArena">Learning Arena</a><a href="#inventionWorkshop">Invention Lab</a><a href="#communityImpact">Community Impact</a><a href="#toolbox">Free Tools</a><a href="#mission">Mission Control</a><a href="#commandDeck">Command Deck</a><a href="#impact">Innovation Hub</a><a href="#projectWorkspace">My Workspace</a><button class="install-app-btn" id="installApp" type="button" aria-label="Install HB Studio app" hidden><span class="install-app-icon" aria-hidden="true">↧</span><span class="install-app-copy"><strong>GET THE APP</strong><small>INSTALL HB STUDIO</small></span><span class="install-app-spark" aria-hidden="true">✦</span></button></nav>
 </header>
 <main>
 <section class="hero" id="home">
@@ -205,7 +205,44 @@
   <div class="invention-responsibility"><strong>DESIGN RESPONSIBLY</strong><p>This workshop creates an educational concept, not a tested product. Consider safety, privacy, accessibility, cost and environmental effects. Any physical prototype should use age-appropriate materials and appropriate adult or teacher supervision.</p></div>
  </div>
 </section>
-\n<section class="section impact-section" id="impact">
+\n
+<section class="section community-section" id="communityImpact">
+ <div class="section-heading"><div><div class="eyebrow">NOTICE · LISTEN · COLLABORATE · IMPROVE</div><h2>HB Community Impact Centre</h2><p>Explore everyday community challenges, design thoughtful solutions and prepare an idea that others can understand.</p></div><span class="status-pill">IDEAS FOR GOOD</span></div>
+ <div class="community-shell">
+  <div class="community-intro"><div><span class="community-kicker">FROM LOCAL CHALLENGE TO PRACTICAL ACTION</span><h3>Better communities begin with <span>better questions.</span></h3><p>Choose a challenge, understand who it affects, then create a realistic proposal. Start by listening to people and learning what is already being done.</p></div><div class="community-orbit" aria-hidden="true">◎<small>TOGETHER</small></div></div>
+  <div class="community-principles"><span>01 · Understand the issue</span><span>02 · Include different voices</span><span>03 · Start small and safe</span><span>04 · Learn and improve</span></div>
+  <div class="community-challenge-heading"><div><span class="community-kicker">EXPLORE CHALLENGES</span><h3>What could be better?</h3></div><p>These are example themes, not claims about your neighbourhood.</p></div>
+  <div class="community-challenge-grid" id="communityChallengeGrid">
+   <button type="button" class="community-challenge active" data-challenge="waste"><span>♻️</span><b>Waste & recycling</b><small>How might shared spaces become cleaner and make waste sorting easier?</small><i>EXPLORE CHALLENGE ↗</i></button>
+   <button type="button" class="community-challenge" data-challenge="learning"><span>📚</span><b>Learning access</b><small>How could people share books, skills or study support fairly?</small><i>EXPLORE CHALLENGE ↗</i></button>
+   <button type="button" class="community-challenge" data-challenge="water"><span>💧</span><b>Water awareness</b><small>How might people notice and reduce avoidable water waste?</small><i>EXPLORE CHALLENGE ↗</i></button>
+   <button type="button" class="community-challenge" data-challenge="access"><span>♿</span><b>Accessible spaces</b><small>How could public information and shared spaces work for more people?</small><i>EXPLORE CHALLENGE ↗</i></button>
+   <button type="button" class="community-challenge" data-challenge="green"><span>🌳</span><b>Greener places</b><small>How might a school or community care for plants and shade?</small><i>EXPLORE CHALLENGE ↗</i></button>
+   <button type="button" class="community-challenge" data-challenge="safety"><span>💡</span><b>Helpful information</b><small>How could clear, trusted information help people find everyday services?</small><i>EXPLORE CHALLENGE ↗</i></button>
+  </div>
+  <article class="community-insight" id="communityInsight" aria-live="polite"><span class="community-kicker">CHALLENGE BRIEF</span><h3>Waste & recycling</h3><p>Different types of waste can be confusing to sort. Clear signs and convenient collection points may help, where local facilities exist.</p><div><b>Questions to investigate</b><ul><li>What waste types are actually collected locally?</li><li>Are instructions easy to understand?</li><li>Who should be asked before suggesting a change?</li></ul></div></article>
+  <div class="community-builder">
+   <div class="community-builder-head"><div><span class="community-kicker">YOUR COMMUNITY IDEA BUILDER</span><h3>Turn an observation into a proposal.</h3><p>Use a general description. Do not enter private addresses, phone numbers, names or sensitive personal details.</p></div><span class="status-pill">SAVED ON THIS DEVICE</span></div>
+   <form id="communityIdeaForm" class="community-form">
+    <label>Proposal title<input id="communityTitle" maxlength="80" placeholder="e.g. Clearer recycling signs" required></label>
+    <label>Challenge area<select id="communityArea"><option>Waste & recycling</option><option>Learning access</option><option>Water awareness</option><option>Accessible spaces</option><option>Greener places</option><option>Helpful information</option><option>Other community idea</option></select></label>
+    <label class="community-wide">What have you noticed? (Describe the issue, not a person.)<textarea id="communityProblem" rows="3" maxlength="450" placeholder="What seems difficult, and why does it matter?" required></textarea></label>
+    <label>Who could benefit?<input id="communityPeople" maxlength="160" placeholder="e.g. Students, visitors and local residents" required></label>
+    <label>What is your proposed solution?<textarea id="communitySolution" rows="3" maxlength="450" placeholder="Describe a practical first step." required></textarea></label>
+    <label>First safe action<select id="communityAction"><option>Ask a teacher or trusted community adult for feedback</option><option>Learn from reliable public information</option><option>Create a paper or digital awareness design</option><option>Ask for feedback without collecting personal data</option><option>Plan a supervised school activity</option></select></label>
+    <label>How will you know it helped?<input id="communityMeasure" maxlength="220" placeholder="e.g. Feedback, clearer instructions or less confusion"></label>
+    <label class="community-wide">What might be a limitation or risk?<textarea id="communityLimits" rows="2" maxlength="300" placeholder="Consider cost, access, permission, safety and maintenance."></textarea></label>
+    <div class="community-actions"><button class="button primary" type="submit">✦ Create impact proposal</button><button class="button secondary" type="button" id="communitySave">Save draft</button><button class="button secondary" type="button" id="communityReset">Start fresh</button></div>
+    <p id="communityStatus" class="community-status" role="status" aria-live="polite">Drafts stay in this browser. Nothing is publicly posted.</p>
+   </form>
+   <div id="communityOutput" class="community-output" aria-live="polite"><div class="community-empty"><span>◎</span><h3>Your proposal will appear here</h3><p>Choose a challenge and complete the idea builder to create a share-ready summary.</p></div></div>
+   <div class="community-saved-area"><div><b>MY SAVED IDEAS</b><small>Private to this browser on this device</small></div><div id="communitySavedList" class="community-saved-list"></div></div>
+  </div>
+  <div class="community-responsibility"><b>REAL-WORLD RESPONSIBILITY</b><p>This centre is an educational idea-planning tool, not a public forum. It does not publish submissions or contact local authorities. Before taking action, check facts, seek permission and involve a teacher or trusted adult. Do not enter personal or identifying information. Any real-world activity should be safe, inclusive and appropriately supervised.</p></div>
+ </div>
+</section>
+
+<section class="section impact-section" id="impact">
  <div class="section-heading"><div><div class="eyebrow">PURPOSE · PEOPLE · PLANET</div><h2>Innovation Hub</h2><p>Practical tools that help people learn, create, stay organised and make thoughtful choices.</p></div><span class="status-pill">COMMUNITY IMPACT</span></div>
  <div class="impact-hero"><div><span class="impact-kicker">THE PURPOSE OF HB STUDIO</span><h3>Technology should be <span>useful to everyone.</span></h3><p>HB STUDIO brings learning, creativity and everyday digital tools into one accessible space. It is designed to help students practise skills, explore ideas and build confidence through hands-on activities.</p></div><div class="impact-orb" aria-hidden="true">HB<br><small>CREATE · LEARN</small></div></div>
  <div class="impact-cards">
@@ -260,5 +297,5 @@
 <div class="hb-system-chip" aria-hidden="true"><i></i> HB SYSTEMS <b>ONLINE</b></div>
 
 
-<script type="module" src="app.js"></script><script defer src="hb-ai.js"></script><script defer src="impact.js"></script><script defer src="command-deck.js"></script><script defer src="project-workspace.js"></script><script defer src="learning-arena.js"></script><script defer src="invention-workshop.js"></script>
+<script type="module" src="app.js"></script><script defer src="hb-ai.js"></script><script defer src="impact.js"></script><script defer src="command-deck.js"></script><script defer src="project-workspace.js"></script><script defer src="learning-arena.js"></script><script defer src="invention-workshop.js"></script><script defer src="community-impact.js"></script>
 </body></html>
