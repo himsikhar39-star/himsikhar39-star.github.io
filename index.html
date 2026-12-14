@@ -18,7 +18,7 @@
 <header class="topbar">
  <a class="brand" href="#home">HB <span>STUDIO.</span></a>
  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
- <nav id="mainNav"><a href="#home">Home</a><a href="#hbAiSection">HB AI</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a><a href="#learningArena">Learning Arena</a><a href="#inventionWorkshop">Invention Lab</a><a href="#communityImpact">Community Impact</a><a href="#toolbox">Free Tools</a><a href="#mission">Mission Control</a><a href="#commandDeck">Command Deck</a><a href="#impact">Innovation Hub</a><a href="#projectWorkspace">My Workspace</a><button class="install-app-btn" id="installApp" type="button" aria-label="Install HB Studio app" hidden><span class="install-app-icon" aria-hidden="true">↧</span><span class="install-app-copy"><strong>GET THE APP</strong><small>INSTALL HB STUDIO</small></span><span class="install-app-spark" aria-hidden="true">✦</span></button></nav>
+ <nav id="mainNav"><a href="#home">Home</a><a href="#hbAiSection">HB AI</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a><a href="#learningArena">Learning Arena</a><a href="#inventionWorkshop">Invention Lab</a><a href="#globalKnowledge">Global Knowledge</a><a href="#communityImpact">Community Impact</a><a href="#toolbox">Free Tools</a><a href="#mission">Mission Control</a><a href="#commandDeck">Command Deck</a><a href="#impact">Innovation Hub</a><a href="#projectWorkspace">My Workspace</a><button class="install-app-btn" id="installApp" type="button" aria-label="Install HB Studio app" hidden><span class="install-app-icon" aria-hidden="true">↧</span><span class="install-app-copy"><strong>GET THE APP</strong><small>INSTALL HB STUDIO</small></span><span class="install-app-spark" aria-hidden="true">✦</span></button></nav>
 </header>
 <main>
 <section class="hero" id="home">
@@ -179,6 +179,28 @@
  </div>
 </section>
 
+
+
+<section class="section knowledge-section" id="globalKnowledge">
+ <div class="section-heading"><div><div class="eyebrow">EXPLORE · QUESTION · DISCOVER</div><h2>HB Global Knowledge Centre</h2><p>A hands-on learning library for curious minds. Explore big ideas, understand how things work and test what you discover.</p></div><span class="status-pill">KNOWLEDGE IS POWER</span></div>
+ <div class="knowledge-shell">
+  <div class="knowledge-hero"><div><span class="knowledge-kicker">YOUR WINDOW TO THE WORLD</span><h3>Stay curious.<br><span>Go beyond the ordinary.</span></h3><p>From tiny atoms to distant galaxies, explore clear explanations, surprising connections and questions worth investigating.</p><a class="button primary" href="#knowledgeExplore">Explore the library ↓</a></div><div class="knowledge-globe" aria-hidden="true"><span>🌐</span><small>LEARN · EXPLORE</small></div></div>
+  <div class="knowledge-stats"><div><b id="knowledgeTopicCount">18</b><small>LEARNING TOPICS</small></div><div><b id="knowledgeSavedCount">0</b><small>SAVED TOPICS</small></div><div><b id="knowledgeQuizCount">0</b><small>QUIZZES COMPLETED</small></div></div>
+  <div class="knowledge-explore" id="knowledgeExplore">
+   <div class="knowledge-library-head"><div><span class="knowledge-kicker">THE DISCOVERY LIBRARY</span><h3>What would you like to explore?</h3></div><span class="status-pill">LEARN AT YOUR PACE</span></div>
+   <label class="knowledge-search-label" for="knowledgeSearch">Search the knowledge library</label><input id="knowledgeSearch" class="knowledge-search" type="search" placeholder="Search topics, ideas or keywords…" autocomplete="off">
+   <div class="knowledge-filters" id="knowledgeFilters" aria-label="Filter knowledge topics"><button type="button" class="active" data-filter="All">All topics</button><button type="button" data-filter="Science">Science</button><button type="button" data-filter="Space">Space</button><button type="button" data-filter="Technology">Technology</button><button type="button" data-filter="Inventions">Inventions</button><button type="button" data-filter="Nature">Nature</button><button type="button" data-filter="Discoveries">Discoveries</button></div>
+   <div class="knowledge-card-grid" id="knowledgeCardGrid" aria-live="polite"></div>
+   <p class="knowledge-no-results" id="knowledgeNoResults" hidden>No matching topics yet. Try another search or category.</p>
+  </div>
+  <div class="knowledge-reader" id="knowledgeReader" aria-live="polite"><div class="knowledge-reader-empty"><span>✧</span><h3>Choose a topic to begin</h3><p>Open any library card to read its explanation, explore a real-world connection and answer a quick knowledge check.</p></div></div>
+  <div class="knowledge-bottom-grid">
+   <article class="knowledge-feature"><span class="knowledge-kicker">DAILY CURIOSITY</span><h3>One question. A universe of ideas.</h3><p id="knowledgeDailyQuestion">Why does the Moon appear to change shape?</p><button class="button secondary" type="button" id="knowledgeDailyReveal">Reveal a clue</button><p id="knowledgeDailyClue" class="knowledge-clue" hidden>The Moon's shape does not physically change. We see different portions of its sunlit half as it orbits Earth.</p><button class="button secondary" type="button" id="knowledgeNewQuestion">Another question ↻</button></article>
+   <article class="knowledge-feature"><span class="knowledge-kicker">YOUR LEARNING COLLECTION</span><h3>Saved discoveries</h3><p>Bookmark topics you want to revisit. Your collection stays on this device.</p><div id="knowledgeSavedList" class="knowledge-saved-list"></div><small class="knowledge-footnote">No account needed. Browser storage may be cleared by your device settings.</small></article>
+  </div>
+  <div class="knowledge-method"><b>THINK LIKE A RESEARCHER</b><div><span>01 · Ask a clear question</span><span>02 · Check reliable sources</span><span>03 · Compare explanations</span><span>04 · Explain what you learned</span></div><p>Knowledge Centre articles are short educational introductions. For school projects or important decisions, verify details with trusted books, teachers and official science or education organisations. Some topics simplify complex ideas.</p></div>
+ </div>
+</section>
 
 <section class="section invention-section" id="inventionWorkshop">
  <div class="section-heading"><div><div class="eyebrow">NOTICE · IMAGINE · DESIGN · IMPACT</div><h2>Digital Invention Workshop</h2><p>Turn a real-world problem into a thoughtful invention concept and a presentation-ready project brief.</p></div><span class="status-pill">IDEA TO IMPACT</span></div>
