@@ -232,8 +232,52 @@ function animate(){requestAnimationFrame(animate);orbit.update();renderer.render
 (()=>{
  const $=id=>document.getElementById(id);
  const qrBtn=$('makeQR'),qrText=$('qrText'),qrStage=$('qrStage'),qrDownload=$('downloadQR');
- if(qrBtn){qrBtn.addEventListener('click',()=>{const value=qrText.value.trim();if(!value){toast('Enter a link or message first.');return}qrBtn.disabled=true;qrBtn.textContent='Loading QR engine…';const generate=()=>{try{qrStage.innerHTML='';new QRCode(qrStage,{text:value,width:220,height:220,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});qrDownload.disabled=false;qrBtn.textContent='Regenerate QR'}catch{qrStage.textContent='Could not generate this QR.';qrBtn.textContent='Try again'}finally{qrBtn.disabled=false}};if(window.QRCode){generate();return}let script=document.querySelector('script[data-hb-qrcode]');if(!script){script=document.createElement('script');script.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';script.dataset.hbQrcode='1';document.head.appendChild(script)}script.addEventListener('load',generate,{once:true});script.addEventListener('error',()=>{qrBtn.disabled=false;qrBtn.textContent='Try again';toast('QR engine could not load. Check your connection.')},{once:true})})}
- qrDownload?.addEventListener('click',()=>{const canvas=qrStage.querySelector('canvas'),img=qrStage.querySelector('img'),url=canvas?.toDataURL('image/png')||img?.src;if(!url)return;const a=document.createElement('a');a.href=url;a.download='hb-studio-qr.png';a.click()});
+ const qrDark=$('qrDark'),qrLight=$('qrLight'),qrLogoInput=$('qrLogo');
+ let qrLogoImage=null,qrGenerated=false;
+ const drawQR=()=>{
+  if(!qrStage)return;
+  const source=qrStage.querySelector('canvas')||qrStage.querySelector('img');
+  if(!source)return;
+  const size=600,output=document.createElement('canvas');output.width=size;output.height=size;
+  const ctx=output.getContext('2d');ctx.fillStyle=qrLight?.value||'#ffffff';ctx.fillRect(0,0,size,size);
+  ctx.imageSmoothingEnabled=false;ctx.drawImage(source,0,0,size,size);
+  if(qrLogoImage){
+   const logoSize=size*0.19,pad=size*0.025,x=(size-logoSize)/2,y=(size-logoSize)/2;
+   ctx.fillStyle='#ffffff';ctx.beginPath();ctx.roundRect(x-pad,y-pad,logoSize+pad*2,logoSize+pad*2,size*0.025);ctx.fill();
+   const ratio=Math.min(logoSize/qrLogoImage.width,logoSize/qrLogoImage.height),w=qrLogoImage.width*ratio,h=qrLogoImage.height*ratio;
+   ctx.drawImage(qrLogoImage,(size-w)/2,(size-h)/2,w,h);
+  }
+  qrStage.querySelectorAll('.qr-composite-preview').forEach(el=>el.remove());
+  const preview=document.createElement('img');preview.className='qr-composite-preview';preview.alt='Generated static QR code';preview.src=output.toDataURL('image/png');preview.style.cssText='width:220px;height:220px;image-rendering:pixelated;display:block;margin:auto';
+  qrStage.innerHTML='';qrStage.appendChild(preview);qrStage.dataset.qrPng=preview.src;
+  qrDownload.disabled=false;qrGenerated=true;
+ };
+ const generateQR=()=>{
+  const value=qrText?.value.trim();if(!value){toast('Enter a link or message first.');return}
+  if(!window.QRCode){toast('QR engine is still loading. Try again in a moment.');return}
+  qrBtn.disabled=true;qrBtn.textContent='Generating…';
+  try{
+   qrStage.innerHTML='';
+   new QRCode(qrStage,{text:value,width:600,height:600,colorDark:qrDark?.value||'#111111',colorLight:qrLight?.value||'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+   const wait=()=>{if(qrStage.querySelector('canvas')||qrStage.querySelector('img')){drawQR();qrBtn.textContent='Regenerate QR';qrBtn.disabled=false}else requestAnimationFrame(wait)};
+   requestAnimationFrame(wait);
+  }catch{qrStage.textContent='Could not generate this QR.';qrBtn.textContent='Try again';qrBtn.disabled=false}
+ };
+ if(qrBtn){qrBtn.addEventListener('click',()=>{
+  if(window.QRCode){generateQR();return}
+  qrBtn.disabled=true;qrBtn.textContent='Loading QR engine…';
+  let script=document.querySelector('script[data-hb-qrcode]');
+  if(!script){script=document.createElement('script');script.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';script.dataset.hbQrcode='1';document.head.appendChild(script)}
+  script.addEventListener('load',generateQR,{once:true});
+  script.addEventListener('error',()=>{qrBtn.disabled=false;qrBtn.textContent='Try again';toast('QR engine could not load. Check your connection.')},{once:true});
+ })}
+ qrLogoInput?.addEventListener('change',()=>{
+  const file=qrLogoInput.files?.[0];if(!file)return;
+  if(!file.type.startsWith('image/')){toast('Choose an image file.');return}
+  const reader=new FileReader();reader.onload=()=>{const image=new Image();image.onload=()=>{qrLogoImage=image;if(qrGenerated)generateQR();toast('Logo added. Generate your QR again to preview it.')};image.src=reader.result};reader.readAsDataURL(file);
+ });
+ [qrDark,qrLight].forEach(input=>input?.addEventListener('input',()=>{if(qrText?.value.trim()&&qrGenerated)generateQR()}));
+ qrDownload?.addEventListener('click',()=>{const url=qrStage.dataset.qrPng;if(!url)return;const a=document.createElement('a');a.href=url;a.download='hb-studio-static-qr.png';a.click()});
  let duration=1500,remaining=duration,timer=null;const clock=$('focusClock'),status=$('focusStatus'),start=$('focusStart');const paint=()=>{if(clock)clock.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')};const stop=()=>{clearInterval(timer);timer=null;if(start)start.textContent='Resume'};
  document.querySelectorAll('[data-focus]').forEach(b=>b.addEventListener('click',()=>{stop();duration=Number(b.dataset.focus)*60;remaining=duration;paint();status.textContent='Timer set. Press Start when ready.';start.textContent='Start'}));start?.addEventListener('click',()=>{if(timer){stop();status.textContent='Paused. Resume whenever you like.';return}if(remaining<=0)remaining=duration;start.textContent='Pause';status.textContent='Focus session in progress.';timer=setInterval(()=>{remaining--;paint();if(remaining<=0){stop();status.textContent='Session complete. Take a short break!';start.textContent='Start again';toast('Focus session complete!')}},1000)});$('focusReset')?.addEventListener('click',()=>{stop();remaining=duration;paint();status.textContent='Timer reset.';start.textContent='Start'});paint();
  const canvas=$('faviconCanvas'),ctx=canvas?.getContext('2d');function drawIcon(){if(!ctx)return;const label=$('faviconText').value.trim().slice(0,3)||'HB';ctx.clearRect(0,0,256,256);ctx.fillStyle=$('faviconBg').value;ctx.beginPath();ctx.roundRect(0,0,256,256,48);ctx.fill();ctx.fillStyle=$('faviconFg').value;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='700 '+(label.length>2?94:122)+'px Arial';ctx.fillText(label,128,133)}['faviconText','faviconBg','faviconFg'].forEach(id=>$(id)?.addEventListener('input',drawIcon));drawIcon();$('downloadFavicon')?.addEventListener('click',()=>{const a=document.createElement('a');a.download='hb-studio-favicon.png';a.href=canvas.toDataURL('image/png');a.click()});
