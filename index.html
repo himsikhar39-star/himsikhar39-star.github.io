@@ -18,7 +18,7 @@
 <header class="topbar">
  <a class="brand" href="#home">HB <span>STUDIO.</span></a>
  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
- <nav id="mainNav"><a href="#home">Home</a><a href="#hbAiSection">HB AI</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a><a href="#toolbox">Free Tools</a><a href="#mission">Mission Control</a><button class="install-app-btn" id="installApp" type="button" aria-label="Install HB Studio app" hidden><span class="install-app-icon" aria-hidden="true">↧</span><span class="install-app-copy"><strong>GET THE APP</strong><small>INSTALL HB STUDIO</small></span><span class="install-app-spark" aria-hidden="true">✦</span></button></nav>
+ <nav id="mainNav"><a href="#home">Home</a><a href="#hbAiSection">HB AI</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a><a href="#toolbox">Free Tools</a><a href="#mission">Mission Control</a><a href="#impact">Innovation Hub</a><button class="install-app-btn" id="installApp" type="button" aria-label="Install HB Studio app" hidden><span class="install-app-icon" aria-hidden="true">↧</span><span class="install-app-copy"><strong>GET THE APP</strong><small>INSTALL HB STUDIO</small></span><span class="install-app-spark" aria-hidden="true">✦</span></button></nav>
 </header>
 <main>
 <section class="hero" id="home">
@@ -142,7 +142,30 @@
  </div>
  <div class="hb-ai-settings" id="hbAiSettings" hidden><div class="hb-ai-settings-card" role="dialog" aria-modal="true" aria-labelledby="hbAiSettingsTitle"><button class="hb-ai-close" id="hbAiSettingsClose" aria-label="Close settings">×</button><div class="eyebrow">SECURE CONNECTION</div><h3 id="hbAiSettingsTitle">Connect your AI backend</h3><p>Paste your deployed backend URL. Keep provider API keys on the backend—never in this website.</p><label>Backend URL<input id="hbAiEndpoint" type="url" placeholder="https://your-worker.example.workers.dev"></label><div class="hb-ai-settings-actions"><button class="button secondary" id="hbAiTest" type="button">Test connection</button><button class="button primary" id="hbAiSaveEndpoint" type="button">Save connection</button></div><small id="hbAiSettingsStatus">Connection URL is stored only in this browser.</small></div></div>
 </section>
-</main>
+
+<section class="section impact-section" id="impact">
+ <div class="section-heading"><div><div class="eyebrow">PURPOSE · PEOPLE · PLANET</div><h2>Innovation Hub</h2><p>Practical tools that help people learn, create, stay organised and make thoughtful choices.</p></div><span class="status-pill">COMMUNITY IMPACT</span></div>
+ <div class="impact-hero"><div><span class="impact-kicker">THE PURPOSE OF HB STUDIO</span><h3>Technology should be <span>useful to everyone.</span></h3><p>HB STUDIO brings learning, creativity and everyday digital tools into one accessible space. It is designed to help students practise skills, explore ideas and build confidence through hands-on activities.</p></div><div class="impact-orb" aria-hidden="true">HB<br><small>CREATE · LEARN</small></div></div>
+ <div class="impact-cards">
+  <article><b>01 / LEARN</b><h3>Understand concepts</h3><p>Use coding lessons, quizzes, circuit simulations and learning support to explore topics through practice.</p></article>
+  <article><b>02 / CREATE</b><h3>Turn ideas into projects</h3><p>Build 3D models, design graphics, make mini-games and prototype simple websites.</p></article>
+  <article><b>03 / ORGANISE</b><h3>Make study time useful</h3><p>Plan tasks, track progress and use focus sessions to build consistent study habits.</p></article>
+  <article><b>04 / CARE</b><h3>Think about our planet</h3><p>Explore small actions that can reduce waste and encourage responsible use of resources.</p></article>
+ </div>
+ <div class="impact-workspace">
+  <article class="impact-panel"><div class="eyebrow">STUDENT PRODUCTIVITY</div><h3>My Study Planner</h3><p>Add a task and track it on this device. Your list stays in this browser.</p><form id="studyTaskForm" class="study-task-form"><input id="studyTaskInput" maxlength="100" placeholder="e.g. Revise science chapter 2" aria-label="Study task" required><button class="button primary" type="submit">＋ Add task</button></form><div id="studyTaskList" class="study-task-list" aria-live="polite"></div><small id="studyTaskSummary" class="tiny-note">Your progress appears here.</small></article>
+  <article class="impact-panel"><div class="eyebrow">ECO MISSION</div><h3>Small actions, shared impact</h3><p>Try one practical action today. Tick it when completed.</p><div class="eco-list"><label><input type="checkbox" data-eco="lights"> Switch off unused lights</label><label><input type="checkbox" data-eco="bottle"> Carry a reusable water bottle</label><label><input type="checkbox" data-eco="paper"> Use both sides of paper</label><label><input type="checkbox" data-eco="waste"> Sort waste where facilities exist</label><label><input type="checkbox" data-eco="water"> Avoid wasting water</label></div><div class="eco-progress"><span id="ecoProgress">0 of 5 actions completed</span><div><i id="ecoProgressBar"></i></div></div><small class="tiny-note">A learning activity—not a measurement of your actual environmental footprint.</small></article>
+ </div>
+ <div class="impact-faq"><div class="eyebrow">PROJECT PRESENTATION MODE</div><h3>Questions your teacher may ask</h3>
+  <details><summary>What is the purpose of HB STUDIO?</summary><p>Its purpose is to make useful digital learning and creative tools easier to access in one place, helping users learn by doing and turn ideas into small projects.</p></details>
+  <details><summary>How is it useful to other people?</summary><p>Students can practise coding, explore simulated circuits, organise study tasks and create digital projects. Beginners can use the tools without installing specialist software for many activities.</p></details>
+  <details><summary>Who can use it?</summary><p>Students, teachers, beginner creators and curious learners. Some features need an internet connection and a modern browser.</p></details>
+  <details><summary>What makes it different?</summary><p>It combines several learning and creator tools—such as 3D building, coding practice, circuit simulation, quizzes and productivity features—in one project.</p></details>
+  <details><summary>Does it solve every real-world problem?</summary><p>No. It is an educational prototype. Simulations are simplified, live data depends on external providers, and AI features require a properly configured backend.</p></details>
+ </div>
+ <p class="impact-note">Responsible use: protect personal information, check AI-generated answers, take breaks and use simulations as learning aids—not as substitutes for expert guidance or supervised practical work.</p>
+</section>
+\n</main>
 <footer><a class="brand" href="#home">HB <span>STUDIO.</span></a><p>Make ideas visible. Keep learning. Keep creating.</p><small>© <span id="year"></span> HB STUDIO</small></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="hb-intro" id="hbIntro" aria-label="HB Studio intro" aria-live="polite"><div class="hb-intro-grid"></div><div class="hb-intro-content"><div class="hb-intro-ring"><span>HB</span></div><p class="hb-intro-kicker">YOUR CREATIVE SPACE IS READY</p><h2>WELCOME, <span>CREATOR</span></h2><div class="hb-intro-line"><i></i></div><p class="hb-intro-tag">WELCOME BACK TO HB STUDIO · CREATE WITHOUT LIMITS</p><button id="hbIntroSkip" type="button">ENTER EXPERIENCE&nbsp; ↗</button></div><span class="hb-intro-corner">SYSTEM ONLINE <b>●</b></span></div>
@@ -161,5 +184,5 @@
 <div class="hb-system-chip" aria-hidden="true"><i></i> HB SYSTEMS <b>ONLINE</b></div>
 
 
-<script type="module" src="app.js"></script><script defer src="hb-ai.js"></script>
+<script type="module" src="app.js"></script><script defer src="hb-ai.js"></script><script defer src="impact.js"></script>
 </body></html>
