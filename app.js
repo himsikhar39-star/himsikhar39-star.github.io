@@ -170,15 +170,19 @@ function animate(){requestAnimationFrame(animate);orbit.update();renderer.render
 })();
 
 
-// HB STUDIO — cinematic welcome, shown once per browser tab session and always skippable.
+// HB STUDIO — game-style startup sequence. Plays on each fresh page load; always skippable.
 (()=>{
  const intro=document.getElementById('hbIntro'),skip=document.getElementById('hbIntroSkip');
  if(!intro||!skip)return;
- const hide=()=>{intro.classList.add('is-leaving');try{sessionStorage.setItem('hbIntroSeen','1')}catch{};setTimeout(()=>intro.remove(),700)};
- let seen=false;try{seen=sessionStorage.getItem('hbIntroSeen')==='1'}catch{}
- if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){intro.remove();return}
+ const status=document.getElementById('hbIntroStatus'),percent=document.getElementById('hbIntroPercent');
+ const steps=[['LOADING WORLDS',0],['POWERING CREATIVE TOOLS',24],['SYNCING KNOWLEDGE SYSTEMS',52],['PREPARING YOUR WORKSPACE',78],['ALL SYSTEMS READY',100]];
+ let step=0;
+ const update=()=>{if(status)status.textContent=steps[step][0];if(percent)percent.textContent=String(steps[step][1]).padStart(2,'0')+'%';step=Math.min(step+1,steps.length-1)};
+ update();const ticker=setInterval(update,900);
+ let closed=false;
+ const hide=()=>{if(closed)return;closed=true;clearInterval(ticker);intro.classList.add('is-leaving');setTimeout(()=>intro.remove(),700)};
  skip.addEventListener('click',hide);
- const timer=setTimeout(hide,2600);
+ const timer=setTimeout(hide,5200);
  intro.addEventListener('click',e=>{if(e.target===intro){clearTimeout(timer);hide()}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&intro.isConnected){clearTimeout(timer);hide()}},{once:true});
 })();
