@@ -18,7 +18,7 @@
 <header class="topbar">
  <a class="brand" href="#home">HB <span>STUDIO.</span></a>
  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
- <nav id="mainNav"><a href="#home">Home</a><a href="#hbAiSection">HB AI</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a><a href="#toolbox">Free Tools</a><a href="#mission">Mission Control</a><a href="#commandDeck">Command Deck</a><a href="#impact">Innovation Hub</a><button class="install-app-btn" id="installApp" type="button" aria-label="Install HB Studio app" hidden><span class="install-app-icon" aria-hidden="true">↧</span><span class="install-app-copy"><strong>GET THE APP</strong><small>INSTALL HB STUDIO</small></span><span class="install-app-spark" aria-hidden="true">✦</span></button></nav>
+ <nav id="mainNav"><a href="#home">Home</a><a href="#hbAiSection">HB AI</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a><a href="#toolbox">Free Tools</a><a href="#mission">Mission Control</a><a href="#commandDeck">Command Deck</a><a href="#impact">Innovation Hub</a><a href="#projectWorkspace">My Workspace</a><button class="install-app-btn" id="installApp" type="button" aria-label="Install HB Studio app" hidden><span class="install-app-icon" aria-hidden="true">↧</span><span class="install-app-copy"><strong>GET THE APP</strong><small>INSTALL HB STUDIO</small></span><span class="install-app-spark" aria-hidden="true">✦</span></button></nav>
 </header>
 <main>
 <section class="hero" id="home">
@@ -174,7 +174,20 @@
   <article><b>03 / ORGANISE</b><h3>Make study time useful</h3><p>Plan tasks, track progress and use focus sessions to build consistent study habits.</p></article>
   <article><b>04 / CARE</b><h3>Think about our planet</h3><p>Explore small actions that can reduce waste and encourage responsible use of resources.</p></article>
  </div>
- <div class="impact-workspace">
+ <div class="project-workspace" id="projectWorkspace">
+  <div class="workspace-heading"><div><div class="eyebrow">BUILD · TRACK · REFLECT</div><h3>My Project Workspace</h3><p>Keep a simple record of ideas and inventions, track their stage and export a backup. Your entries stay in this browser.</p></div><span class="status-pill">PRIVATE · DEVICE-LOCAL</span></div>
+  <form id="projectLogForm" class="project-log-form">
+   <label>Project name<input id="projectLogName" maxlength="80" placeholder="e.g. Smart classroom energy saver" required></label>
+   <label>Project area<select id="projectLogCategory"><option>Technology</option><option>Environment</option><option>Science</option><option>Art & Design</option><option>Learning</option><option>Community</option><option>Other</option></select></label>
+   <label>Current stage<select id="projectLogStage"><option>Idea</option><option>Planning</option><option>Building</option><option>Testing</option><option>Completed</option></select></label>
+   <label class="project-log-wide">What are you trying to achieve?<textarea id="projectLogDescription" rows="3" maxlength="600" placeholder="Describe the problem, who it could help and what you plan to make."></textarea></label>
+   <div class="project-log-actions"><button class="button primary" type="submit">＋ Save project</button><button class="button secondary" id="projectLogExport" type="button">Export backup</button><button class="button secondary" id="projectLogClear" type="button">Clear all</button></div>
+  </form>
+  <div class="project-log-summary"><strong id="projectLogCount">0 projects</strong><span id="projectLogProgress">Start by recording an idea.</span></div>
+  <div id="projectLogList" class="project-log-list" aria-live="polite"></div>
+  <small class="tiny-note">Privacy note: project records are saved in local browser storage on this device. They are not uploaded to HB STUDIO. Export a backup before clearing browser data or changing devices.</small>
+ </div>
+<div class="impact-workspace">
   <article class="impact-panel"><div class="eyebrow">STUDENT PRODUCTIVITY</div><h3>My Study Planner</h3><p>Add a task and track it on this device. Your list stays in this browser.</p><form id="studyTaskForm" class="study-task-form"><input id="studyTaskInput" maxlength="100" placeholder="e.g. Revise science chapter 2" aria-label="Study task" required><button class="button primary" type="submit">＋ Add task</button></form><div id="studyTaskList" class="study-task-list" aria-live="polite"></div><small id="studyTaskSummary" class="tiny-note">Your progress appears here.</small></article>
   <article class="impact-panel"><div class="eyebrow">ECO MISSION</div><h3>Small actions, shared impact</h3><p>Try one practical action today. Tick it when completed.</p><div class="eco-list"><label><input type="checkbox" data-eco="lights"> Switch off unused lights</label><label><input type="checkbox" data-eco="bottle"> Carry a reusable water bottle</label><label><input type="checkbox" data-eco="paper"> Use both sides of paper</label><label><input type="checkbox" data-eco="waste"> Sort waste where facilities exist</label><label><input type="checkbox" data-eco="water"> Avoid wasting water</label></div><div class="eco-progress"><span id="ecoProgress">0 of 5 actions completed</span><div><i id="ecoProgressBar"></i></div></div><small class="tiny-note">A learning activity—not a measurement of your actual environmental footprint.</small></article>
  </div>
@@ -206,5 +219,5 @@
 <div class="hb-system-chip" aria-hidden="true"><i></i> HB SYSTEMS <b>ONLINE</b></div>
 
 
-<script type="module" src="app.js"></script><script defer src="hb-ai.js"></script><script defer src="impact.js"></script><script defer src="command-deck.js"></script>
+<script type="module" src="app.js"></script><script defer src="hb-ai.js"></script><script defer src="impact.js"></script><script defer src="command-deck.js"></script><script defer src="project-workspace.js"></script>
 </body></html>
