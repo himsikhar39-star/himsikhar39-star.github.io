@@ -18,7 +18,7 @@
 <header class="topbar">
  <a class="brand" href="#home">HB <span>STUDIO.</span></a>
  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
- <nav id="mainNav"><a href="#home">Home</a><a href="#hbAiSection">HB AI</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a><a href="#learningArena">Learning Arena</a><a href="#inventionWorkshop">Invention Lab</a><a href="#globalKnowledge">Global Knowledge</a><a href="#communityImpact">Community Impact</a><a href="#toolbox">Free Tools</a><a href="#mission">Mission Control</a><a href="#commandDeck">Command Deck</a><a href="#impact">Innovation Hub</a><a href="#projectWorkspace">My Workspace</a><button class="install-app-btn" id="installApp" type="button" aria-label="Install HB Studio app" hidden><span class="install-app-icon" aria-hidden="true">↧</span><span class="install-app-copy"><strong>GET THE APP</strong><small>INSTALL HB STUDIO</small></span><span class="install-app-spark" aria-hidden="true">✦</span></button></nav>
+ <nav id="mainNav"><a href="#home">Home</a><a href="#hbAiSection">HB AI</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a><a href="#learningArena">Learning Arena</a><a href="#inventionWorkshop">Invention Lab</a><a href="#globalKnowledge">Global Knowledge</a><a href="#futureLab">Future Lab</a><a href="#communityImpact">Community Impact</a><a href="#toolbox">Free Tools</a><a href="#mission">Mission Control</a><a href="#commandDeck">Command Deck</a><a href="#impact">Innovation Hub</a><a href="#projectWorkspace">My Workspace</a><button class="install-app-btn" id="installApp" type="button" aria-label="Install HB Studio app" hidden><span class="install-app-icon" aria-hidden="true">↧</span><span class="install-app-copy"><strong>GET THE APP</strong><small>INSTALL HB STUDIO</small></span><span class="install-app-spark" aria-hidden="true">✦</span></button></nav>
 </header>
 <main>
 <section class="hero" id="home">
@@ -264,6 +264,42 @@
  </div>
 </section>
 
+<section class="section" id="futureLab">
+ <div class="section-heading"><div><div class="eyebrow">IMAGINE · EXPLORE · DESIGN</div><h2>HB Future Lab</h2><p>Explore possible futures and turn big ideas into thoughtful concept plans.</p></div><span class="status-pill">FUTURE CONCEPT SIMULATOR</span></div>
+ <div class="future-shell">
+  <div class="future-hero"><div><span class="future-kicker">TOMORROW STARTS WITH A QUESTION</span><h3>Design a future that <span>works for people.</span></h3><p>Choose a scenario, balance priorities and discover the opportunities and trade-offs behind your idea. Every result is an educational concept—not a prediction or tested engineering design.</p></div><div class="future-orbit" aria-hidden="true"><span>✧</span><small>FUTURE / LAB</small></div></div>
+  <div class="future-scenario-head"><div><span class="future-kicker">01 / CHOOSE A WORLD TO IMPROVE</span><h3>Explore a future scenario</h3></div><span id="futureScenarioCount">7 SCENARIOS</span></div>
+  <div class="future-scenario-grid" id="futureScenarioGrid" aria-label="Future scenarios">
+   <button type="button" class="future-scenario active" data-scenario="city"><span>🏙️</span><b>Smart city</b><small>Make urban life cleaner, safer and more accessible.</small></button>
+   <button type="button" class="future-scenario" data-scenario="energy"><span>☀️</span><b>Clean energy</b><small>Imagine a reliable, lower-impact energy system.</small></button>
+   <button type="button" class="future-scenario" data-scenario="transport"><span>🚉</span><b>Future transport</b><small>Connect people with inclusive, efficient mobility.</small></button>
+   <button type="button" class="future-scenario" data-scenario="homes"><span>🏡</span><b>Resilient homes</b><small>Plan comfortable homes that use resources wisely.</small></button>
+   <button type="button" class="future-scenario" data-scenario="ocean"><span>🌊</span><b>Ocean watch</b><small>Explore ways to monitor and care for marine places.</small></button>
+   <button type="button" class="future-scenario" data-scenario="space"><span>🛰️</span><b>Space habitat</b><small>Consider the systems people would need to live in space.</small></button>
+   <button type="button" class="future-scenario" data-scenario="publicai"><span>🤖</span><b>Helpful public AI</b><small>Design responsible digital support for public services.</small></button>
+  </div>
+  <div class="future-designer">
+   <div class="future-designer-head"><div><span class="future-kicker">02 / SET YOUR DESIGN PRIORITIES</span><h3 id="futureScenarioTitle">A smarter, greener city</h3><p id="futureScenarioDescription">How might a city improve daily life while respecting people and the environment?</p></div><span class="future-step">CONCEPT DESIGN</span></div>
+   <form id="futureDesignForm" class="future-form">
+    <label class="future-wide">Give your concept a name<input id="futureName" maxlength="70" value="Tomorrow City" placeholder="e.g. GreenLink City" required></label>
+    <label>Who should benefit most?<select id="futurePeople"><option>Everyone in the community</option><option>Children and students</option><option>Older adults</option><option>People with disabilities</option><option>People in remote areas</option><option>Future generations</option></select></label>
+    <label>What is your main design idea?<textarea id="futureIdea" rows="3" maxlength="420" placeholder="Describe the system, service or change you imagine."></textarea></label>
+    <div class="future-priorities future-wide">
+     <div class="future-priority"><label for="futureGreen">Environmental care <output id="futureGreenOut">4 / 5</output></label><input id="futureGreen" type="range" min="1" max="5" value="4"></div>
+     <div class="future-priority"><label for="futureAccess">Accessibility & inclusion <output id="futureAccessOut">4 / 5</output></label><input id="futureAccess" type="range" min="1" max="5" value="4"></div>
+     <div class="future-priority"><label for="futureCost">Affordability <output id="futureCostOut">3 / 5</output></label><input id="futureCost" type="range" min="1" max="5" value="3"></div>
+     <div class="future-priority"><label for="futurePrivacy">Privacy & safety <output id="futurePrivacyOut">4 / 5</output></label><input id="futurePrivacy" type="range" min="1" max="5" value="4"></div>
+    </div>
+    <label class="future-wide">What could be a limitation or risk?<textarea id="futureRisk" rows="2" maxlength="300" placeholder="Consider cost, fairness, maintenance, privacy or unintended effects."></textarea></label>
+    <div class="future-actions future-wide"><button class="button primary" type="submit">✦ Generate future concept</button><button class="button secondary" id="futureReset" type="button">Reset design</button></div>
+    <p class="future-status future-wide" id="futureStatus" role="status" aria-live="polite">Choose a scenario and shape your idea.</p>
+   </form>
+  </div>
+  <div class="future-output" id="futureOutput" aria-live="polite"><div class="future-empty"><span>✧</span><h3>Your future concept will appear here</h3><p>Set your priorities, describe your idea and generate a concept brief with possible benefits and trade-offs.</p></div></div>
+  <div class="future-note"><b>REALITY CHECK / IMPORTANT</b><p>This tool uses simple rules to organise your choices. It does not forecast the future, calculate real-world performance, verify costs or prove that an idea is safe or feasible. Research reliable sources, consider different perspectives and ask qualified people before real-world decisions. Do not enter personal information.</p></div>
+ </div>
+</section>
+
 <section class="section impact-section" id="impact">
  <div class="section-heading"><div><div class="eyebrow">PURPOSE · PEOPLE · PLANET</div><h2>Innovation Hub</h2><p>Practical tools that help people learn, create, stay organised and make thoughtful choices.</p></div><span class="status-pill">COMMUNITY IMPACT</span></div>
  <div class="impact-hero"><div><span class="impact-kicker">THE PURPOSE OF HB STUDIO</span><h3>Technology should be <span>useful to everyone.</span></h3><p>HB STUDIO brings learning, creativity and everyday digital tools into one accessible space. It is designed to help students practise skills, explore ideas and build confidence through hands-on activities.</p></div><div class="impact-orb" aria-hidden="true">HB<br><small>CREATE · LEARN</small></div></div>
@@ -319,5 +355,5 @@
 <div class="hb-system-chip" aria-hidden="true"><i></i> HB SYSTEMS <b>ONLINE</b></div>
 
 
-<script type="module" src="app.js"></script><script defer src="hb-ai.js"></script><script defer src="impact.js"></script><script defer src="command-deck.js"></script><script defer src="project-workspace.js"></script><script defer src="learning-arena.js"></script><script defer src="invention-workshop.js"></script><script defer src="community-impact.js"></script><script defer src="global-knowledge.js"></script>
+<script type="module" src="app.js"></script><script defer src="hb-ai.js"></script><script defer src="impact.js"></script><script defer src="command-deck.js"></script><script defer src="project-workspace.js"></script><script defer src="learning-arena.js"></script><script defer src="invention-workshop.js"></script><script defer src="community-impact.js"></script><script defer src="global-knowledge.js"></script><script defer src="future-lab.js"></script>
 </body></html>
