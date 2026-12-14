@@ -18,7 +18,7 @@
 <header class="topbar">
  <a class="brand" href="#home">HB <span>STUDIO.</span></a>
  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
- <nav id="mainNav"><a href="#home">Home</a><a href="#hbAiSection">HB AI</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a><a href="#toolbox">Free Tools</a><a href="#mission">Mission Control</a><a href="#impact">Innovation Hub</a><button class="install-app-btn" id="installApp" type="button" aria-label="Install HB Studio app" hidden><span class="install-app-icon" aria-hidden="true">↧</span><span class="install-app-copy"><strong>GET THE APP</strong><small>INSTALL HB STUDIO</small></span><span class="install-app-spark" aria-hidden="true">✦</span></button></nav>
+ <nav id="mainNav"><a href="#home">Home</a><a href="#hbAiSection">HB AI</a><a href="#studio">3D Studio</a><a href="#circuits">Circuit Maker</a><a href="#coding">Coding</a><a href="#world">World</a><a href="#learn">Quizzes</a><a href="#toolbox">Free Tools</a><a href="#mission">Mission Control</a><a href="#commandDeck">Command Deck</a><a href="#impact">Innovation Hub</a><button class="install-app-btn" id="installApp" type="button" aria-label="Install HB Studio app" hidden><span class="install-app-icon" aria-hidden="true">↧</span><span class="install-app-copy"><strong>GET THE APP</strong><small>INSTALL HB STUDIO</small></span><span class="install-app-spark" aria-hidden="true">✦</span></button></nav>
 </header>
 <main>
 <section class="hero" id="home">
@@ -143,7 +143,29 @@
  <div class="hb-ai-settings" id="hbAiSettings" hidden><div class="hb-ai-settings-card" role="dialog" aria-modal="true" aria-labelledby="hbAiSettingsTitle"><button class="hb-ai-close" id="hbAiSettingsClose" aria-label="Close settings">×</button><div class="eyebrow">SECURE CONNECTION</div><h3 id="hbAiSettingsTitle">Connect your AI backend</h3><p>Paste your deployed backend URL. Keep provider API keys on the backend—never in this website.</p><label>Backend URL<input id="hbAiEndpoint" type="url" placeholder="https://your-worker.example.workers.dev"></label><div class="hb-ai-settings-actions"><button class="button secondary" id="hbAiTest" type="button">Test connection</button><button class="button primary" id="hbAiSaveEndpoint" type="button">Save connection</button></div><small id="hbAiSettingsStatus">Connection URL is stored only in this browser.</small></div></div>
 </section>
 
-<section class="section impact-section" id="impact">
+
+<section class="section command-deck" id="commandDeck">
+ <div class="section-heading"><div><div class="eyebrow">THE HB SIGNATURE EXPERIENCE</div><h2>Creator Command Deck</h2><p>Turn a rough idea into a clear project plan, explore a daily creative challenge and tune the experience to your needs.</p></div><span class="status-pill">NEW · INTERACTIVE</span></div>
+ <div class="deck-grid">
+  <article class="deck-card pitch-card"><div class="deck-label">01 / IDEA → PROJECT</div><h3>Project Pitch Architect</h3><p>Build a presentation-ready project outline in seconds. Edit the details before copying or downloading it.</p>
+   <label>Project name<input id="pitchName" maxlength="70" placeholder="e.g. Smart Garden Monitor"></label>
+   <label>Problem to solve<textarea id="pitchProblem" rows="2" maxlength="500" placeholder="What problem does your project address?"></textarea></label>
+   <label>Who will benefit?<input id="pitchAudience" maxlength="120" placeholder="e.g. Students, families, local community"></label>
+   <label>Main solution<textarea id="pitchSolution" rows="2" maxlength="500" placeholder="How will your idea help?"></textarea></label>
+   <div class="deck-actions"><button class="button primary" id="pitchBuild" type="button">✦ Build my pitch</button><button class="button secondary" id="pitchCopy" type="button" disabled>Copy</button><button class="button secondary" id="pitchDownload" type="button" disabled>Download</button></div>
+   <pre id="pitchOutput" class="pitch-output" aria-live="polite">Your project outline will appear here.</pre>
+  </article>
+  <article class="deck-card quest-card"><div class="deck-label">02 / DAILY CREATIVE QUEST</div><h3>Break the routine.</h3><p>A small challenge to stretch your creativity and build a habit of making things.</p><div class="quest-orbit"><span>Q</span></div><div id="dailyQuest" class="daily-quest">Loading today's quest…</div><button class="button primary" id="newQuest" type="button">↻ New challenge</button><p class="deck-footnote">Challenges are suggestions for safe, screen-based learning and creativity.</p></article>
+  <article class="deck-card access-card"><div class="deck-label">03 / PERSONAL ACCESSIBILITY</div><h3>Comfort Controls</h3><p>Adjust the reading experience on this device. Your preferences are saved locally.</p>
+   <label class="access-control">Text size <output id="accessSizeValue">100%</output><input id="accessSize" type="range" min="90" max="120" step="5" value="100"></label>
+   <label class="access-check"><input id="accessContrast" type="checkbox"> Stronger contrast</label>
+   <label class="access-check"><input id="accessMotion" type="checkbox"> Reduce animations</label>
+   <button class="button secondary" id="accessReset" type="button">Reset display settings</button>
+   <p class="deck-footnote">These settings affect this website in this browser only.</p>
+  </article>
+ </div>
+</section>
+\n<section class="section impact-section" id="impact">
  <div class="section-heading"><div><div class="eyebrow">PURPOSE · PEOPLE · PLANET</div><h2>Innovation Hub</h2><p>Practical tools that help people learn, create, stay organised and make thoughtful choices.</p></div><span class="status-pill">COMMUNITY IMPACT</span></div>
  <div class="impact-hero"><div><span class="impact-kicker">THE PURPOSE OF HB STUDIO</span><h3>Technology should be <span>useful to everyone.</span></h3><p>HB STUDIO brings learning, creativity and everyday digital tools into one accessible space. It is designed to help students practise skills, explore ideas and build confidence through hands-on activities.</p></div><div class="impact-orb" aria-hidden="true">HB<br><small>CREATE · LEARN</small></div></div>
  <div class="impact-cards">
@@ -184,5 +206,5 @@
 <div class="hb-system-chip" aria-hidden="true"><i></i> HB SYSTEMS <b>ONLINE</b></div>
 
 
-<script type="module" src="app.js"></script><script defer src="hb-ai.js"></script><script defer src="impact.js"></script>
+<script type="module" src="app.js"></script><script defer src="hb-ai.js"></script><script defer src="impact.js"></script><script defer src="command-deck.js"></script>
 </body></html>
