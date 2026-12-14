@@ -335,3 +335,23 @@ footer .brand-lockup{align-items:flex-start}
  .topbar nav{max-width:none;overflow:visible;white-space:normal}
  .brand-credit{font-size:9px}
 }
+
+
+/* FINAL responsive header correction */
+.topbar{height:76px;min-height:76px;padding:0 clamp(14px,3vw,42px);gap:16px;overflow:visible}
+.topbar>.brand-lockup{display:flex;flex:0 0 auto;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:0;padding:0}
+.topbar>.brand-lockup .brand{display:block;font-size:clamp(19px,2vw,25px);line-height:1;letter-spacing:.5px}
+.topbar>.brand-lockup .brand-credit{display:block;font-size:10px;line-height:1.2;letter-spacing:0;color:#d7d9e8;white-space:nowrap}
+.topbar nav{display:flex;flex:1 1 0;min-width:0;max-width:none;justify-content:flex-end;align-items:center;gap:clamp(7px,.9vw,13px);overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:6px 0}
+.topbar nav a{flex:0 0 auto;font-size:clamp(10px,.85vw,12px)}
+.brand-lockup .brand span{color:var(--purple)}
+footer .brand-lockup{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px}
+footer .brand-credit{font-size:10px;color:#cbd5e1}
+.intro-brand-credit{display:block;text-align:center;margin:10px auto 0;font-size:12px;line-height:1.4;letter-spacing:0;color:#e2e8f0}
+@media(max-width:760px){
+ .topbar{height:66px;min-height:66px;padding:0 5%;gap:10px}
+ .topbar>.brand-lockup .brand{font-size:21px}
+ .topbar>.brand-lockup .brand-credit{font-size:9px}
+ .topbar nav{display:none;position:absolute;top:65px;left:0;right:0;max-width:none;overflow:visible;white-space:normal}
+ .topbar nav.open{display:flex}
+}
