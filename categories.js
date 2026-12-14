@@ -26,7 +26,8 @@
   const home=nav?.querySelector(".nav-home"); if(home)home.href="/";
   const categoriesLink=nav?.querySelector(".nav-categories"); if(categoriesLink)categoriesLink.href="/#categories";
   window.scrollTo(0,0);
- }else if(key){
+ }else{document.body.classList.add("launchpad-mode");}
+ if(!selected&&key){
   history.replaceState(null,"",location.pathname+"#categories");
  }
  document.querySelectorAll(".category-tile").forEach(tile=>{
