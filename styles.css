@@ -304,3 +304,11 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .hb-intro-slogan{max-width:min(520px,86vw);margin:-10px auto 22px;color:#e2e8f0;font:600 clamp(10px,1.7vw,13px)/1.7 'Space Grotesk',sans-serif;letter-spacing:.35px;text-align:center;text-wrap:balance}
 .hb-intro-slogan span{background:linear-gradient(90deg,#67e8f9,#c4b5fd,#f0abfc);background-clip:text;-webkit-background-clip:text;color:transparent}
 @media(max-width:480px){.hb-intro-slogan{max-width:290px;font-size:10px;line-height:1.8}}
+
+/* HB STUDIO creator attribution */
+.brand-lockup{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;text-decoration:none;line-height:1.1}
+.brand-lockup .brand{display:inline-block}
+.brand-credit{display:block;margin:0;font-size:9px;line-height:1.25;letter-spacing:.045em;color:rgba(196,205,231,.72);font-weight:500}
+.intro-brand-credit{text-align:center;margin-top:8px;font-size:11px;letter-spacing:.08em;color:rgba(220,228,255,.78)}
+footer .brand-lockup{margin-bottom:6px}
+@media(max-width:760px){.brand-credit{font-size:8px}}
