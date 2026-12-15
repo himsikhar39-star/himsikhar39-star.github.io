@@ -440,7 +440,22 @@
 
 </main>
 <footer><a class="brand-lockup" href="#home"><span class="brand">HB <span>STUDIO.</span></span><small class="brand-credit">Created by Himsikhar Baruah.</small></a><p>Make ideas visible. Keep learning. Keep creating.</p><small>© <span id="year"></span> HB STUDIO</small></footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="hb-support-dock" id="hbSupportDock">
+ <button class="hb-support-trigger" id="hbSupportOpen" type="button" aria-haspopup="dialog" aria-controls="hbSupportPanel"><span aria-hidden="true">✦</span><span>HELP & FEEDBACK</span></button>
+ <section class="hb-support-panel" id="hbSupportPanel" role="dialog" aria-modal="false" aria-labelledby="hbSupportTitle" hidden>
+  <div class="hb-support-head"><div><span class="hb-support-kicker">HB STUDIO SUPPORT</span><h2 id="hbSupportTitle">Help us improve.</h2></div><button id="hbSupportClose" type="button" aria-label="Close help panel">×</button></div>
+  <p class="hb-support-intro">Found a problem or have a new idea? Prepare a feedback note you can download and share.</p>
+  <label for="hbFeedbackType">What is this about?</label>
+  <select id="hbFeedbackType"><option>Feature idea</option><option>Bug report</option><option>Question</option><option>Accessibility suggestion</option><option>General feedback</option></select>
+  <label for="hbFeedbackText">Your message</label>
+  <textarea id="hbFeedbackText" rows="4" maxlength="1500" placeholder="Describe your idea or the issue…"></textarea>
+  <div class="hb-support-actions"><button class="button primary" id="hbFeedbackDownload" type="button">Download feedback ↧</button><a class="button secondary" href="#impact" id="hbSupportFaq">Read FAQs ↗</a></div>
+  <p class="hb-support-note" id="hbSupportNote" role="status">Your message stays on this device until you choose to download it. It is not sent automatically.</p>
+ </section>
+</div>
+<div class="hb-connection-status" id="hbConnectionStatus" role="status" aria-live="polite"><i></i><span>CHECKING CONNECTION</span></div>
+\n<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="hb-scroll-progress" id="hbScrollProgress" aria-hidden="true"></div>
 <div class="hb-command-backdrop" id="hbCommandBackdrop" hidden>
