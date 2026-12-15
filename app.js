@@ -175,7 +175,6 @@ function animate(){requestAnimationFrame(animate);orbit.update();renderer.render
  const intro=document.getElementById('hbIntro');
  if(!intro)return;
  const status=document.getElementById('hbIntroStatus');
- const skip=document.getElementById('hbIntroSkip');
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const words=['A NEW CREATIVE UNIVERSE','IMAGINE. LEARN. CREATE.','ALL SYSTEMS READY'];
  let index=0;
@@ -187,7 +186,6 @@ function animate(){requestAnimationFrame(animate);orbit.update();renderer.render
  const hide=()=>{if(closed)return;closed=true;intro.classList.add('is-leaving');setTimeout(()=>intro.remove(),850)};
  const timer=setTimeout(hide,reduced?900:5600);
  const close=()=>{clearTimeout(timer);hide()};
- skip?.addEventListener('click',close);
  intro.addEventListener('click',e=>{if(e.target===intro)close()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&intro.isConnected)close()},{once:true});
 })();
