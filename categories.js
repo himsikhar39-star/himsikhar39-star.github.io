@@ -4,7 +4,7 @@
   technology:{title:"Technology & Innovation",accent:"#67e8f9",eyebrow:"BUILD · CODE · INVENT",description:"Explore hands-on technology spaces, from 3D design and coding to circuits, AI and invention.",sections:["studio","circuits","coding","hbAiSection","inventionWorkshop","futureLab"]},
   knowledge:{title:"World Knowledge",accent:"#a78bfa",eyebrow:"DISCOVER · UNDERSTAND · GROW",description:"Explore the world through science, nature, space, practical learning and interactive knowledge.",sections:["world","learn","learningArena","globalKnowledge"]},
   creative:{title:"Creative Laboratory",accent:"#f0abfc",eyebrow:"IMAGINE · DESIGN · CREATE",description:"Turn ideas into visuals and useful creations with the creator toolbox and showcase spaces.",sections:["promo","toolbox"]},
-  productivity:{title:"Productivity Centre",accent:"#fbbf24",eyebrow:"FOCUS · ORGANISE · FINISH",description:"Plan projects, build better habits and keep your ideas moving forward.",sections:["mission","commandDeck","studioSuite"]},
+  productivity:{title:"Productivity Centre",accent:"#fbbf24",eyebrow:"FOCUS · ORGANISE · FINISH",description:"Plan projects, build better habits and keep your ideas moving forward.",sections:["mission","commandDeck","studioSuite","collaborationHub"]},
   impact:{title:"Community & Planet",accent:"#4ade80",eyebrow:"CARE · CONTRIBUTE · IMPROVE",description:"Explore ways to support communities, understand environmental challenges and design positive ideas.",sections:["communityImpact","impact"]}
  };
  const params=new URLSearchParams(location.search);
