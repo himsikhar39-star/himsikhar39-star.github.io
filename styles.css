@@ -717,3 +717,69 @@ main{isolation:isolate}
 .hb-connection-status.is-offline span{color:#fcd38a}
 @media(max-width:560px){.hb-support-dock{right:12px;bottom:76px}.hb-support-trigger{padding:11px 13px}.hb-support-trigger>span:last-child{font-size:9px}.hb-connection-status{left:10px;bottom:13px;font-size:8px}.hb-support-panel{right:-2px;bottom:54px}}
 @media(prefers-reduced-motion:reduce){.hb-support-trigger{transition:none}}
+
+
+/* HB CINEMA INTRO — lightweight, GPU-friendly motion pass */
+.hb-cinema-grain{
+  display:none !important;
+  animation:none !important;
+  background:none !important;
+}
+.hb-cinema-rays i{
+  width:72vw;
+  height:2px;
+  box-shadow:0 0 5px #ff1738,0 0 13px #ec1238;
+  will-change:transform,opacity;
+  backface-visibility:hidden;
+  animation:hbCinemaRaySmooth 1.35s cubic-bezier(.22,.68,.2,1) var(--d,0s) both;
+}
+.hb-cinema-flare{
+  box-shadow:0 0 10px #ff193e,0 0 30px #e31336;
+  will-change:transform,opacity;
+  backface-visibility:hidden;
+  animation:hbCinemaFlashSmooth .85s 1.45s ease-out both;
+}
+.hb-cinema-content{
+  will-change:transform,opacity;
+  backface-visibility:hidden;
+  animation:hbCinemaLogoSmooth 1.25s 1.72s cubic-bezier(.2,.72,.22,1) both;
+}
+.hb-cinema-mark{
+  filter:none;
+  text-shadow:0 0 10px #ff1b3b66,0 0 26px #e5092c55;
+}
+.hb-cinema-rule{box-shadow:0 0 8px #ff1c3c}
+.hb-cinema-loading i{box-shadow:0 0 7px #ff1e40}
+@keyframes hbCinemaRaySmooth{
+  0%{opacity:0;transform:translate3d(-24vw,0,0) scaleX(.32) rotate(var(--r,0deg))}
+  16%{opacity:.92}
+  76%{opacity:.78}
+  100%{opacity:0;transform:translate3d(178vw,0,0) scaleX(1.28) rotate(var(--r,0deg))}
+}
+@keyframes hbCinemaFlashSmooth{
+  0%{opacity:0;transform:translate3d(-50%,-50%,0) scaleX(.08)}
+  24%{opacity:.9}
+  100%{opacity:0;transform:translate3d(-50%,-50%,0) scaleX(1.35)}
+}
+@keyframes hbCinemaLogoSmooth{
+  0%{opacity:0;transform:translate3d(0,14px,0) scale(.96)}
+  72%{opacity:1;transform:translate3d(0,0,0) scale(1.015)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+.hb-intro.is-leaving{opacity:0;visibility:hidden;transition:opacity .65s ease,visibility .65s ease}
+.hb-intro.is-leaving .hb-cinema-content{
+  opacity:0;
+  transform:translate3d(0,-8px,0) scale(.985);
+  filter:none;
+  transition:opacity .42s ease,transform .55s ease;
+}
+@media(max-width:600px){
+  .hb-cinema-rays i{width:88vw;box-shadow:0 0 4px #ff1738,0 0 9px #ec1238}
+  .hb-cinema-flare{box-shadow:0 0 8px #ff193e,0 0 20px #e31336}
+}
+@media(prefers-reduced-motion:reduce){
+  .hb-cinema-grain{display:none!important}
+  .hb-cinema-rays i,.hb-cinema-flare,.hb-cinema-content,.hb-cinema-blackout,.hb-cinema-loading i{animation:none!important}
+  .hb-cinema-rays i{opacity:0}
+  .hb-cinema-content{opacity:1;transform:none}
+}
