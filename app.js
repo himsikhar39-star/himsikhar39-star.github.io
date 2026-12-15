@@ -170,20 +170,26 @@ function animate(){requestAnimationFrame(animate);orbit.update();renderer.render
 })();
 
 
-// HB STUDIO — game-style startup sequence. Plays automatically on each fresh page load.
+// HB STUDIO — cinematic brand reveal.
 (()=>{
  const intro=document.getElementById('hbIntro');
  if(!intro)return;
- const status=document.getElementById('hbIntroStatus'),percent=document.getElementById('hbIntroPercent');
- const steps=[['LOADING WORLDS',0],['POWERING CREATIVE TOOLS',24],['SYNCING KNOWLEDGE SYSTEMS',52],['PREPARING YOUR WORKSPACE',78],['ALL SYSTEMS READY',100]];
- let step=0;
- const update=()=>{if(status)status.textContent=steps[step][0];if(percent)percent.textContent=String(steps[step][1]).padStart(2,'0')+'%';step=Math.min(step+1,steps.length-1)};
- update();const ticker=setInterval(update,900);
+ const status=document.getElementById('hbIntroStatus');
+ const skip=document.getElementById('hbIntroSkip');
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const words=['A NEW CREATIVE UNIVERSE','IMAGINE. LEARN. CREATE.','ALL SYSTEMS READY'];
+ let index=0;
+ if(status&&!reduced){
+  const ticker=setInterval(()=>{index++;if(index<words.length)status.textContent=words[index];else clearInterval(ticker)},1250);
+  intro.dataset.ticker='active';
+ }
  let closed=false;
- const hide=()=>{if(closed)return;closed=true;clearInterval(ticker);intro.classList.add('is-leaving');setTimeout(()=>intro.remove(),700)};
- const timer=setTimeout(hide,5200);
- intro.addEventListener('click',e=>{if(e.target===intro){clearTimeout(timer);hide()}});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&intro.isConnected){clearTimeout(timer);hide()}},{once:true});
+ const hide=()=>{if(closed)return;closed=true;intro.classList.add('is-leaving');setTimeout(()=>intro.remove(),850)};
+ const timer=setTimeout(hide,reduced?900:5600);
+ const close=()=>{clearTimeout(timer);hide()};
+ skip?.addEventListener('click',close);
+ intro.addEventListener('click',e=>{if(e.target===intro)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&intro.isConnected)close()},{once:true});
 })();
 
 
