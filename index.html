@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="HB STUDIO">
 <meta name="description" content="HB STUDIO is a free creative technology playground with 3D design, coding, circuit learning, QR tools, image compression, colour tools and more."><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:title" content="HB STUDIO — Free Creative Tech Playground"><meta property="og:description" content="Create in 3D, learn coding, explore circuits and use free creator tools."><meta property="og:url" content="https://himsikhar39-star.github.io/"><meta name="twitter:card" content="summary">
 <title>HB STUDIO | Create Your World</title>
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="hb-ai.css"><link rel="stylesheet" href="categories.css?v=2">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="suite.css"><link rel="stylesheet" href="hb-ai.css"><link rel="stylesheet" href="categories.css?v=2">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"HB STUDIO","url":"https://himsikhar39-star.github.io/","description":"Free creative technology playground for learning, building and creating."}</script>
 </head>
@@ -313,6 +313,43 @@
  </div>
 </section>
 
+
+<section class="section hb-suite-section" id="studioSuite">
+ <div class="section-heading"><div><div class="eyebrow">PLAN · ORGANISE · COLLABORATE</div><h2>HB Studio Suite</h2><p>A practical workspace inspired by modern productivity platforms, with tools that work locally in your browser.</p></div><span class="status-pill">OFFLINE-FRIENDLY</span></div>
+ <div class="suite-tabs" role="tablist" aria-label="Studio Suite tools">
+  <button class="suite-tab is-active" data-suite-tab="board" role="tab" aria-selected="true">▦ Project Board</button>
+  <button class="suite-tab" data-suite-tab="notes" role="tab" aria-selected="false">▤ Notes</button>
+  <button class="suite-tab" data-suite-tab="calendar" role="tab" aria-selected="false">▦ Planner</button>
+  <button class="suite-tab" data-suite-tab="forms" role="tab" aria-selected="false">▣ Form Builder</button>
+ </div>
+ <div class="suite-panel is-active" data-suite-panel="board">
+  <div class="suite-panel-head"><div><h3>Project Board</h3><p>Move tasks from ideas to completion. Your board is saved on this device.</p></div><button class="button secondary" id="suiteExportBoard" type="button">Export board</button></div>
+  <form id="suiteTaskForm" class="suite-task-form"><input id="suiteTaskTitle" maxlength="90" placeholder="Add a task, e.g. Design the homepage" required><select id="suiteTaskPriority" aria-label="Task priority"><option>Normal</option><option>High</option><option>Low</option></select><button class="button primary" type="submit">＋ Add task</button></form>
+  <div class="suite-board" id="suiteBoard">
+   <div class="suite-column" data-status="To do"><h4>TO DO <span id="suiteCountTodo">0</span></h4><div class="suite-cards" data-cards="To do"></div></div>
+   <div class="suite-column" data-status="In progress"><h4>IN PROGRESS <span id="suiteCountDoing">0</span></h4><div class="suite-cards" data-cards="In progress"></div></div>
+   <div class="suite-column" data-status="Done"><h4>DONE <span id="suiteCountDone">0</span></h4><div class="suite-cards" data-cards="Done"></div></div>
+  </div>
+ </div>
+ <div class="suite-panel" data-suite-panel="notes" hidden>
+  <div class="suite-panel-head"><div><h3>Quick Notes</h3><p>Write ideas, meeting notes or study summaries. Auto-saved in this browser.</p></div><span class="suite-save-state" id="suiteNoteState">SAVED LOCALLY</span></div>
+  <input class="suite-note-title" id="suiteNoteTitle" maxlength="100" placeholder="Untitled note">
+  <textarea class="suite-note-body" id="suiteNoteBody" rows="12" maxlength="12000" placeholder="Start writing…"></textarea>
+  <div class="suite-actions"><button class="button secondary" id="suiteDownloadNote" type="button">Download as .txt</button><button class="button secondary" id="suiteClearNote" type="button">Clear note</button></div>
+ </div>
+ <div class="suite-panel" data-suite-panel="calendar" hidden>
+  <div class="suite-panel-head"><div><h3>Personal Planner</h3><p>Add dated tasks and see what's coming up next.</p></div></div>
+  <form id="suiteEventForm" class="suite-event-form"><input id="suiteEventName" maxlength="90" placeholder="Event or deadline" required><input id="suiteEventDate" type="date" required><button class="button primary" type="submit">＋ Add event</button></form>
+  <div id="suiteEventList" class="suite-event-list"></div>
+ </div>
+ <div class="suite-panel" data-suite-panel="forms" hidden>
+  <div class="suite-panel-head"><div><h3>Simple Form Builder</h3><p>Create a small feedback or registration form and preview it. Responses stay in this browser.</p></div></div>
+  <form id="suiteFormBuilder" class="suite-form-builder"><label>Form title<input id="suiteFormTitle" maxlength="80" value="My HB STUDIO Form"></label><label>Question<input id="suiteFormQuestion" maxlength="140" placeholder="What would you like to share?" required></label><label>Answer type<select id="suiteFormType"><option value="text">Short answer</option><option value="textarea">Long answer</option><option value="select">Choose an option</option></select></label><label id="suiteOptionsWrap" hidden>Options (separate with commas)<input id="suiteFormOptions" maxlength="250" placeholder="Option 1, Option 2, Option 3"></label><button class="button primary" type="submit">Build preview</button></form>
+  <div id="suiteFormPreview" class="suite-form-preview"><p>Your form preview will appear here.</p></div>
+ </div>
+ <p class="suite-privacy">PRIVACY NOTE: These Suite tools save data in your current browser using local storage. They do not sync across devices or share data with other people. Export important work as a backup. Do not store passwords or sensitive personal information here.</p>
+</section>
+
 <section class="section impact-section" id="impact">
  <div class="section-heading"><div><div class="eyebrow">PURPOSE · PEOPLE · PLANET</div><h2>Innovation Hub</h2><p>Practical tools that help people learn, create, stay organised and make thoughtful choices.</p></div><span class="status-pill">COMMUNITY IMPACT</span></div>
  <div class="impact-hero"><div><span class="impact-kicker">THE PURPOSE OF HB STUDIO</span><h3>Technology should be <span>useful to everyone.</span></h3><p>HB STUDIO brings learning, creativity and everyday digital tools into one accessible space. It is designed to help students practise skills, explore ideas and build confidence through hands-on activities.</p></div><div class="impact-orb" aria-hidden="true">HB<br><small>CREATE · LEARN</small></div></div>
@@ -368,5 +405,5 @@
 <div class="hb-system-chip" aria-hidden="true"><i></i> HB SYSTEMS <b>ONLINE</b></div>
 
 
-<script type="module" src="app.js"></script><script defer src="hb-ai.js"></script><script defer src="impact.js"></script><script defer src="command-deck.js"></script><script defer src="project-workspace.js"></script><script defer src="learning-arena.js"></script><script defer src="invention-workshop.js"></script><script defer src="community-impact.js"></script><script defer src="global-knowledge.js"></script><script defer src="future-lab.js"></script><script defer src="categories.js"></script>
+<script type="module" src="app.js"></script><script defer src="hb-ai.js"></script><script defer src="impact.js"></script><script defer src="command-deck.js"></script><script defer src="project-workspace.js"></script><script defer src="learning-arena.js"></script><script defer src="invention-workshop.js"></script><script defer src="community-impact.js"></script><script defer src="global-knowledge.js"></script><script defer src="future-lab.js"></script><script defer src="suite.js"></script><script defer src="categories.js"></script>
 </body></html>
