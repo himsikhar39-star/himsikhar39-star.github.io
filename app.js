@@ -344,3 +344,37 @@ if(hbInstallButton){
 if('serviceWorker' in navigator && location.protocol==='https:'){
  window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(err=>console.warn('Offline app setup unavailable:',err)));
 }
+
+
+// HB STUDIO — PREMIUM MOTION ENGINE
+(()=>{
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const topbar=document.querySelector('.topbar');
+ const updateTopbar=()=>topbar?.classList.toggle('hb-scrolled',window.scrollY>24);
+ updateTopbar();window.addEventListener('scroll',updateTopbar,{passive:true});
+ document.querySelectorAll('.hero,.category-launch-head,.category-tile,.hb-engage,.section-heading,.tool-panel,.feature-card,.metric,.quiz-card,.project-row,.promo-frame,.learning-card,.impact-card').forEach((el,index)=>{
+  if(el.closest('.hb-intro'))return;
+  el.classList.add('hb-reveal');
+  if(el.matches('.category-tile,.metric,.feature-card'))el.style.setProperty('--hb-reveal-delay',(index%5)*75+'ms');
+ });
+ const revealItems=[...document.querySelectorAll('.hb-reveal')];
+ if(reduce||!('IntersectionObserver'in window)){revealItems.forEach(el=>el.classList.add('hb-visible'))}
+ else{
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('hb-visible');observer.unobserve(entry.target)}
+  }),{threshold:.12,rootMargin:'0px 0px -45px 0px'});
+  revealItems.forEach(el=>observer.observe(el));
+ }
+ if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.querySelectorAll('.category-tile,.feature-card,.tool-panel,.metric,.quiz-card,.promo-frame').forEach(card=>{
+   card.classList.add('hb-premium-card');
+   card.addEventListener('pointermove',event=>{
+    const r=card.getBoundingClientRect(),x=(event.clientX-r.left)/r.width,y=(event.clientY-r.top)/r.height;
+    card.style.setProperty('--hb-tilt-x',(x*100)+'%');card.style.setProperty('--hb-tilt-y',(y*100)+'%');
+    if(card.matches('.category-tile'))card.style.transform='perspective(900px) rotateX('+((.5-y)*5)+'deg) rotateY('+((x-.5)*6)+'deg) translateY(-5px)';
+   });
+   card.addEventListener('pointerleave',()=>{card.style.removeProperty('transform');card.style.removeProperty('--hb-tilt-x');card.style.removeProperty('--hb-tilt-y')});
+  });
+ }
+ document.querySelectorAll('main>section').forEach(section=>section.classList.add('hb-page-enter'));
+})();
