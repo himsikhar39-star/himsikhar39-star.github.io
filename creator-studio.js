@@ -8,7 +8,8 @@
  const status=$('hbDesignStatus'),dimensions=$('hbDesignDimensions');
  const sizes={square:[1200,1200],landscape:[1200,675],story:[1080,1920]};
  const defaults={format:'square',title:'MAKE YOUR IDEAS REAL',subtitle:'Create something extraordinary.',tag:'HB STUDIO · CREATIVE LAB',bg:'#10152c',accent:'#67e8f9',style:'aurora'};
- let backgroundImage=null;
+ let backgroundImage=null,syncTimer=null,designTouched=false;
+ function syncVault(){if(!designTouched||!window.HBProjectVault?.upsert)return;const c=config();window.HBProjectVault.upsert('creator-studio-main',{name:c.title||'Untitled graphic design',category:'Design',description:'Graphic design canvas · '+c.format+' format · '+c.style+' style',content:'HB GRAPHIC DESIGN CANVAS\n\nTitle: '+c.title+'\nSupporting text: '+c.subtitle+'\nLabel: '+c.tag+'\nFormat: '+c.format+'\nBackground: '+c.bg+'\nAccent: '+c.accent+'\nStyle: '+c.style+'\n\nNote: Canvas settings are saved here. Uploaded background images are not embedded in the Vault entry; add them again in Creator Studio if needed.'})}
  const storageKey='hbCreatorCanvasV1';
  const rounded=(x,y,w,h,r)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r)};
  const wrap=(text,maxWidth,font)=>{ctx.font=font;const words=String(text||'').split(/\s+/),lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(line&&ctx.measureText(test).width>maxWidth){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines};
@@ -35,11 +36,11 @@
   if(style==='minimal'){ctx.strokeStyle=accent+'88';ctx.lineWidth=3;ctx.strokeRect(margin*.55,margin*.55,w-margin*1.1,h-margin*1.1)}
  }
  function config(){return Object.fromEntries(Object.entries(fields).map(([key,el])=>[key,el.value]))}
- Object.values(fields).forEach(el=>el.addEventListener('input',draw));
- $('hbDesignImage').addEventListener('change',()=>{const file=$('hbDesignImage').files?.[0];backgroundImage=null;if(!file){draw();return}if(!file.type.startsWith('image/')){status.textContent='Please choose an image file.';return}if(file.size>12*1024*1024){status.textContent='Please choose an image smaller than 12 MB.';return}const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{backgroundImage=img;URL.revokeObjectURL(url);draw();status.textContent='Background image added. It stays on this device.'};img.onerror=()=>{URL.revokeObjectURL(url);status.textContent='Could not open that image.'};img.src=url});
+ Object.values(fields).forEach(el=>el.addEventListener('input',()=>{designTouched=true;draw();clearTimeout(syncTimer);syncTimer=setTimeout(syncVault,500)}));
+ $('hbDesignImage').addEventListener('change',()=>{const file=$('hbDesignImage').files?.[0];backgroundImage=null;if(!file){draw();return}if(!file.type.startsWith('image/')){status.textContent='Please choose an image file.';return}if(file.size>12*1024*1024){status.textContent='Please choose an image smaller than 12 MB.';return}const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{backgroundImage=img;URL.revokeObjectURL(url);draw();designTouched=true;clearTimeout(syncTimer);syncTimer=setTimeout(syncVault,350);status.textContent='Background image added. It stays on this device.'};img.onerror=()=>{URL.revokeObjectURL(url);status.textContent='Could not open that image.'};img.src=url});
  $('hbDesignExport').addEventListener('click',()=>{try{draw();canvas.toBlob(blob=>{if(!blob){status.textContent='PNG export failed. Try again.';return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hb-studio-design-'+fields.format.value+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);status.textContent='High-resolution PNG exported successfully.'},'image/png')}catch{status.textContent='Could not export this design.'}});
  $('hbDesignSave').addEventListener('click',()=>{try{localStorage.setItem(storageKey,JSON.stringify(config()));status.textContent='Design settings saved on this device. Background images are not included in settings.'}catch{status.textContent='Could not save settings. Device storage may be full.'}});
- $('hbDesignReset').addEventListener('click',()=>{Object.entries(defaults).forEach(([key,value])=>fields[key].value=value);backgroundImage=null;$('hbDesignImage').value='';try{localStorage.removeItem(storageKey)}catch{}draw();status.textContent='Design settings reset.'});
+ $('hbDesignReset').addEventListener('click',()=>{Object.entries(defaults).forEach(([key,value])=>fields[key].value=value);designTouched=true;backgroundImage=null;$('hbDesignImage').value='';try{localStorage.removeItem(storageKey)}catch{}draw();status.textContent='Design settings reset.'});
  try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(saved&&typeof saved==='object')Object.entries(defaults).forEach(([key,value])=>{if(typeof saved[key]==='string'&&fields[key])fields[key].value=saved[key]})}catch{}
  draw();
 })();
