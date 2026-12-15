@@ -400,3 +400,39 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
  const update=()=>{if(!status)return;const online=navigator.onLine;status.classList.toggle('is-offline',!online);status.querySelector('span').textContent=online?'BROWSER ONLINE':'OFFLINE · LIMITED FEATURES'};
  window.addEventListener('online',update);window.addEventListener('offline',update);update();
 })();
+
+ 
+// HB STUDIO — QUICK SEARCH ACCESS + KEYBOARD RESULT NAVIGATION
+(()=>{
+ const input=document.getElementById('hbCommandInput');
+ const results=document.getElementById('hbCommandResults');
+ const backdrop=document.getElementById('hbCommandBackdrop');
+ const trigger=document.getElementById('hbSearchButton');
+ if(!input||!results||!backdrop||!trigger)return;
+ trigger.addEventListener('click',()=>document.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true,bubbles:true})));
+ let active=0;
+ const getItems=()=>[...results.querySelectorAll('button')];
+ const mark=()=>{
+  const items=getItems();
+  if(!items.length)return;
+  active=(active+items.length)%items.length;
+  items.forEach((item,index)=>{
+   item.classList.toggle('is-keyboard-active',index===active);
+   item.setAttribute('aria-selected',String(index===active));
+  });
+  items[active].scrollIntoView({block:'nearest'});
+ };
+ input.addEventListener('input',()=>{active=0;requestAnimationFrame(mark)});
+ input.addEventListener('keydown',event=>{
+  const items=getItems();
+  if(event.key==='ArrowDown'&&items.length){event.preventDefault();active++;mark()}
+  else if(event.key==='ArrowUp'&&items.length){event.preventDefault();active--;mark()}
+  else if(event.key==='Enter'&&items.length){event.preventDefault();items[active]?.click()}
+ });
+ results.addEventListener('mousemove',event=>{
+  const item=event.target.closest('button');
+  if(!item)return;
+  const index=getItems().indexOf(item);
+  if(index>=0){active=index;mark()}
+ });
+})();
