@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="HB STUDIO">
 <meta name="description" content="HB STUDIO is a free creative technology playground with 3D design, coding, circuit learning, QR tools, image compression, colour tools and more."><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:title" content="HB STUDIO — Free Creative Tech Playground"><meta property="og:description" content="Create in 3D, learn coding, explore circuits and use free creator tools."><meta property="og:url" content="https://himsikhar39-star.github.io/"><meta name="twitter:card" content="summary">
 <title>HB STUDIO | Create Your World</title>
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="engagement.css"><link rel="stylesheet" href="observatory.css"><link rel="stylesheet" href="suite.css"><link rel="stylesheet" href="collaboration.css"><link rel="stylesheet" href="hb-ai.css"><link rel="stylesheet" href="categories.css?v=2">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="engagement.css"><link rel="stylesheet" href="observatory.css"><link rel="stylesheet" href="suite.css"><link rel="stylesheet" href="collaboration.css"><link rel="stylesheet" href="hb-ai.css"><link rel="stylesheet" href="categories.css?v=2"><link rel="stylesheet" href="dashboard.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"HB STUDIO","url":"https://himsikhar39-star.github.io/","description":"Free creative technology playground for learning, building and creating."}</script>
 </head>
@@ -36,7 +36,7 @@
 <header class="topbar">
  <a class="brand-lockup" href="#home"><span class="brand">HB <span>STUDIO.</span></span><small class="brand-credit">Created by Himsikhar Baruah.</small></a>
  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
- <nav id="mainNav" aria-label="Main navigation"><a href="/" class="nav-home">Home</a><a href="/#categories" class="nav-categories">Explore Categories</a><button class="install-app-btn" id="installApp" type="button" aria-label="Install HB Studio app" hidden><span class="install-app-icon" aria-hidden="true">↧</span><span class="install-app-copy"><strong>GET THE APP</strong><small>INSTALL HB STUDIO</small></span><span class="install-app-spark" aria-hidden="true">✦</span></button></nav>
+ <nav id="mainNav" aria-label="Main navigation"><a href="/" class="nav-home">Home</a><a href="/#categories" class="nav-categories">Explore Categories</a><a href="#dashboard" class="nav-dashboard">My Dashboard</a><button class="install-app-btn" id="installApp" type="button" aria-label="Install HB Studio app" hidden><span class="install-app-icon" aria-hidden="true">↧</span><span class="install-app-copy"><strong>GET THE APP</strong><small>INSTALL HB STUDIO</small></span><span class="install-app-spark" aria-hidden="true">✦</span></button></nav>
 </header>
 <main>
 <section class="hero" id="home">
@@ -66,6 +66,19 @@
  <p class="category-footnote">Select any world to open its own focused space. Your tools stay organised by purpose.</p>
 </section>
 <div id="categoryPageHead" class="category-page-head" hidden></div>
+<section class="section hb-dashboard-section" id="dashboard" aria-labelledby="hbDashboardTitle">
+ <div class="section-heading"><div><div class="eyebrow">YOUR PERSONAL CONTROL CENTRE</div><h2 id="hbDashboardTitle">My Dashboard</h2><p>Your projects, recent activity, preferences and learning progress—in one private space.</p></div><span class="status-pill">PRIVATE · THIS DEVICE</span></div>
+ <div class="hb-dashboard-welcome"><div><span class="hb-dashboard-kicker">WELCOME BACK</span><h3 id="hbDashGreeting">Your creative journey, in one place.</h3><p id="hbDashSubtitle">Your dashboard updates as you use HB STUDIO.</p></div><div class="hb-dashboard-avatar" id="hbDashAvatar" aria-hidden="true">HB</div></div>
+ <div class="hb-dashboard-stats" aria-label="Your activity summary"><article><span>PROJECTS</span><strong id="hbDashProjects">0</strong><small>Saved project records</small></article><article><span>ACTIVITIES</span><strong id="hbDashActivities">0</strong><small>Actions recorded here</small></article><article><span>LEARNING</span><strong id="hbDashLearning">0%</strong><small>Learning missions completed</small></article><article><span>TASKS DONE</span><strong id="hbDashTasks">0</strong><small>Study tasks completed</small></article></div>
+ <div class="hb-dashboard-grid">
+  <article class="hb-dash-card hb-dash-projects"><div class="hb-dash-card-head"><div><span class="hb-dashboard-kicker">YOUR WORK</span><h3>Saved Projects</h3></div><a href="#impact">Open project workspace ↗</a></div><div id="hbDashProjectList" class="hb-dash-list" aria-live="polite"></div></article>
+  <article class="hb-dash-card"><div class="hb-dash-card-head"><div><span class="hb-dashboard-kicker">YOUR JOURNEY</span><h3>Progress Tracker</h3></div></div><div class="hb-dash-progress-item"><div><span>Learning Arena</span><b id="hbDashLearningLabel">0 / 4</b></div><div class="hb-dash-bar"><i id="hbDashLearningBar"></i></div></div><div class="hb-dash-progress-item"><div><span>Project completion</span><b id="hbDashProjectLabel">0%</b></div><div class="hb-dash-bar"><i id="hbDashProjectBar"></i></div></div><div class="hb-dash-progress-item"><div><span>Study tasks</span><b id="hbDashTaskLabel">0 / 0</b></div><div class="hb-dash-bar"><i id="hbDashTaskBar"></i></div></div><p class="hb-dash-note">Progress is calculated from saved project stages, completed learning missions and study tasks.</p></article>
+  <article class="hb-dash-card"><div class="hb-dash-card-head"><div><span class="hb-dashboard-kicker">RECENTLY ACTIVE</span><h3>Activity History</h3></div><button type="button" class="hb-dash-text-btn" id="hbDashClearHistory">Clear history</button></div><div id="hbDashActivityList" class="hb-dash-list" aria-live="polite"></div></article>
+  <article class="hb-dash-card"><div class="hb-dash-card-head"><div><span class="hb-dashboard-kicker">MAKE IT YOURS</span><h3>Personal Preferences</h3></div></div><form id="hbDashPrefs" class="hb-dash-prefs"><label>Display name<input id="hbDashName" maxlength="32" placeholder="What should we call you?"></label><label>I'm mainly here to<select id="hbDashFocus"><option value="Create">Create and design</option><option value="Learn">Learn new skills</option><option value="Build">Build digital projects</option><option value="Organise">Organise my work</option><option value="Explore">Explore ideas</option></select></label><label class="hb-dash-check"><input id="hbDashCompact" type="checkbox"> Use compact dashboard cards</label><button class="button primary" type="submit">Save preferences</button><p id="hbDashPrefStatus" role="status" class="hb-dash-note">Preferences are stored only in this browser.</p></form></article>
+ </div>
+ <div class="hb-dashboard-footer"><span>🔒 Your dashboard data stays in this browser. It is not synced to an account or cloud.</span><button type="button" class="button secondary" id="hbDashExport">Export dashboard data ↧</button></div>
+</section>
+
 
 
 <section class="section" id="studio">
@@ -471,5 +484,5 @@
 <div class="hb-system-chip" aria-hidden="true"><i></i> HB SYSTEMS <b>ONLINE</b></div>
 
 
-<script type="module" src="app.js"></script><script defer src="engagement.js"></script><script defer src="observatory.js"></script><script defer src="hb-ai.js"></script><script defer src="impact.js"></script><script defer src="command-deck.js"></script><script defer src="project-workspace.js"></script><script defer src="learning-arena.js"></script><script defer src="invention-workshop.js"></script><script defer src="community-impact.js"></script><script defer src="global-knowledge.js"></script><script defer src="future-lab.js"></script><script defer src="suite.js"></script><script defer src="collaboration.js"></script><script defer src="categories.js"></script>
+<script type="module" src="app.js"></script><script defer src="engagement.js"></script><script defer src="observatory.js"></script><script defer src="hb-ai.js"></script><script defer src="impact.js"></script><script defer src="command-deck.js"></script><script defer src="project-workspace.js"></script><script defer src="learning-arena.js"></script><script defer src="invention-workshop.js"></script><script defer src="community-impact.js"></script><script defer src="global-knowledge.js"></script><script defer src="future-lab.js"></script><script defer src="suite.js"></script><script defer src="collaboration.js"></script><script defer src="categories.js"></script><script defer src="dashboard.js"></script>
 </body></html>
