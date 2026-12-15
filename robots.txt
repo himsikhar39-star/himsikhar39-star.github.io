@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://himsikhar39-star.github.io/sitemap.xml
