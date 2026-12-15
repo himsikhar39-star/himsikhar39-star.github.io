@@ -531,3 +531,57 @@ body.launchpad-mode footer{margin-top:0}
 @media(prefers-reduced-motion:reduce){.hb-cinema:before,.hb-cinema:after,.hb-cinema-mark:after,.hb-cinema-title,.hb-cinema-tagline,.hb-cinema-credit,.hb-cinema-rule,.hb-cinema-loading,.hb-cinema-status{animation:none;opacity:1}.hb-cinema-rays i{animation:none;display:none}}
 
 .hb-cinema:before{--slash-angle:63deg}.hb-cinema:after{--slash-angle:-63deg}
+
+
+/* HB STUDIO — fast perspective streak tunnel and central logo reveal */
+.hb-cinema-rays{perspective:900px;transform-style:preserve-3d}
+.hb-cinema-rays:before{
+ content:"";position:absolute;inset:-85%;pointer-events:none;opacity:0;
+ background:repeating-conic-gradient(from -7deg at 50% 50%,
+  transparent 0deg 4.8deg,
+  rgba(115,0,18,.22) 4.9deg 5.08deg,
+  rgba(255,20,55,.95) 5.1deg 5.22deg,
+  rgba(255,255,255,.9) 5.23deg 5.29deg,
+  transparent 5.3deg 9.8deg);
+ -webkit-mask-image:radial-gradient(ellipse at center,transparent 0 7%,#000 15% 76%,transparent 100%);
+ mask-image:radial-gradient(ellipse at center,transparent 0 7%,#000 15% 76%,transparent 100%);
+ transform:translateZ(-500px) scale(.08) rotate(-12deg);
+ animation:hbStreakTunnel 1.75s .08s cubic-bezier(.12,.72,.18,1) both;
+}
+.hb-cinema-rays:after{
+ content:"";position:absolute;inset:-20%;pointer-events:none;opacity:0;
+ background:radial-gradient(ellipse at center,rgba(255,18,53,.38) 0%,rgba(175,0,32,.12) 16%,transparent 49%);
+ animation:hbStreakGlow 1.25s .62s ease-out both;
+}
+.hb-cinema-rays i{height:2px;box-shadow:0 0 5px #ff1738,0 0 18px #ff1738,0 0 48px #c9002d}
+.hb-cinema-content{
+ transform:scale(.62) rotateX(18deg);
+ transform-origin:50% 50%;
+ clip-path:inset(0 46% 0 46%);
+ animation:hbCinemaLogoRush 1.65s 1.72s cubic-bezier(.14,.82,.2,1) forwards;
+}
+.hb-cinema-mark{
+ text-shadow:0 0 5px #fff,0 0 18px #ff1738,0 0 55px #e5092c,0 0 110px #e5092c;
+}
+.hb-cinema-flare{height:3px;box-shadow:0 0 22px #ff193e,0 0 90px #e31336,0 0 190px #b00022}
+@keyframes hbStreakTunnel{
+ 0%{opacity:0;transform:translateZ(-500px) scale(.08) rotate(-12deg);filter:blur(8px)}
+ 18%{opacity:1;filter:blur(2px)}
+ 72%{opacity:.95;transform:translateZ(0) scale(1.15) rotate(0deg);filter:blur(0)}
+ 100%{opacity:0;transform:translateZ(180px) scale(1.85) rotate(4deg);filter:blur(2px)}
+}
+@keyframes hbStreakGlow{
+ 0%{opacity:0;transform:scale(.08)}
+ 38%{opacity:1;transform:scale(.7)}
+ 100%{opacity:0;transform:scale(1.6)}
+}
+@keyframes hbCinemaLogoRush{
+ 0%{opacity:0;clip-path:inset(0 46% 0 46%);transform:scale(.62) rotateX(18deg);filter:blur(18px)}
+ 48%{opacity:1;clip-path:inset(0 8% 0 8%);filter:blur(2px)}
+ 72%{clip-path:inset(0);transform:scale(1.055) rotateX(0);filter:blur(0)}
+ 100%{opacity:1;clip-path:inset(0);transform:scale(1) rotateX(0);filter:drop-shadow(0 0 32px #e5092c33)}
+}
+@media(prefers-reduced-motion:reduce){
+ .hb-cinema-rays:before,.hb-cinema-rays:after{animation:none;display:none}
+ .hb-cinema-content{clip-path:none;transform:none;animation:none;opacity:1}
+}
