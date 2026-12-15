@@ -378,3 +378,25 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
  }
  document.querySelectorAll('main>section').forEach(section=>section.classList.add('hb-page-enter'));
 })();
+
+
+// HB STUDIO — HELP DESK, FEEDBACK EXPORT AND LIVE CONNECTION STATUS
+(()=>{
+ const open=document.getElementById('hbSupportOpen'),panel=document.getElementById('hbSupportPanel'),close=document.getElementById('hbSupportClose');
+ const message=document.getElementById('hbFeedbackText'),kind=document.getElementById('hbFeedbackType'),note=document.getElementById('hbSupportNote'),download=document.getElementById('hbFeedbackDownload');
+ const setPanel=show=>{if(!panel)return;panel.hidden=!show;if(show)message?.focus()};
+ open?.addEventListener('click',()=>setPanel(panel.hidden));
+ close?.addEventListener('click',()=>{setPanel(false);open?.focus()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel&&!panel.hidden){setPanel(false);open?.focus()}});
+ document.getElementById('hbSupportFaq')?.addEventListener('click',()=>setPanel(false));
+ download?.addEventListener('click',()=>{
+  const text=message?.value.trim()||'';
+  if(!text){if(note)note.textContent='Please write a short message before downloading.';message?.focus();return}
+  const report='HB STUDIO — USER FEEDBACK\nCategory: '+(kind?.value||'General feedback')+'\nDate: '+new Date().toLocaleString()+'\n\n'+text+'\n\nCreated by Himsikhar Baruah.';
+  const url=URL.createObjectURL(new Blob([report],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='hb-studio-feedback.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  if(note)note.textContent='Feedback file downloaded. You can share it with the HB STUDIO creator. Nothing was sent automatically.';
+ });
+ const status=document.getElementById('hbConnectionStatus');
+ const update=()=>{if(!status)return;const online=navigator.onLine;status.classList.toggle('is-offline',!online);status.querySelector('span').textContent=online?'BROWSER ONLINE':'OFFLINE · LIMITED FEATURES'};
+ window.addEventListener('online',update);window.addEventListener('offline',update);update();
+})();
