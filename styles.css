@@ -529,3 +529,5 @@ body.launchpad-mode footer{margin-top:0}
 @keyframes hbCinemaRule{from{opacity:0;transform:scaleX(.05)}to{opacity:1;transform:scaleX(1)}}
 @keyframes hbCinemaText{from{opacity:0;transform:translateY(12px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){.hb-cinema:before,.hb-cinema:after,.hb-cinema-mark:after,.hb-cinema-title,.hb-cinema-tagline,.hb-cinema-credit,.hb-cinema-rule,.hb-cinema-loading,.hb-cinema-status{animation:none;opacity:1}.hb-cinema-rays i{animation:none;display:none}}
+
+.hb-cinema:before{--slash-angle:63deg}.hb-cinema:after{--slash-angle:-63deg}
