@@ -493,3 +493,39 @@ body.launchpad-mode footer{margin-top:0}
 @keyframes hbCinemaGrain{0%{transform:translate(0,0)}25%{transform:translate(2%,-1%)}50%{transform:translate(-1%,2%)}75%{transform:translate(1%,1%)}100%{transform:translate(-2%,-1%)}}
 @media(max-width:600px){.hb-cinema-content{padding:18px 10px}.hb-cinema-rule{margin:20px auto 15px}}
 @media(prefers-reduced-motion:reduce){.hb-cinema-rays i,.hb-cinema-flare,.hb-cinema-content,.hb-cinema-loading i,.hb-cinema-grain,.hb-cinema-black{animation:none}.hb-cinema-content{opacity:1;transform:none}.hb-cinema-flare{display:none}}
+
+
+/* HB STUDIO — signature streaming-style red light reveal */
+.hb-intro.hb-cinema{background:#000;isolation:isolate}
+.hb-cinema-blackout{background:#000;animation:hbCinemaBlack 7.3s both}
+.hb-cinema-rays i{width:82vw;height:2px;filter:blur(.15px);animation-duration:1.35s}
+.hb-cinema-rays i:nth-child(1){--y:14%;--r:18deg;--d:.12s}
+.hb-cinema-rays i:nth-child(2){--y:29%;--r:-13deg;--d:.34s}
+.hb-cinema-rays i:nth-child(3){--y:43%;--r:9deg;--d:.56s}
+.hb-cinema-rays i:nth-child(4){--y:57%;--r:-17deg;--d:.22s}
+.hb-cinema-rays i:nth-child(5){--y:70%;--r:12deg;--d:.72s}
+.hb-cinema-rays i:nth-child(6){--y:83%;--r:-8deg;--d:.9s}
+.hb-cinema-rays i:nth-child(7){--y:21%;--r:-23deg;--d:.48s}
+.hb-cinema-rays i:nth-child(8){--y:76%;--r:21deg;--d:.64s}
+.hb-cinema-rays i:nth-child(9){--y:50%;--r:0deg;--d:1.05s}
+.hb-cinema:before,.hb-cinema:after{content:"";position:absolute;z-index:2;left:50%;top:50%;width:150vw;height:2px;pointer-events:none;opacity:0;transform-origin:center;background:linear-gradient(90deg,transparent,#650010 25%,#ff092f 46%,#fff 50%,#ff092f 54%,#650010 76%,transparent);box-shadow:0 0 12px #ff1638,0 0 42px #e5092c,0 0 100px #b00022}
+.hb-cinema:before{transform:translate(-50%,-50%) rotate(63deg) scaleX(.04);animation:hbCinemaSlash 1.25s .55s cubic-bezier(.2,.7,.2,1) both}
+.hb-cinema:after{transform:translate(-50%,-50%) rotate(-63deg) scaleX(.04);animation:hbCinemaSlash 1.25s .82s cubic-bezier(.2,.7,.2,1) both}
+.hb-cinema-flare{animation:hbCinemaFlash 1.25s 1.65s ease-out both}
+.hb-cinema-content{animation:hbCinemaLogo 1.55s 2.05s cubic-bezier(.16,.75,.22,1) forwards}
+.hb-cinema-mark{position:relative;isolation:isolate;color:#fff;text-shadow:0 0 9px #ff1b3b,0 0 30px #e5092c,0 0 75px #e5092c;filter:drop-shadow(0 0 28px #d00028);animation:hbCinemaMarkPulse 3.8s 2.1s ease-in-out both}
+.hb-cinema-mark:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(110deg,transparent 34%,#fff 48%,#ff9aaa 51%,transparent 65%);transform:translateX(-150%);mix-blend-mode:screen;animation:hbCinemaShine 1.2s 3.1s ease-out both}
+.hb-cinema-rule{animation:hbCinemaRule 1s 3.15s both}
+.hb-cinema-title{opacity:0;animation:hbCinemaText 1s 3.45s both}
+.hb-cinema-tagline{opacity:0;animation:hbCinemaText .85s 4.05s both}
+.hb-cinema-credit{opacity:0;animation:hbCinemaText .8s 4.45s both}
+.hb-cinema-loading{opacity:0;animation:hbCinemaText .5s 4.7s both}
+.hb-cinema-status{opacity:0;animation:hbCinemaText .5s 4.85s both}
+.hb-cinema-loading i{animation-duration:2.1s;animation-delay:4.8s}
+.hb-intro.is-leaving .hb-cinema-content{transform:scale(1.08);filter:blur(8px);transition:opacity .6s,transform .75s,filter .75s}
+@keyframes hbCinemaSlash{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--slash-angle,63deg)) scaleX(.02)}18%{opacity:1}75%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--slash-angle,63deg)) scaleX(1.25)}}
+@keyframes hbCinemaShine{0%{transform:translateX(-150%);opacity:0}25%{opacity:1}100%{transform:translateX(150%);opacity:0}}
+@keyframes hbCinemaMarkPulse{0%,100%{filter:drop-shadow(0 0 18px #d00028)}45%{filter:drop-shadow(0 0 42px #ff183c)}}
+@keyframes hbCinemaRule{from{opacity:0;transform:scaleX(.05)}to{opacity:1;transform:scaleX(1)}}
+@keyframes hbCinemaText{from{opacity:0;transform:translateY(12px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.hb-cinema:before,.hb-cinema:after,.hb-cinema-mark:after,.hb-cinema-title,.hb-cinema-tagline,.hb-cinema-credit,.hb-cinema-rule,.hb-cinema-loading,.hb-cinema-status{animation:none;opacity:1}.hb-cinema-rays i{animation:none;display:none}}
