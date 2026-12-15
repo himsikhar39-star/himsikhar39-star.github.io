@@ -15,6 +15,24 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"HB STUDIO","url":"https://himsikhar39-star.github.io/","description":"Free creative technology playground for learning, building and creating."}</script>
 </head>
 <body>
+<div class="hb-intro hb-cinema" id="hbIntro" aria-label="HB STUDIO cinematic opening" aria-live="polite">
+ <div class="hb-cinema-blackout"></div><div class="hb-cinema-grain"></div>
+ <div class="hb-cinema-rays" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="hb-cinema-flare" aria-hidden="true"></div>
+ <div class="hb-cinema-content">
+  <div class="hb-cinema-mark" aria-label="HB logo"><span>H</span><span>B</span></div>
+  <div class="hb-cinema-rule"></div>
+  <h2 class="hb-cinema-title">HB <span>STUDIO</span></h2>
+  <p class="hb-cinema-tagline">IMAGINE. LEARN. CREATE. INNOVATE. IMPACT.</p>
+  <p class="hb-cinema-credit">Created by Himsikhar Baruah.</p>
+  <div class="hb-cinema-loading"><i></i></div>
+  <span class="hb-cinema-status" id="hbIntroStatus">A NEW CREATIVE UNIVERSE</span>
+ </div>
+</div>
+<script>
+(()=>{const intro=document.getElementById('hbIntro');if(!intro)return;const status=document.getElementById('hbIntroStatus');const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const words=['A NEW CREATIVE UNIVERSE','IMAGINE. LEARN. CREATE.','ALL SYSTEMS READY'];let index=0;if(status&&!reduced){const ticker=setInterval(()=>{index++;if(index<words.length)status.textContent=words[index];else clearInterval(ticker)},1550)}let closed=false;const hide=()=>{if(closed)return;closed=true;intro.classList.add('is-leaving');setTimeout(()=>intro.remove(),850)};setTimeout(hide,reduced?900:7300)})();
+</script>
+
 <header class="topbar">
  <a class="brand-lockup" href="#home"><span class="brand">HB <span>STUDIO.</span></span><small class="brand-credit">Created by Himsikhar Baruah.</small></a>
  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
@@ -423,20 +441,6 @@
 </main>
 <footer><a class="brand-lockup" href="#home"><span class="brand">HB <span>STUDIO.</span></span><small class="brand-credit">Created by Himsikhar Baruah.</small></a><p>Make ideas visible. Keep learning. Keep creating.</p><small>© <span id="year"></span> HB STUDIO</small></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="hb-intro hb-cinema" id="hbIntro" aria-label="HB STUDIO cinematic opening" aria-live="polite">
- <div class="hb-cinema-blackout"></div><div class="hb-cinema-grain"></div>
- <div class="hb-cinema-rays" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
- <div class="hb-cinema-flare" aria-hidden="true"></div>
- <div class="hb-cinema-content">
-  <div class="hb-cinema-mark" aria-label="HB logo"><span>H</span><span>B</span></div>
-  <div class="hb-cinema-rule"></div>
-  <h2 class="hb-cinema-title">HB <span>STUDIO</span></h2>
-  <p class="hb-cinema-tagline">IMAGINE. LEARN. CREATE. INNOVATE. IMPACT.</p>
-  <p class="hb-cinema-credit">Created by Himsikhar Baruah.</p>
-  <div class="hb-cinema-loading"><i></i></div>
-  <span class="hb-cinema-status" id="hbIntroStatus">A NEW CREATIVE UNIVERSE</span>
- </div>
-</div>
 
 <div class="hb-scroll-progress" id="hbScrollProgress" aria-hidden="true"></div>
 <div class="hb-command-backdrop" id="hbCommandBackdrop" hidden>
