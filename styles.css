@@ -717,3 +717,11 @@ main{isolation:isolate}
 .hb-connection-status.is-offline span{color:#fcd38a}
 @media(max-width:560px){.hb-support-dock{right:12px;bottom:76px}.hb-support-trigger{padding:11px 13px}.hb-support-trigger>span:last-child{font-size:9px}.hb-connection-status{left:10px;bottom:13px;font-size:8px}.hb-support-panel{right:-2px;bottom:54px}}
 @media(prefers-reduced-motion:reduce){.hb-support-trigger{transition:none}}
+
+/* HB STUDIO — visible universal search launcher */
+.hb-floating-tools{gap:8px}
+#hbSearchButton{border:1px solid #67e8f977;background:linear-gradient(120deg,#18263b,#211936);color:#dffcff;border-radius:999px;padding:10px 13px;font-size:11px;font-weight:800;letter-spacing:.8px;cursor:pointer;box-shadow:0 0 18px #67e8f91a;transition:transform .2s,border-color .2s,box-shadow .2s}
+#hbSearchButton:hover{transform:translateY(-2px);border-color:#67e8f9;box-shadow:0 0 22px #67e8f944}
+#hbSearchButton span{font-size:9px}
+.hb-command-results button.is-keyboard-active{border-color:#67e8f9aa;background:#67e8f918;box-shadow:inset 3px 0 #67e8f9}
+@media(max-width:600px){#hbSearchButton{padding:9px 11px}#hbSearchButton span{display:none}}
