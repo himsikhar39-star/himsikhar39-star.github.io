@@ -1,5 +1,5 @@
-const CACHE_NAME='hb-studio-shell-v37';
-const APP_SHELL=['/','/index.html','/about.html','/styles.css','/engagement.css','/engagement.js','/observatory.css','/observatory.js','/app.js','/impact.js','/command-deck.js','/project-workspace.js','/learning-arena.js','/invention-workshop.js','/community-impact.js','/global-knowledge.js','/future-lab.js','/suite.js','/suite.css','/collaboration.js','/collaboration.css','/categories.js','/categories.css','/dashboard.css','/dashboard.js','/creator-studio.js','/vault.js','/vault.css','/hb-ai.css','/hb-ai.js','/manifest.webmanifest','/icon.svg'];
+const CACHE_NAME='hb-studio-shell-v38';
+const APP_SHELL=['/','/index.html','/about.html','/styles.css','/engagement.css','/engagement.js','/observatory.css','/observatory.js','/app.js','/impact.js','/command-deck.js','/project-workspace.js','/learning-arena.js','/invention-workshop.js','/community-impact.js','/global-knowledge.js','/future-lab.js','/suite.js','/suite.css','/collaboration.js','/collaboration.css','/categories.js','/categories.css','/dashboard.css','/dashboard.js','/creator-studio.js','/vault.js','/vault.css','/universe.css','/universe.js','/hb-ai.css','/hb-ai.js','/manifest.webmanifest','/icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{const cache=await caches.open(CACHE_NAME);await Promise.allSettled(APP_SHELL.map(path=>cache.add(path)));await self.skipWaiting()})());
 });
