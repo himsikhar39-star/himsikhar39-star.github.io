@@ -13,7 +13,7 @@
 .hb-engage-challenge h4,.hb-engage-path h4{margin:0 0 7px;color:#f2f5ff;font:700 18px 'Space Grotesk',sans-serif}
 .hb-engage-challenge p{min-height:43px;margin:0;color:#aab6cc;font-size:11px;line-height:1.7}
 .hb-engage-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:17px}
-.hb-engage-btn,.hb-engage-link,.hb-engage-bottom button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 13px;border-radius:10px;font:700 10px inherit;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.hb-engage-btn,.hb-engage-link,.hb-engage-bottom button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 13px;border-radius:10px;font:700 10px/1.2 Arial,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
 .hb-engage-btn{border:1px solid #67e8f966;background:#67e8f912;color:#a5f3fc}
 .hb-engage-link{border:1px solid #a78bfa88;background:linear-gradient(100deg,#7c3aed33,#a78bfa22);color:#e9ddff}
 .hb-engage-btn:hover,.hb-engage-link:hover,.hb-engage-bottom button:hover{transform:translateY(-2px);box-shadow:0 8px 25px #8b5cf933}
@@ -29,3 +29,6 @@
 @keyframes hbEngageSweep{0%,55%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}
 @media(max-width:700px){.hb-engage-grid{grid-template-columns:1fr}.hb-engage-bottom{align-items:flex-start;flex-wrap:wrap}.hb-engage-bottom>div{flex-basis:100%}#hbShareStatus{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){.hb-engage:before{animation:none}.hb-engage-btn,.hb-engage-link,.hb-engage-bottom button,.hb-path-buttons a{transition:none}}
+
+.hb-engage-refresh .hb-engage-icon{animation:hbMissionPop .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes hbMissionPop{0%{transform:scale(.65) rotate(-12deg);opacity:.35}70%{transform:scale(1.12) rotate(5deg)}100%{transform:scale(1);opacity:1}}
