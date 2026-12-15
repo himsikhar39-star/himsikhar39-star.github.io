@@ -484,8 +484,6 @@ body.launchpad-mode footer{margin-top:0}
 .hb-cinema-loading{height:1px;width:min(220px,50vw);margin:28px auto 12px;background:#ffffff20;overflow:hidden}
 .hb-cinema-loading i{display:block;width:35%;height:100%;background:#ff1e40;box-shadow:0 0 12px #ff1e40;animation:hbCinemaLoad 2.8s 1.8s ease-in-out both}
 .hb-cinema-status{color:#82777c;font:9px monospace;letter-spacing:2px}
-.hb-cinema-skip{position:absolute;z-index:5;right:22px;bottom:20px;padding:10px 14px;border:1px solid #ffffff38;border-radius:30px;background:#090507aa;color:#cfc5c8;font:9px monospace;letter-spacing:1.3px;cursor:pointer}
-.hb-cinema-skip:hover,.hb-cinema-skip:focus-visible{outline:2px solid #ff304e;outline-offset:3px;color:white}
 .hb-intro.is-leaving .hb-cinema-content{transform:scale(1.04);filter:blur(5px);transition:opacity .55s,transform .7s,filter .7s}
 @keyframes hbCinemaRay{0%{opacity:0;transform:translateX(-20vw) scaleX(.15) rotate(var(--r,0deg))}18%{opacity:1}70%{opacity:.85}100%{opacity:0;transform:translateX(190vw) scaleX(1.5) rotate(var(--r,0deg))}}
 @keyframes hbCinemaFlash{0%{opacity:0;transform:translate(-50%,-50%) scaleX(.05)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scaleX(1.5)}}
@@ -493,5 +491,5 @@ body.launchpad-mode footer{margin-top:0}
 @keyframes hbCinemaLoad{0%{transform:translateX(-120%)}100%{transform:translateX(330%)}}
 @keyframes hbCinemaBlack{0%,100%{opacity:1}40%{opacity:.7}65%{opacity:1}}
 @keyframes hbCinemaGrain{0%{transform:translate(0,0)}25%{transform:translate(2%,-1%)}50%{transform:translate(-1%,2%)}75%{transform:translate(1%,1%)}100%{transform:translate(-2%,-1%)}}
-@media(max-width:600px){.hb-cinema-skip{right:13px;bottom:13px}.hb-cinema-content{padding:18px 10px}.hb-cinema-rule{margin:20px auto 15px}}
+@media(max-width:600px){.hb-cinema-content{padding:18px 10px}.hb-cinema-rule{margin:20px auto 15px}}
 @media(prefers-reduced-motion:reduce){.hb-cinema-rays i,.hb-cinema-flare,.hb-cinema-content,.hb-cinema-loading i,.hb-cinema-grain,.hb-cinema-black{animation:none}.hb-cinema-content{opacity:1;transform:none}.hb-cinema-flare{display:none}}
