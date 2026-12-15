@@ -692,3 +692,28 @@ main{isolation:isolate}
  .hb-reveal,.hb-premium-card,.category-tile{opacity:1!important;transform:none!important;filter:none!important;transition:none!important;animation:none!important}
  .hero:after,.category-launchpad:after,.category-tile:after,.button.primary:after{display:none!important}
 }
+
+
+/* HB STUDIO — SUPPORT DESK + CONNECTION STATUS */
+.hb-support-dock{position:fixed;right:20px;bottom:82px;z-index:10003;font-family:inherit}
+.hb-support-trigger{display:flex;align-items:center;gap:9px;padding:12px 16px;border:1px solid #67e8f988;border-radius:999px;background:linear-gradient(110deg,#21183fef,#101c31f2);color:#f7f5ff;font:700 10px/1 inherit;letter-spacing:1.2px;box-shadow:0 8px 30px #0008,0 0 22px #67e8f933;cursor:pointer;backdrop-filter:blur(14px);transition:transform .25s,box-shadow .25s}
+.hb-support-trigger:hover{transform:translateY(-3px);box-shadow:0 12px 36px #0009,0 0 28px #67e8f966}
+.hb-support-trigger>span:first-child{font-size:17px;color:#67e8f9}
+.hb-support-panel{position:absolute;right:0;bottom:58px;width:min(370px,calc(100vw - 32px));padding:19px;border:1px solid #8b5cf677;border-radius:18px;background:linear-gradient(145deg,#17152cfa,#090e1cfa);box-shadow:0 24px 75px #000c,0 0 28px #8b5cf633;backdrop-filter:blur(20px);color:#f7f5ff}
+.hb-support-panel[hidden]{display:none}
+.hb-support-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hb-support-kicker{font-size:9px;letter-spacing:2px;color:#67e8f9}
+.hb-support-head h2{font:700 23px 'Space Grotesk',sans-serif;margin:6px 0 0}
+.hb-support-head>button{width:32px;height:32px;border:1px solid #ffffff2b;border-radius:9px;background:#ffffff0b;color:white;font-size:21px;cursor:pointer}
+.hb-support-intro,.hb-support-note{font-size:11px;line-height:1.6;color:#aaa8c4}
+.hb-support-panel label{display:block;margin:12px 0 6px;font-size:10px;letter-spacing:.8px;color:#c9c2e4}
+.hb-support-panel select,.hb-support-panel textarea{width:100%;border:1px solid #5c4b83;border-radius:9px;background:#090c19;color:#f7f5ff;padding:10px;font:12px/1.5 inherit}
+.hb-support-panel textarea{resize:vertical;min-height:90px}
+.hb-support-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hb-support-actions .button{font-size:10px;padding:10px 12px}
+.hb-connection-status{position:fixed;left:18px;bottom:20px;z-index:10002;display:flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #ffffff20;border-radius:999px;background:#090b17d9;color:#bdb8d2;font-size:9px;letter-spacing:1px;backdrop-filter:blur(12px);pointer-events:none}
+.hb-connection-status i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80}
+.hb-connection-status.is-offline i{background:#fbbf24;box-shadow:0 0 10px #fbbf24}
+.hb-connection-status.is-offline span{color:#fcd38a}
+@media(max-width:560px){.hb-support-dock{right:12px;bottom:76px}.hb-support-trigger{padding:11px 13px}.hb-support-trigger>span:last-child{font-size:9px}.hb-connection-status{left:10px;bottom:13px;font-size:8px}.hb-support-panel{right:-2px;bottom:54px}}
+@media(prefers-reduced-motion:reduce){.hb-support-trigger{transition:none}}
