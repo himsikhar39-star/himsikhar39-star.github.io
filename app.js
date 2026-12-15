@@ -179,12 +179,12 @@ function animate(){requestAnimationFrame(animate);orbit.update();renderer.render
  const words=['A NEW CREATIVE UNIVERSE','IMAGINE. LEARN. CREATE.','ALL SYSTEMS READY'];
  let index=0;
  if(status&&!reduced){
-  const ticker=setInterval(()=>{index++;if(index<words.length)status.textContent=words[index];else clearInterval(ticker)},1250);
+  const ticker=setInterval(()=>{index++;if(index<words.length)status.textContent=words[index];else clearInterval(ticker)},1550);
   intro.dataset.ticker='active';
  }
  let closed=false;
  const hide=()=>{if(closed)return;closed=true;intro.classList.add('is-leaving');setTimeout(()=>intro.remove(),850)};
- const timer=setTimeout(hide,reduced?900:5600);
+ const timer=setTimeout(hide,reduced?900:7300);
  const close=()=>{clearTimeout(timer);hide()};
  intro.addEventListener('click',e=>{if(e.target===intro)close()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&intro.isConnected)close()},{once:true});
