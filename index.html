@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="HB STUDIO">
 <meta name="description" content="HB STUDIO is a free creative technology playground with 3D design, coding, circuit learning, QR tools, image compression, colour tools and more."><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:title" content="HB STUDIO — Free Creative Tech Playground"><meta property="og:description" content="Create in 3D, learn coding, explore circuits and use free creator tools."><meta property="og:url" content="https://himsikhar39-star.github.io/"><meta name="twitter:card" content="summary">
 <title>HB STUDIO | Create Your World</title>
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="suite.css"><link rel="stylesheet" href="hb-ai.css"><link rel="stylesheet" href="categories.css?v=2">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="suite.css"><link rel="stylesheet" href="collaboration.css"><link rel="stylesheet" href="hb-ai.css"><link rel="stylesheet" href="categories.css?v=2">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"HB STUDIO","url":"https://himsikhar39-star.github.io/","description":"Free creative technology playground for learning, building and creating."}</script>
 </head>
@@ -350,6 +350,23 @@
  <p class="suite-privacy">PRIVACY NOTE: These Suite tools save data in your current browser using local storage. They do not sync across devices or share data with other people. Export important work as a backup. Do not store passwords or sensitive personal information here.</p>
 </section>
 
+
+<section class="section collaboration-section" id="collaborationHub">
+ <div class="section-heading"><div><div class="eyebrow">THINK TOGETHER · BUILD TOGETHER</div><h2>Collaboration Hub</h2><p>Prepare a clear project pack your classmates, teammates or collaborators can open and continue.</p></div><span class="status-pill">SHAREABLE PROJECT PACKS</span></div>
+ <div class="collab-layout">
+  <form id="collabForm" class="collab-form">
+   <label>Project name<input id="collabName" maxlength="90" placeholder="e.g. Smart Campus Challenge" required></label>
+   <label>What are you trying to achieve?<textarea id="collabGoal" rows="3" maxlength="700" placeholder="Describe the problem and the outcome you want." required></textarea></label>
+   <label>Who is it for?<input id="collabAudience" maxlength="180" placeholder="Students, local community, school…"></label>
+   <label>Team roles<textarea id="collabRoles" rows="3" maxlength="500" placeholder="Research — Alex&#10;Design — Sam&#10;Build — You"></textarea></label>
+   <label>Milestones<textarea id="collabMilestones" rows="3" maxlength="700" placeholder="1. Research the problem&#10;2. Sketch a solution&#10;3. Build and test"></textarea></label>
+   <div class="collab-actions"><button class="button primary" type="submit">Create project pack</button><button class="button secondary" id="collabExport" type="button" disabled>Export shareable pack</button><label class="button secondary collab-import">Import a project pack<input id="collabImport" type="file" accept=".json,application/json" hidden></label></div>
+   <p class="collab-note">This creates a portable project brief file. It does not create accounts, send invitations or provide live multi-user editing. Share the exported file yourself and avoid including private information.</p>
+  </form>
+  <div class="collab-preview" id="collabPreview" aria-live="polite"><div class="collab-preview-mark">HB / TEAMSPACE</div><h3>Your shared idea starts here.</h3><p>Fill in the project details to create a structured brief that your team can review and build on.</p><div class="collab-preview-empty">PROJECT PACK PREVIEW</div></div>
+ </div>
+</section>
+
 <section class="section impact-section" id="impact">
  <div class="section-heading"><div><div class="eyebrow">PURPOSE · PEOPLE · PLANET</div><h2>Innovation Hub</h2><p>Practical tools that help people learn, create, stay organised and make thoughtful choices.</p></div><span class="status-pill">COMMUNITY IMPACT</span></div>
  <div class="impact-hero"><div><span class="impact-kicker">THE PURPOSE OF HB STUDIO</span><h3>Technology should be <span>useful to everyone.</span></h3><p>HB STUDIO brings learning, creativity and everyday digital tools into one accessible space. It is designed to help students practise skills, explore ideas and build confidence through hands-on activities.</p></div><div class="impact-orb" aria-hidden="true">HB<br><small>CREATE · LEARN</small></div></div>
@@ -405,5 +422,5 @@
 <div class="hb-system-chip" aria-hidden="true"><i></i> HB SYSTEMS <b>ONLINE</b></div>
 
 
-<script type="module" src="app.js"></script><script defer src="hb-ai.js"></script><script defer src="impact.js"></script><script defer src="command-deck.js"></script><script defer src="project-workspace.js"></script><script defer src="learning-arena.js"></script><script defer src="invention-workshop.js"></script><script defer src="community-impact.js"></script><script defer src="global-knowledge.js"></script><script defer src="future-lab.js"></script><script defer src="suite.js"></script><script defer src="categories.js"></script>
+<script type="module" src="app.js"></script><script defer src="hb-ai.js"></script><script defer src="impact.js"></script><script defer src="command-deck.js"></script><script defer src="project-workspace.js"></script><script defer src="learning-arena.js"></script><script defer src="invention-workshop.js"></script><script defer src="community-impact.js"></script><script defer src="global-knowledge.js"></script><script defer src="future-lab.js"></script><script defer src="suite.js"></script><script defer src="collaboration.js"></script><script defer src="categories.js"></script>
 </body></html>
