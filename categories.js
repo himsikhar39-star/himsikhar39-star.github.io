@@ -2,6 +2,7 @@
 (()=>{
  const categories={
   technology:{title:"Technology & Innovation",accent:"#67e8f9",eyebrow:"BUILD · CODE · INVENT",description:"Explore hands-on technology spaces, from 3D design and coding to circuits, AI and invention.",sections:["studio","circuits","coding","hbAiSection","inventionWorkshop","futureLab","siteAuditLab"]},
+  ai:{title:"HB AI",accent:"#67e8f9",eyebrow:"ASK · LEARN · CREATE",description:"Your dedicated AI workspace. Ask questions, explore ideas, get coding help and learn with HB AI.",sections:["hbAiSection"]},
   knowledge:{title:"World Knowledge",accent:"#a78bfa",eyebrow:"DISCOVER · UNDERSTAND · GROW",description:"Explore the world through science, nature, space, practical learning and interactive knowledge.",sections:["world","learn","learningArena","globalKnowledge"]},
   creative:{title:"Creative Laboratory",accent:"#f0abfc",eyebrow:"IMAGINE · DESIGN · CREATE",description:"Turn ideas into visuals and useful creations with the creator toolbox and showcase spaces.",sections:["promo","toolbox"]},
   productivity:{title:"Productivity Centre",accent:"#fbbf24",eyebrow:"FOCUS · ORGANISE · FINISH",description:"Plan projects, build better habits and keep your ideas moving forward.",sections:["dashboard","mission","commandDeck","studioSuite","collaborationHub"]},
