@@ -23,7 +23,7 @@ Ask a parent or guardian to supervise Cloudflare and any paid AI provider settin
 3. Apply `schema.sql` to the existing D1 database. It uses `CREATE TABLE IF NOT EXISTS` and does not alter Cloudflare's `_cf_KV` table.
 4. Set the Worker variable `ALLOWED_ORIGIN` to `https://himsikhar39-star.github.io` (or leave it unset; the same origin is the code default).
 5. Keep `OPENAI_API_KEY` as a Worker Secret only if an adult has approved and configured the provider account and its spending controls. If it is absent, chat falls back to the `AI` binding.
-6. Optional Worker variables: `OPENAI_CHAT_MODEL` (default `gpt-6-luna`), `OPENAI_REASONING_EFFORT` (default `medium`), `OPENAI_IMAGE_MODEL` (default `gpt-image-2.5`), and `WORKERS_AI_CHAT_MODEL` (default `@cf/google/gemma-4-26b-a4b-it`).
+6. Optional Worker variables: `OPENAI_CHAT_MODEL` (default `gpt-6.2-sol`), `OPENAI_REASONING_EFFORT` (default `medium`), `OPENAI_IMAGE_MODEL` (default `gpt-image-2.5`), and `WORKERS_AI_CHAT_MODEL` (default `@cf/google/gemma-4-26b-a4b-it`).
 7. For project and feedback submissions, configure Turnstile and add its private key as the Worker Secret `TURNSTILE_SECRET`. Do not expose that secret in frontend code.
 8. Deploy only after reviewing the Worker diff and confirming the database schema is applied.
 
