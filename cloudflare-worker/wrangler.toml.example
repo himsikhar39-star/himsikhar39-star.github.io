@@ -4,7 +4,7 @@ compatibility_date = "2026-12-16"
 
 [vars]
 ALLOWED_ORIGIN = "https://himsikhar39-star.github.io"
-OPENAI_CHAT_MODEL = "gpt-6-luna"
+OPENAI_CHAT_MODEL = "gpt-6.2-sol"
 OPENAI_REASONING_EFFORT = "medium"
 OPENAI_IMAGE_MODEL = "gpt-image-2.5"
 WORKERS_AI_CHAT_MODEL = "@cf/google/gemma-4-26b-a4b-it"
