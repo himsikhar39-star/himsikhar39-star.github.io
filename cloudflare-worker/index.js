@@ -36,7 +36,8 @@ async function readBody(request, maxBytes = 30000) {
   const length = Number(request.headers.get("content-length") || 0);
   if (length > maxBytes) throw new Error("REQUEST_TOO_LARGE");
   const raw = await request.text();
-  if (raw.length > maxBytes) throw new Error("REQUEST_TOO_LARGE");
+  // Enforce the limit in UTF-8 bytes, not JavaScript characters.
+  if (new TextEncoder().encode(raw).byteLength > maxBytes) throw new Error("REQUEST_TOO_LARGE");
   try {
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error();
@@ -63,7 +64,7 @@ async function rateLimit(env, request, route, limit, windowSeconds = 60) {
   return Number(row?.hits || 0) <= limit;
 }
 
-async function verifyTurnstile(token, request, secret) {
+async function verifyTurnstile(token, request, secret, expectedOrigin) {
   if (!validText(token, 2048) || !secret) return false;
   const form = new FormData();
   form.append("secret", secret);
@@ -76,7 +77,10 @@ async function verifyTurnstile(token, request, secret) {
   });
   if (!result.ok) return false;
   const data = await result.json();
-  return data.success === true;
+  // A successful token must also belong to this site's hostname.
+  let expectedHostname = "";
+  try { expectedHostname = new URL(expectedOrigin).hostname; } catch { return false; }
+  return data.success === true && data.hostname === expectedHostname;
 }
 
 function normaliseMessages(value) {
@@ -219,6 +223,10 @@ export default {
       }
 
       if (request.method === "GET" && url.pathname === "/api/projects") {
+        if (!env.DB) return json({ error: "The database connection is not available." }, 503, allowedOrigin);
+        if (!(await rateLimit(env, request, "project-list", 60, 60))) {
+          return json({ error: "Too many requests. Please wait a minute and try again." }, 429, allowedOrigin);
+        }
         const limit = Math.min(Math.max(Number(url.searchParams.get("limit")) || 20, 1), 50);
         const rows = await env.DB.prepare(
           "SELECT id, title, category, description, creator, created_at FROM projects WHERE status = 'approved' ORDER BY created_at DESC LIMIT ?"
@@ -235,7 +243,7 @@ export default {
         if (!(await rateLimit(env, request, "project-submit", 5, 60))) {
           return json({ error: "Too many project submissions. Please try again later." }, 429, allowedOrigin);
         }
-        if (!env.TURNSTILE_SECRET || !(await verifyTurnstile(body.turnstileToken, request, env.TURNSTILE_SECRET))) {
+        if (!env.TURNSTILE_SECRET || !(await verifyTurnstile(body.turnstileToken, request, env.TURNSTILE_SECRET, allowedOrigin))) {
           return json({ error: "Bot verification failed. Please try again." }, 403, allowedOrigin);
         }
         const result = await env.DB.prepare(
@@ -266,6 +274,8 @@ export default {
         return json({ error: "Video generation is not configured yet." }, 501, allowedOrigin);
       }
 
+      const knownPaths = new Set(["/health", "/api/health", "/chat", "/image", "/video", "/api/projects", "/api/feedback"]);
+      if (knownPaths.has(url.pathname)) return json({ error: "Method not allowed." }, 405, allowedOrigin);
       return json({ error: "Route not found." }, 404, allowedOrigin);
     } catch (error) {
       if (error?.message === "REQUEST_TOO_LARGE") return json({ error: "Request is too large." }, 413, allowedOrigin);
