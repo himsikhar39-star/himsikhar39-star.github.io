@@ -2,9 +2,10 @@
 (()=>{'use strict';
  const $=id=>document.getElementById(id);
  const endpointKey='hbAiBackendEndpoint';
+ const DEFAULT_ENDPOINT='https://hb-studio-ai-preview.himsikhar39.workers.dev';
  const safeGet=key=>{try{return localStorage.getItem(key)}catch{return null}};
  const safeSet=(key,value)=>{try{localStorage.setItem(key,value);return true}catch{return false}};
- let endpoint=safeGet(endpointKey)||'';
+ let endpoint=safeGet(endpointKey)||DEFAULT_ENDPOINT;
  let mode='chat',messages=[],history=[];
  try{const stored=JSON.parse(safeGet('hbAiHistory')||'[]');if(Array.isArray(stored))history=stored.filter(x=>x&&Array.isArray(x.messages)).slice(0,12)}catch{history=[]}
  const status=$('hbAiConnection'),welcome=$('hbAiWelcome'),messageBox=$('hbAiMessages'),prompt=$('hbAiPrompt');
@@ -14,6 +15,7 @@
  function addMessage(role,text,error=false){welcome.hidden=true;const el=document.createElement('div');el.className='hb-ai-message '+role+(error?' error':'');const label=document.createElement('span');label.className='hb-ai-message-label';label.textContent=role==='user'?'YOU':'HB AI';const body=document.createElement('div');body.textContent=text;el.append(label,body);messageBox.append(el);messageBox.scrollTop=messageBox.scrollHeight;return el}
  function renderHistory(){const box=$('hbAiHistory');box.innerHTML='';if(!history.length){box.innerHTML='<p>Your conversations will appear here on this device.</p>';return}history.slice(0,12).forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.textContent=item.title||'Conversation '+(i+1);b.onclick=()=>{messages=item.messages||[];messageBox.innerHTML='';welcome.hidden=messages.length>0;messages.forEach(m=>addMessage(m.role,m.content));};box.append(b)})}
  function saveHistory(){if(!messages.length)return;const title=(messages.find(m=>m.role==='user')?.content||'New conversation').slice(0,48);history.unshift({title,messages:messages.slice(-30),updated:Date.now()});history=history.slice(0,12);safeSet('hbAiHistory',JSON.stringify(history));renderHistory()}
+ async function checkHealth(candidate=cleanBase()){if(!candidate)throw new Error('No backend URL is configured.');const res=await fetch(candidate.replace(/\\/+$/,'')+'/health',{method:'GET',cache:'no-store'});const data=await res.json().catch(()=>({error:'The backend returned an unreadable health response.'}));if(!res.ok||data.ok!==true)throw new Error(data.error||'Health check failed ('+res.status+').');return data}
  async function request(path,body){if(!cleanBase())throw new Error('Connect your secure AI backend in Settings first.');const res=await fetch(cleanBase()+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await res.json().catch(()=>({error:'The backend returned an unreadable response.'}));if(!res.ok)throw new Error(data.error||'AI request failed ('+res.status+').');return data}
  async function send(){const text=prompt.value.trim();if(!text)return;prompt.value='';addMessage('user',text);messages.push({role:'user',content:text});const waiting=addMessage('assistant','Thinking…');$('hbAiSend').disabled=true;try{const data=await request('/chat',{messages:messages.slice(-20)});const answer=String(data.reply||'');if(!answer)throw new Error('The AI returned an empty response.');waiting.querySelector('div').textContent=answer;messages.push({role:'assistant',content:answer});setStatus(true)}catch(err){waiting.classList.add('error');waiting.querySelector('div').textContent=err.message;setStatus(false)}finally{$('hbAiSend').disabled=false;messageBox.scrollTop=messageBox.scrollHeight;}}
  $('hbAiSend').addEventListener('click',send);prompt.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
@@ -29,5 +31,5 @@
  $('hbAiTest').onclick=async()=>{const candidate=$('hbAiEndpoint').value.trim().replace(/\/+$/,'');if(!candidate){$('hbAiSettingsStatus').textContent='Enter your backend URL first.';return}try{const r=await fetch(candidate+'/health');if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();if(!d.ok)throw new Error('Health check did not pass');$('hbAiSettingsStatus').textContent='Connection successful. Save this URL to use HB AI.';setStatus(true)}catch(e){$('hbAiSettingsStatus').textContent='Could not connect: '+e.message+' — check the URL and backend deployment.';setStatus(false)}};
  const file=$('hbAiFile');file.onchange=async()=>{const f=file.files?.[0];if(!f)return;try{const content=await f.text();prompt.value+=(prompt.value?'\n\n':'')+'[Attached file: '+f.name+']\n'+content.slice(0,10000);prompt.focus()}catch{$('hbAiFile').value='';}};
  $('hbAiVideoGenerate').onclick=()=>{$('hbAiVideoStatus').textContent='A video provider is not configured in the backend yet.'};
- if(endpoint){setStatus(false,'BACKEND URL SAVED · NOT TESTED')}renderHistory();
+ if(endpoint){setStatus(false,'CHECKING AI BACKEND…');checkHealth().then(()=>setStatus(true,'BACKEND CONNECTED')).catch(()=>setStatus(false,'BACKEND UNAVAILABLE · CHECK SETTINGS'))}renderHistory();
 })();
