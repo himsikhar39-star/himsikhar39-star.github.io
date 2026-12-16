@@ -1,32 +1,48 @@
-# HB AI setup
+# HB AI and Central Backend setup
 
-This repository now includes the HB AI interface and a Cloudflare Worker backend starter.
+The canonical backend source is `cloudflare-worker/index.js`. The older root-level `cloudflare-worker.js` is a legacy starter and does not contain the full central API. Do not deploy that older file when setting up the central backend.
 
-## What is included
-- AI chat through an OpenAI-compatible chat model endpoint (Worker currently uses OpenAI API).
-- Text-to-image generation through the image generation endpoint.
-- Local browser chat history.
-- Text/Markdown/CSV/JSON file text attachment to a chat prompt.
-- Video Studio interface placeholder. Video generation is NOT active until a separate video provider is integrated.
+## Current features
 
-## Important: this is not live until configured
-GitHub Pages is static hosting. It cannot securely store provider API keys or run the backend. Deploy `cloudflare-worker.js` as a Cloudflare Worker, then enter the deployed Worker URL in HB AI → Settings.
+- `GET /health` and `GET /api/health`: service health check.
+- `POST /chat`: OpenAI Responses API using the configured chat model, or Workers AI when the OpenAI secret is absent.
+- `POST /image`: OpenAI image generation.
+- `GET /api/projects`: list approved community projects from D1.
+- `POST /api/projects`: submit a project for moderation; requires Turnstile verification.
+- `POST /api/feedback`: submit feedback; requires Turnstile verification.
+- D1-backed request throttling and input validation.
 
-## Deploy the Worker
-1. Have a parent/guardian help create or manage the Cloudflare account and review billing/privacy settings.
-2. Create a Worker in the Cloudflare dashboard.
-3. Paste the contents of `cloudflare-worker.js` into the Worker editor and deploy.
-4. In Worker Settings → Variables and Secrets, add a secret named `OPENAI_API_KEY`. Never put this key in GitHub or the website.
-5. Optionally add `OPENAI_CHAT_MODEL` and `OPENAI_IMAGE_MODEL` as plain-text variables. Defaults are `gpt-4.1-mini` and `gpt-image-1`.
-6. Deploy again if required, open the Worker URL followed by `/health`, and check for `{"ok":true}`.
-7. Open HB STUDIO → HB AI → Settings, paste the Worker URL, test, then save.
+## Configure the existing Worker
 
-## Costs and limits
-The website interface is free to use, but the AI provider may charge for chat tokens and generated images. Set usage limits/budget alerts in the provider account. Do not promise unlimited free AI. Video generation is not active in this starter.
+Use the existing Worker named `fragrant-haze-901bhb-studio-ai`; do not create a duplicate.
 
-## Security and privacy
-- Never put provider API keys in `app.js`, `hb-ai.js`, HTML, or any public repository file.
-- This starter uses permissive CORS for a public demo; before a wider public launch, restrict allowed origins to your exact GitHub Pages origin and add rate limiting, abuse protection, and usage controls.
-- Do not collect passwords or sensitive personal information in prompts.
-- Review provider age requirements, terms, privacy policies, and parental/guardian consent requirements before enabling public access.
-- The Worker currently forwards text prompts and returns generated image data. It does not save conversations on a server.
+1. Open Cloudflare Dashboard → Workers & Pages → the existing Worker → Edit code.
+2. Use the complete contents of `cloudflare-worker/index.js` as the Worker source.
+3. Confirm the D1 binding is named exactly `DB` and points to `hb-studio-database`.
+4. If using Workers AI as the chat fallback, confirm the Workers AI binding is named exactly `AI`.
+5. Set the plain-text variable `ALLOWED_ORIGIN` to `https://himsikhar39-star.github.io`.
+6. Add `OPENAI_API_KEY` as a Worker Secret only if an adult has reviewed the provider account, age requirements, privacy terms and spending controls. Never put it in GitHub or frontend code.
+7. Optional variables: `OPENAI_CHAT_MODEL` (default `gpt-6.2-sol`), `OPENAI_REASONING_EFFORT` (default `medium`), `OPENAI_IMAGE_MODEL` (configured in the Worker), and `WORKERS_AI_CHAT_MODEL` (default `@cf/google/gemma-4-26b-a4b-it`).
+8. Project and feedback submissions require the private Worker Secret `TURNSTILE_SECRET`. The corresponding public Turnstile widget and form integration must also be added before enabling those submission flows.
+9. Deploy only after reviewing the Worker code and confirming the D1 schema has been applied.
+
+## Connect HB AI in the website
+
+1. Deploy the Worker and open its URL followed by `/health`.
+2. Confirm the response reports `ok: true`.
+3. In HB STUDIO → HB AI → Settings, enter the Worker URL, test it, then save it.
+4. Send a short test message and try an image only after the provider configuration and spending controls have been reviewed.
+
+## Current limitations — do not treat these as completed
+
+- The website's AI conversation history remains in local browser storage.
+- Project Vault, Learning Arena progress, Creator Studio drafts and Dashboard activity are not yet backed by authenticated D1 cloud storage.
+- Public project listing/submission APIs exist, but the frontend submission UI and Turnstile widget are not yet connected.
+- There is no authenticated administrator moderation route.
+- Turnstile is bot protection, not user login.
+- Private user accounts, cross-device sync, file uploads/R2 storage, real-time collaboration and video generation are not enabled.
+- The Worker code in GitHub is not automatically deployed unless Cloudflare Git integration is configured for this repository and branch. A GitHub commit alone does not prove a live deployment.
+
+## Safety and cost
+
+A parent or guardian should supervise account setup and review any paid AI usage. Provider API billing is separate from a ChatGPT subscription. Set appropriate usage limits before enabling public AI access. Never share passwords, API keys, access tokens or secret values in chat or commit them to GitHub.
