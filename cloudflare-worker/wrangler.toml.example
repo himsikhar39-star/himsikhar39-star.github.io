@@ -1,11 +1,18 @@
-name = "hb-studio-api"
+name = "fragrant-haze-901bhb-studio-ai"
 main = "index.js"
-compatibility_date = "2026-12-15"
+compatibility_date = "2026-12-16"
 
 [vars]
 ALLOWED_ORIGIN = "https://himsikhar39-star.github.io"
+OPENAI_CHAT_MODEL = "gpt-6-luna"
+OPENAI_REASONING_EFFORT = "medium"
+OPENAI_IMAGE_MODEL = "gpt-image-2.5"
+WORKERS_AI_CHAT_MODEL = "@cf/google/gemma-4-26b-a4b-it"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "hb-studio-database"
 database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[ai]
+binding = "AI"
