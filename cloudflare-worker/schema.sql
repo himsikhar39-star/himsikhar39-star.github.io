@@ -1,4 +1,5 @@
 PRAGMA foreign_keys = ON;
+
 CREATE TABLE IF NOT EXISTS projects (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   title TEXT NOT NULL CHECK(length(title) BETWEEN 1 AND 80),
@@ -9,6 +10,7 @@ CREATE TABLE IF NOT EXISTS projects (
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_projects_status_created ON projects(status, created_at DESC);
+
 CREATE TABLE IF NOT EXISTS feedback (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   type TEXT NOT NULL CHECK(type IN ('Bug report', 'Feature idea', 'Question', 'Accessibility suggestion', 'General feedback')),
@@ -17,3 +19,11 @@ CREATE TABLE IF NOT EXISTS feedback (
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_feedback_status_created ON feedback(status, created_at DESC);
+
+-- Stores a one-way hash of the connecting IP plus API route, never the raw IP.
+-- Rows are overwritten at the next time window; old rows can be periodically pruned.
+CREATE TABLE IF NOT EXISTS api_rate_limits (
+  bucket TEXT PRIMARY KEY,
+  window_start INTEGER NOT NULL,
+  hits INTEGER NOT NULL DEFAULT 0
+);
