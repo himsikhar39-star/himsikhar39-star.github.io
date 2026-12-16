@@ -173,7 +173,7 @@ export default {
           version: 2,
           services: {
             chat: Boolean(env.OPENAI_API_KEY || env.AI),
-            image: Boolean(env.OPENAI_API_KEY),
+            image: Boolean(env.AI || env.OPENAI_API_KEY),
             database: Boolean(env.DB)
           }
         }, 200, origin ? allowedOrigin : null);
@@ -194,28 +194,39 @@ export default {
         const body = await readBody(request, 6000);
         const prompt = typeof body.prompt === "string" ? body.prompt.trim().slice(0, 2500) : "";
         if (!prompt) return json({ error: "Add an image prompt." }, 400, allowedOrigin);
-        if (!env.OPENAI_API_KEY) return json({ error: "Image generation is not configured. Add the provider key as a Cloudflare Worker secret first." }, 503, allowedOrigin);
+        if (!(env.AI || env.OPENAI_API_KEY)) return json({ error: "Image generation is not configured on this backend." }, 503, allowedOrigin);
         if (!(await rateLimit(env, request, "image", 2, 60))) return json({ error: "Image generation is temporarily rate-limited. Please wait before trying again." }, 429, allowedOrigin);
-        const allowedSizes = ["1024x1024", "1536x1024", "1024x1536"];
-        const size = allowedSizes.includes(body.size) ? body.size : "1024x1024";
-        const upstream = await fetch("https://api.openai.com/v1/images/generations", {
-          method: "POST",
-          headers: {
-            "authorization": "Bearer " + env.OPENAI_API_KEY,
-            "content-type": "application/json"
-          },
-          body: JSON.stringify({
-            model: env.OPENAI_IMAGE_MODEL || "gpt-image-2.5",
-            prompt,
-            size,
-            n: 1
-          })
-        });
-        const data = await upstream.json().catch(() => ({}));
-        if (!upstream.ok) throw new Error("IMAGE_PROVIDER_ERROR");
-        const image = data.data?.[0]?.b64_json;
+        let image;
+        let mimeType = "image/jpeg";
+        if (env.OPENAI_API_KEY) {
+          const allowedSizes = ["1024x1024", "1536x1024", "1024x1536"];
+          const size = allowedSizes.includes(body.size) ? body.size : "1024x1024";
+          const upstream = await fetch("https://api.openai.com/v1/images/generations", {
+            method: "POST",
+            headers: {
+              "authorization": "Bearer " + env.OPENAI_API_KEY,
+              "content-type": "application/json"
+            },
+            body: JSON.stringify({
+              model: env.OPENAI_IMAGE_MODEL || "gpt-image-2.5",
+              prompt,
+              size,
+              n: 1
+            })
+          });
+          const data = await upstream.json().catch(() => ({}));
+          if (!upstream.ok) throw new Error("IMAGE_PROVIDER_ERROR");
+          image = data.data?.[0]?.b64_json;
+          mimeType = "image/png";
+        } else {
+          const generated = await env.AI.run(
+            env.WORKERS_AI_IMAGE_MODEL || "@cf/black-forest-labs/flux-1-schnell",
+            { prompt, steps: 4 }
+          );
+          image = generated?.image;
+        }
         if (typeof image !== "string" || !image) throw new Error("EMPTY_IMAGE_RESPONSE");
-        return json({ image }, 200, allowedOrigin);
+        return json({ image, mimeType }, 200, allowedOrigin);
       }
 
       if (request.method === "GET" && url.pathname === "/api/projects") {
