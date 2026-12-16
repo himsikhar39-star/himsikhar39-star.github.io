@@ -1,40 +1,56 @@
 # HB STUDIO Central Backend
 
-This Worker source combines the existing HB AI endpoints with the first shared website API routes. It is designed for the existing Worker named `fragrant-haze-901bhb-studio-ai`; do not create another Worker just for this guide.
+Canonical Worker source: `index.js` in this folder. Use the existing Worker named `fragrant-haze-901bhb-studio-ai`; do not create a duplicate Worker.
 
-## What is included
+## Included routes
 
 - `GET /health` and `GET /api/health`
-- `POST /chat`: OpenAI Responses API when `OPENAI_API_KEY` exists; otherwise uses the existing Workers AI binding `AI`
+- `POST /chat`: OpenAI Responses API when `OPENAI_API_KEY` exists; otherwise uses the Workers AI binding `AI`
 - `POST /image`: image generation through the configured OpenAI image model
 - `POST /video`: explicit not-configured response
-- `GET /api/projects`: approved project listings
-- `POST /api/projects`: Turnstile-protected project submissions, held for moderation
-- `POST /api/feedback`: Turnstile-protected feedback submissions
-- D1-backed request throttling for chat, image generation and public submissions
-- Exact-origin checks, request size limits, input validation, prepared SQL, generic provider errors and security headers
+- `GET /api/projects`: list approved community projects from D1
+- `POST /api/projects`: submit a project for moderation; Turnstile required
+- `POST /api/feedback`: submit feedback; Turnstile required
 
-## Before deploying
+## Security controls
 
-Ask a parent or guardian to supervise Cloudflare and any paid AI provider settings. AI inference and image generation may incur charges. Do not enable paid usage or add billing without their approval. Never paste API keys, passwords, tokens or secret values into GitHub or chat.
+- Exact-origin CORS checks
+- JSON request validation and UTF-8 request byte limits
+- D1-backed per-route request throttling using a one-way hash of the connecting IP
+- Turnstile token verification, including hostname validation
+- Prepared SQL statements and bounded query results
+- Generic provider/server error messages and security headers
+- Method validation for known API routes
 
-1. Use the existing Worker `fragrant-haze-901bhb-studio-ai`; do not delete or recreate it.
-2. Confirm its existing `DB` binding points to `hb-studio-database` and its `AI` binding is named exactly `AI`.
-3. Apply `schema.sql` to the existing D1 database. It uses `CREATE TABLE IF NOT EXISTS` and does not alter Cloudflare's `_cf_KV` table.
-4. Set the Worker variable `ALLOWED_ORIGIN` to `https://himsikhar39-star.github.io` (or leave it unset; the same origin is the code default).
-5. Keep `OPENAI_API_KEY` as a Worker Secret only if an adult has approved and configured the provider account and its spending controls. If it is absent, chat falls back to the `AI` binding.
-6. Optional Worker variables: `OPENAI_CHAT_MODEL` (default `gpt-6.2-sol`), `OPENAI_REASONING_EFFORT` (default `medium`), `OPENAI_IMAGE_MODEL` (default `gpt-image-2.5`), and `WORKERS_AI_CHAT_MODEL` (default `@cf/google/gemma-4-26b-a4b-it`).
-7. For project and feedback submissions, configure Turnstile and add its private key as the Worker Secret `TURNSTILE_SECRET`. Do not expose that secret in frontend code.
-8. Deploy only after reviewing the Worker diff and confirming the database schema is applied.
+These controls reduce abuse but do not replace user authentication. Turnstile is bot protection, not login.
 
-## Important limits
+## Existing D1 schema
 
-- The AI model is configurable, but no model is identical to ChatGPT or guaranteed to have the same capabilities. The model/provider account determines quality, availability and cost.
-- The existing frontend still stores its AI conversation history locally on the device. This Worker does not create user accounts or cross-device personal sync.
-- There is no admin/moderation route. Project submissions stay pending until a separate authenticated admin workflow is built.
-- Turnstile is bot protection, not login/authentication.
-- Origin checks and rate limits reduce abuse but are not user authentication. D1-backed IP hashing can also group people who share a network.
-- File uploads, R2 object storage, live collaboration, private account data, learning progress sync and dashboard cloud sync are not enabled. Those require additional storage/authentication design and bindings.
-- Video generation is not configured.
-- The Worker source is committed to GitHub, but GitHub commits do not deploy it to Cloudflare. Deployment and live testing remain separate steps.
-- Cloudflare and provider free-tier allowances, models and prices can change.
+Apply `schema.sql` to the existing D1 database. It creates `projects`, `feedback`, and `api_rate_limits` if they do not already exist. It does not modify Cloudflare's `_cf_KV` table.
+
+## Bindings and variables
+
+- D1 binding: `DB` → `hb-studio-database`
+- Workers AI binding: `AI`
+- Plain-text variable: `ALLOWED_ORIGIN=https://himsikhar39-star.github.io`
+- Optional model variables: `OPENAI_CHAT_MODEL`, `OPENAI_REASONING_EFFORT`, `OPENAI_IMAGE_MODEL`, `WORKERS_AI_CHAT_MODEL`
+- Private Worker Secrets: `OPENAI_API_KEY` (only if approved/configured) and `TURNSTILE_SECRET`
+
+See `wrangler.toml.example` for the binding template. Never commit secret values.
+
+## Not yet implemented
+
+- Authenticated user accounts and server-verified user sessions
+- Private per-user cloud projects and dashboard data
+- Authenticated admin moderation of pending projects/feedback
+- Frontend Turnstile widget and submission forms for the public submission routes
+- R2 attachments, private file uploads and downloadable cloud packages
+- Cross-device Learning Arena and Creator Studio sync
+- Real-time collaboration
+- Video generation
+
+The current frontend still stores many records locally. Do not describe those features as cloud-synced until authentication, ownership checks, storage and UI integration have been implemented and tested.
+
+## Deployment safety
+
+GitHub commits do not automatically deploy a Worker unless Cloudflare Git integration is configured for the relevant repository and branch. Review changes and test a preview before production deployment. A parent or guardian should supervise provider setup, privacy review and any paid AI usage.
