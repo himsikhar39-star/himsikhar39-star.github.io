@@ -106,7 +106,7 @@ function extractResponseText(data) {
 }
 
 async function chatWithOpenAI(env, messages) {
-  const model = env.OPENAI_CHAT_MODEL || "gpt-6-luna";
+  const model = env.OPENAI_CHAT_MODEL || "gpt-6.2-sol";
   const upstream = await fetch("https://api.openai.com/v1/responses", {
     method: "POST",
     headers: {
@@ -187,7 +187,7 @@ export default {
         let reply;
         if (env.OPENAI_API_KEY) reply = await chatWithOpenAI(env, messages);
         else reply = await chatWithWorkersAI(env, messages);
-        return json({ reply, model: env.OPENAI_API_KEY ? (env.OPENAI_CHAT_MODEL || "gpt-6-luna") : (env.WORKERS_AI_CHAT_MODEL || "@cf/google/gemma-4-26b-a4b-it") }, 200, allowedOrigin);
+        return json({ reply, model: env.OPENAI_API_KEY ? (env.OPENAI_CHAT_MODEL || "gpt-6.2-sol") : (env.WORKERS_AI_CHAT_MODEL || "@cf/google/gemma-4-26b-a4b-it") }, 200, allowedOrigin);
       }
 
       if (request.method === "POST" && url.pathname === "/image") {
