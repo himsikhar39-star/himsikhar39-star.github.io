@@ -35,6 +35,14 @@
   ctx.fillStyle=accent;ctx.fillRect(margin,h-margin*.34,w-margin*2,Math.max(3,w*.003));
   if(style==='minimal'){ctx.strokeStyle=accent+'88';ctx.lineWidth=3;ctx.strokeRect(margin*.55,margin*.55,w-margin*1.1,h-margin*1.1)}
  }
+ const templates={
+  neon:{format:'square',title:'LAUNCH YOUR NEXT IDEA',subtitle:'A new creative project starts here.',tag:'HB STUDIO · CREATOR LAB',bg:'#0b1020',accent:'#67e8f9',style:'aurora'},
+  study:{format:'story',title:'LEARN SOMETHING NEW',subtitle:'Small steps. Big progress.',tag:'HB STUDIO · LEARNING ARENA',bg:'#111827',accent:'#a78bfa',style:'grid'},
+  event:{format:'landscape',title:'YOU ARE INVITED',subtitle:'A moment to learn, create and connect.',tag:'HB STUDIO · EVENT',bg:'#15102a',accent:'#f0abfc',style:'orbit'},
+  planet:{format:'square',title:'MAKE A POSITIVE IMPACT',subtitle:'Think responsibly. Start with one useful idea.',tag:'HB STUDIO · COMMUNITY & PLANET',bg:'#0b1b18',accent:'#4ade80',style:'grid'},
+  portfolio:{format:'landscape',title:'MY CREATIVE PORTFOLIO',subtitle:'Selected ideas, projects and experiments.',tag:'DESIGN · BUILD · INNOVATE',bg:'#111827',accent:'#fbbf24',style:'minimal'}
+ };
+ $('hbDesignTemplate').addEventListener('change',()=>{const t=templates[$('hbDesignTemplate').value];if(!t)return;Object.entries(t).forEach(([key,value])=>{if(fields[key])fields[key].value=value});designTouched=true;draw();clearTimeout(syncTimer);syncTimer=setTimeout(syncVault,250);status.textContent='Template applied. Customise the text and colours, then save your artwork to Vault.'});
  function config(){return Object.fromEntries(Object.entries(fields).map(([key,el])=>[key,el.value]))}
  Object.values(fields).forEach(el=>el.addEventListener('input',()=>{designTouched=true;draw();clearTimeout(syncTimer);syncTimer=setTimeout(syncVault,500)}));
  $('hbDesignImage').addEventListener('change',()=>{const file=$('hbDesignImage').files?.[0];backgroundImage=null;if(!file){draw();return}if(!file.type.startsWith('image/')){status.textContent='Please choose an image file.';return}if(file.size>12*1024*1024){status.textContent='Please choose an image smaller than 12 MB.';return}const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{backgroundImage=img;URL.revokeObjectURL(url);draw();designTouched=true;clearTimeout(syncTimer);syncTimer=setTimeout(syncVault,350);status.textContent='Background image added. It stays on this device.'};img.onerror=()=>{URL.revokeObjectURL(url);status.textContent='Could not open that image.'};img.src=url});
