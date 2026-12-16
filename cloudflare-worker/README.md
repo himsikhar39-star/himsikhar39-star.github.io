@@ -1,44 +1,40 @@
-# HB STUDIO Cloudflare Backend Starter
+# HB STUDIO Central Backend
 
-This folder contains a starter API. It is not deployed yet, and the GitHub Pages frontend does not use it until the Worker URL and Turnstile site key are configured.
+This Worker source combines the existing HB AI endpoints with the first shared website API routes. It is designed for the existing Worker named `fragrant-haze-901bhb-studio-ai`; do not create another Worker just for this guide.
 
-## Included
-- Cloudflare Worker API and D1 schema
-- GET /api/health
-- GET /api/projects (approved projects only)
-- POST /api/projects (submissions remain pending moderation)
-- POST /api/feedback (submissions remain pending review)
-- Exact-origin checks, input limits, prepared SQL, Turnstile verification, and generic server errors
+## What is included
 
-## Setup
-Ask a parent or guardian to help with Cloudflare account and deployment choices. Never put passwords, API tokens, or Turnstile secret keys in GitHub or chat.
+- `GET /health` and `GET /api/health`
+- `POST /chat`: OpenAI Responses API when `OPENAI_API_KEY` exists; otherwise uses the existing Workers AI binding `AI`
+- `POST /image`: image generation through the configured OpenAI image model
+- `POST /video`: explicit not-configured response
+- `GET /api/projects`: approved project listings
+- `POST /api/projects`: Turnstile-protected project submissions, held for moderation
+- `POST /api/feedback`: Turnstile-protected feedback submissions
+- D1-backed request throttling for chat, image generation and public submissions
+- Exact-origin checks, request size limits, input validation, prepared SQL, generic provider errors and security headers
 
-1. Create a Cloudflare Worker named hb-studio-api.
-2. Create a D1 database named hb-studio-database.
-3. Add a D1 binding named DB to the Worker and select that database.
-4. Apply schema.sql to the database using the D1 Console or Wrangler.
-5. Copy wrangler.toml.example to wrangler.toml locally and replace the database ID. Do not commit credentials.
-6. Set Worker variable ALLOWED_ORIGIN to https://himsikhar39-star.github.io.
-7. Create a Turnstile widget for hostname himsikhar39-star.github.io.
-8. Add the Turnstile secret key as a Worker secret named TURNSTILE_SECRET. The site key is public and belongs in the frontend.
-9. Deploy the Worker and test GET /api/health.
+## Before deploying
 
-## API request examples
+Ask a parent or guardian to supervise Cloudflare and any paid AI provider settings. AI inference and image generation may incur charges. Do not enable paid usage or add billing without their approval. Never paste API keys, passwords, tokens or secret values into GitHub or chat.
 
-POST /api/projects JSON:
-{"title":"My project","category":"Design","description":"A short project description.","creator":"Creator nickname","turnstileToken":"TOKEN_FROM_TURNSTILE"}
+1. Use the existing Worker `fragrant-haze-901bhb-studio-ai`; do not delete or recreate it.
+2. Confirm its existing `DB` binding points to `hb-studio-database` and its `AI` binding is named exactly `AI`.
+3. Apply `schema.sql` to the existing D1 database. It uses `CREATE TABLE IF NOT EXISTS` and does not alter Cloudflare's `_cf_KV` table.
+4. Set the Worker variable `ALLOWED_ORIGIN` to `https://himsikhar39-star.github.io` (or leave it unset; the same origin is the code default).
+5. Keep `OPENAI_API_KEY` as a Worker Secret only if an adult has approved and configured the provider account and its spending controls. If it is absent, chat falls back to the `AI` binding.
+6. Optional Worker variables: `OPENAI_CHAT_MODEL` (default `gpt-6-luna`), `OPENAI_REASONING_EFFORT` (default `medium`), `OPENAI_IMAGE_MODEL` (default `gpt-image-2.5`), and `WORKERS_AI_CHAT_MODEL` (default `@cf/google/gemma-4-26b-a4b-it`).
+7. For project and feedback submissions, configure Turnstile and add its private key as the Worker Secret `TURNSTILE_SECRET`. Do not expose that secret in frontend code.
+8. Deploy only after reviewing the Worker diff and confirming the database schema is applied.
 
-POST /api/feedback JSON:
-{"type":"Feature idea","message":"A useful suggestion.","turnstileToken":"TOKEN_FROM_TURNSTILE"}
+## Important limits
 
-GET /api/projects?limit=20 returns approved projects only. The limit is capped at 50.
-
-## Security limitations
-- There is intentionally no public admin/moderation endpoint. A separate authenticated administrator workflow is required to approve submissions.
-- Turnstile is bot protection, not user authentication.
-- CORS and Origin checks are not authentication; non-browser clients can forge Origin headers.
-- Configure Cloudflare rate limiting/WAF rules before opening submissions widely.
-- Render submitted text with textContent, never innerHTML.
-- No user accounts, passwords, private project storage, file uploads, or live collaboration are included yet.
-- This code has not been deployed or browser-tested. Cloudflare resources and frontend integration remain to be configured.
-- Free-tier limits and pricing may change.
+- The AI model is configurable, but no model is identical to ChatGPT or guaranteed to have the same capabilities. The model/provider account determines quality, availability and cost.
+- The existing frontend still stores its AI conversation history locally on the device. This Worker does not create user accounts or cross-device personal sync.
+- There is no admin/moderation route. Project submissions stay pending until a separate authenticated admin workflow is built.
+- Turnstile is bot protection, not login/authentication.
+- Origin checks and rate limits reduce abuse but are not user authentication. D1-backed IP hashing can also group people who share a network.
+- File uploads, R2 object storage, live collaboration, private account data, learning progress sync and dashboard cloud sync are not enabled. Those require additional storage/authentication design and bindings.
+- Video generation is not configured.
+- The Worker source is committed to GitHub, but GitHub commits do not deploy it to Cloudflare. Deployment and live testing remain separate steps.
+- Cloudflare and provider free-tier allowances, models and prices can change.
