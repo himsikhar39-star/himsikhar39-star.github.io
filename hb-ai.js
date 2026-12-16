@@ -3,6 +3,7 @@
  const $=id=>document.getElementById(id);
  const endpointKey='hbAiBackendEndpoint';
  const DEFAULT_ENDPOINT='https://hb-studio-ai-preview.himsikhar39.workers.dev';
+ const MEDIA_ENDPOINT='https://fragrant-haze-901bhb-studio-ai.himsikhar39.workers.dev';
  const safeGet=key=>{try{return localStorage.getItem(key)}catch{return null}};
  const safeSet=(key,value)=>{try{localStorage.setItem(key,value);return true}catch{return false}};
  let endpoint=(safeGet(endpointKey)||'').trim()||DEFAULT_ENDPOINT;
