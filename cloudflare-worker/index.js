@@ -136,7 +136,7 @@ async function chatWithWorkersAI(env, messages) {
       { role: "system", content: HB_AI_INSTRUCTIONS },
       ...messages
     ]
-  });
+  }, { gateway: { id: "hb-studio-gateway", collectLog: false } });
   const reply = typeof result === "string" ? result : (result?.response || result?.output_text || "");
   if (typeof reply !== "string" || !reply.trim()) throw new Error("EMPTY_AI_RESPONSE");
   return reply.trim();
@@ -170,7 +170,8 @@ export default {
         return json({
           ok: true,
           service: "HB STUDIO Central Backend",
-          version: 2,
+          version: 3,
+          gateway: env.AI ? "hb-studio-gateway" : null,
           services: {
             chat: Boolean(env.OPENAI_API_KEY || env.AI),
             image: Boolean(env.AI || env.OPENAI_API_KEY),
@@ -221,7 +222,8 @@ export default {
         } else {
           const generated = await env.AI.run(
             env.WORKERS_AI_IMAGE_MODEL || "@cf/black-forest-labs/flux-1-schnell",
-            { prompt, steps: 4 }
+            { prompt, steps: 4 },
+            { gateway: { id: "hb-studio-gateway", collectLog: false } }
           );
           image = generated?.image;
         }
